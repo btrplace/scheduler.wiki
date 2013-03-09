@@ -5,6 +5,14 @@ Basically, it will manage VMs according to stated constraints. As a user of the 
 have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and
 a schedule of actions to reach it by itself.
 
-## Lifecycle of a VM and a node ##
+## Defining a model ##
 
+A [model](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/Model.html) depicts a consistent view of a virtualized hosting platforms. It is composed of
 
+* a [mapping](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/Mapping.html) to declare the element states and current VMs placement.
+
+* a serie of [views] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) to declare domain-specific informations about the elements, such as thei resources consumptions.
+
+* some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) that indicate options for certain elements.
+
+## Constraints ##
