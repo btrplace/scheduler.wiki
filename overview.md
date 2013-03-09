@@ -19,6 +19,9 @@ Elements are identified by a UUID. Below is the java code
 to create a sample model
 
 ``java
-Set<UUID> vms = new HashSet<UUID>();
+UUID n1 = UUID.randomUUID();
+UUID n2 = UUID.randomUUID();
+UUID n3 = UUID.randomUUID();
+UUID n4 = UUID.randomUUID();
 ``
 ## Constraints ##
