@@ -19,6 +19,6 @@ Elements are identified by a UUID. Below is the java code
 to create a sample model
 
 ``java
-
+Set<UUID> vms = new HashSet<UUID>();
 ``
 ## Constraints ##
