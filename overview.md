@@ -15,4 +15,10 @@ A [model](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrpla
 
 * some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) that indicate options for certain elements.
 
+Elements are identified by a UUID. Below is the java code
+to create a sample model
+
+``java
+
+``
 ## Constraints ##
