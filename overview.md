@@ -11,17 +11,18 @@ A [model](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrpla
 
 * a [mapping](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/Mapping.html) to declare the element states and current VMs placement.
 
-* a serie of [views] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) to declare domain-specific informations about the elements, such as thei resources consumptions.
+* a serie of [views] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
 
 * some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) that indicate options for certain elements.
 
 Elements are identified by a UUID. Below is the java code
 to create a sample model
 
-``java
+```java
 UUID n1 = UUID.randomUUID();
 UUID n2 = UUID.randomUUID();
 UUID n3 = UUID.randomUUID();
 UUID n4 = UUID.randomUUID();
-``
-## Constraints ##
+
+Mapping m = new DefaultMapping();
+```
