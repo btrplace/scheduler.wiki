@@ -1,9 +1,12 @@
-# Overview #
+# Getting started #
 
 Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
 Basically, it will manage VMs according to stated constraints. As a user of the algorithm, you only
 have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and
 a schedule of actions to reach it by itself.
+
+This tutorial presents how to use Btrplace to solve
+a basic placement problems. The complete source code of this tutorial can be found [there](http://GettingStarted.java).
 
 ## Defining a model ##
 
