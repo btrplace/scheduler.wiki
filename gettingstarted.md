@@ -96,8 +96,7 @@ The following code creates a set of 5 constraints
   //VM2 and VM3 must be running on distinct nodes
   cstrs.add(new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3))));
 
-  //VM1 must have at least 3 virtual CPU dedicated
-  //to it
+  //VM1 must have at least 3 virtual CPU dedicated to it
   cstrs.add(new Preserve(Collections.singleton(vm1), "cpu", 3));
 
   //node N4 must be offline
