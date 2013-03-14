@@ -6,7 +6,7 @@ have to declare the constraints you want to have satisfied. Btrplace will then c
 a schedule of actions to reach it by itself.
 
 This tutorial presents how to use Btrplace to solve
-a basic placement problems. The complete source code of this tutorial can be found [there](http://GettingStarted.java).
+a basic placement problems. The complete source code of this tutorial can be found [there](https://github.com/fhermeni/btrplace-solver/blob/feature-gettingStarted/examples/src/main/java/btrplace/examples/GettingStarted.java).
 
 ## Defining a model ##
 
@@ -18,9 +18,10 @@ A [model](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrpla
 
 * some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) that indicate options for certain elements.
 
-Elements are identified by a UUID. Below is the java code
-to create a sample model
 
+In Btrplace, as in many hypervisors, elements of the are identified by a UUID.
+
+### A sample mapping###
 ```java
 UUID n1 = UUID.randomUUID();
 UUID n2 = UUID.randomUUID();
@@ -28,4 +29,74 @@ UUID n3 = UUID.randomUUID();
 UUID n4 = UUID.randomUUID();
 
 Mapping m = new DefaultMapping();
+//4 online nodes        
+map.addOnlineNode(n1);
+map.addOnlineNode(n2);
+map.addOnlineNode(n3);
+map.addOnlineNode(n4);
+
+//The 6 running VMs
+map.addRunningVM(vm3, n1); //vm3 runs on n1
+map.addRunningVM(vm2, n1);
+
+map.addRunningVM(vm1, n3);
+map.addRunningVM(vm5, n3);
+map.addRunningVM(vm4, n3);
+
+map.addRunningVM(vm6, n4);
+```
+
+### Describing the current resource usage ##
+
+In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/btrplace/model/view/ShareableResource.html). This allows to specify
+the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
+
+Below is the code to use to declare a "cpu" resource.For this example, it will indicates the amount of physical CPUs available on the nodes, and the amount of virtual CPUs that are allocated to the VMs.
+
+```java
+        ShareableResource rcCPU = new ShareableResource("cpu");
+        //Each of the node has 8 pCPUs
+        rcCPU.set(n1, 8);
+        rcCPU.set(n2, 8);
+        rcCPU.set(n3, 8);
+        rcCPU.set(n4, 8);
+
+        //VMs uses between 2 and 5 vCPUs
+        rcCPU.set(vm1, 2);
+        rcCPU.set(vm2, 3);
+        rcCPU.set(vm3, 4);
+        rcCPU.set(vm4, 3);
+        rcCPU.set(vm5, 3);
+        rcCPU.set(vm6, 5);
+```
+
+### Building the resulting model ###
+```java
+
+Model mo = new DefaultModel(map);
+mo.attach(rcCPU);
+```
+
+## Stating constraints ##
+
+Constraints are independant elements that impose
+a restriction on a model. Typically, it may restrict the VMs placement, their state, their resource allocation, ...
+
+The following code creates a set of 5 constraints
+
+```java
+  Set<SatConstraint> cstrs = new HashSet<SatConstraint>();
+
+  //We disallow CPU overbooking, so each unit of virtual resource consumes one unit of physical resource on every nodes
+  Set<UUID> allNodes = new HashSet<UUID>(Arrays.asList(n1, n2, n3, n4));
+  cstrs.add(new Overbook(allNodes, "cpu", 1));      
+
+  //VM2 and VM3 must be running on distinct nodes
+  cstrs.add(new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3))));
+
+  //VM1 must have at least 3 virtual CPU dedicated to it
+  cstrs.add(new Preserve(Collections.singleton(vm1), "cpu", 3));
+
+  //node N4 must be offline
+  cstrs.add(new Offline(Collections.singleton(n4)));
 ```
