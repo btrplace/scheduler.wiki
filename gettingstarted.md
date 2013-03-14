@@ -87,14 +87,17 @@ The following code creates a set of 5 constraints
 ```java
   Set<SatConstraint> cstrs = new HashSet<SatConstraint>();
 
-  //We disallow CPU overbooking, so each unit of virtual resource consumes one unit of physical resource on every nodes
+  //We disallow CPU overbooking, so each unit of
+  //virtual resource consumes one unit of physical
+  //resource on every nodes
   Set<UUID> allNodes = new HashSet<UUID>(Arrays.asList(n1, n2, n3, n4));
   cstrs.add(new Overbook(allNodes, "cpu", 1));      
 
   //VM2 and VM3 must be running on distinct nodes
   cstrs.add(new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3))));
 
-  //VM1 must have at least 3 virtual CPU dedicated to it
+  //VM1 must have at least 3 virtual CPU dedicated
+  //to it
   cstrs.add(new Preserve(Collections.singleton(vm1), "cpu", 3));
 
   //node N4 must be offline
