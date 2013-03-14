@@ -1,4 +1,4 @@
 # Btrplace-solver Wiki #
 
 * Tutorials
-  * [Getting started](gettingStarted) with Btrplace-solver 
+  * [Getting started](Getting-Started) with Btrplace-solver 
