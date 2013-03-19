@@ -2,15 +2,12 @@
 
 
 Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
-Basically, it manages VMs according to constraints that control their management. This tutorial presents
-the fundaments of BtrPlace.
+Basically, it manages VMs according to constraints that control their management. As a user of the algorithm, you only have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and a schedule of actions to reach it by itself. This tutorial presents the fundaments of BtrPlace.
 
 * [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/GettingStarted.java)
 * [Get the tutorials launcher]()
 
-As a user of the algorithm, you only have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and a schedule of actions to reach it by itself.
-
-This tutorial presents the 4 primitives of Btrplace which are the model, the constraints, the reconfiguration algorithm and the reconfiguration plan.
+BtrPlace is articulated around 4 primitives:
 
 * The [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) depicts the current state of a virtualized hosting platforms. It is usually generated from monitoring data
 
@@ -23,17 +20,23 @@ This tutorial presents the 4 primitives of Btrplace which are the model, the con
 
 ## Defining a model ##
 
+A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) is composed of several elements, that are required or optional:
 
-* a [mapping](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/Mapping.html) to declare the element states and current VMs placement.
+* The [mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) (required) declares the current servers states and the current VMs states and placement.
 
-* a serie of [views] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
+* a serie of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
 
-* some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/ModelView.html) that indicate options for certain elements.
+* some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/ModelView.html) (optional that indicate options for certain elements.
+
+In this tutorial, we will reproduce the model that is depicted by the following figure.
+
+[[img/gettingStarted/source.svg|frame|alt="The source model"]]
 
 
-In Btrplace, as in many hypervisors, elements of the are identified by a UUID.
+### The mapping###
 
-### A sample mapping###
+In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID.
+
 ```java
 UUID n1 = UUID.randomUUID();
 UUID n2 = UUID.randomUUID();
