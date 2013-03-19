@@ -1,0 +1,19 @@
+# Tutorials #
+
+This page summarizes the tutorials related to the usage or the extension of BtrPlace. Each page provides a tutorial and the associated source code. The [examples sub-module]() aggregates all the tutorials. The module can be compiled as a distribution to compile and play the tutorials on your machine.
+
+## Using BtrPlace ##
+
+* Getting started: my first resolution
+
+* JSON serialization
+
+## Extending BtrPlace ##
+
+The following tutorials illustrate how to extend the reconfiguration algorithm of BtrPlace
+
+* Adding a duration evaluators
+
+* Adding a new satisfaction-oriented constraints
+
+* Adding a new optimization-oriented constraints
