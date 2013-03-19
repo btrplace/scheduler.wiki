@@ -5,7 +5,10 @@ Basically, it manages VMs according to constraints that control their behavior a
 
 As a user of the algorithm, you only have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and a schedule of actions to reach it by itself.
 
-This tutorial presents the basic elements of Btrplace which are the model, the constraints, the reconfiguration algorithm and the reconfiguration plan. The complete source code of this tutorial can be found [there](https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/GettingStarted.java).
+This tutorial presents the primitives of Btrplace which are the model, the constraints, the reconfiguration algorithm and the reconfiguration plan.
+
+* [Get the source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/GettingStarted.java)
+* [Get the tutorials launcher]
 
 ## Defining a model ##
 
