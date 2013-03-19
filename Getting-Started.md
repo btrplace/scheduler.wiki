@@ -1,5 +1,7 @@
 # Getting started #
 
+[[_TOC_]]
+
 Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
 Basically, it manages VMs according to constraints that control their behavior and propers.
 
