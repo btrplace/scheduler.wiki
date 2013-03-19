@@ -4,9 +4,9 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 ## Using BtrPlace ##
 
-* Getting started: my first resolution
+* [[Getting Started]]: Solve your first problem using BtrPlace
 
-* JSON serialization
+* JSON serialization: How-to serialize and un-serialize the BtrPlace primitives
 
 ## Extending BtrPlace ##
 
