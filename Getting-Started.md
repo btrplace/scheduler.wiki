@@ -8,11 +8,22 @@ As a user of the algorithm, you only have to declare the constraints you want to
 This tutorial presents the primitives of Btrplace which are the model, the constraints, the reconfiguration algorithm and the reconfiguration plan.
 
 * [Get the source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/GettingStarted.java)
-* [Get the tutorials launcher]
+* [Get the tutorials launcher]()
+
+## Primitives of BtrPlace ##
+
+As a user of BtrPlace, you manipulate 4 primitives:
+
+* The [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) depicts the current state of a virtualized hosting platforms. It is usually generated from monitoring data
+
+* A [reconfiguration plan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html). A plan consists of a scheduled set of actions to execute. A plan allows to transit from a source model to a destination model.
+
+* A set of [Satisfaction Oriented Constraints ( SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/SatConstraint.html). A SatConstraint imposes a restriction on a model or a reconfiguration. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction. Basically, it allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
+
+* A [reconfiguration algorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/ReconfigurationAlgorithm.html) is an algorithm that takes a model and a set of constraints as a parameter. It checks if the model is consistent with regards to the states constraints. If not, it computes a plan to reach a model that satisfies all the constraints simultaneously.
 
 ## Defining a model ##
 
-A [model](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/Model.html) depicts a consistent view of a virtualized hosting platforms. It is composed of
 
 * a [mapping](http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/btrplace/model/Mapping.html) to declare the element states and current VMs placement.
 
