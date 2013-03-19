@@ -30,7 +30,7 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 In this tutorial, we will reproduce the model that is depicted by the following figure.
 
-[[img/gettingStarted/source.svg|frame|alt="The source model"]]
+[[img/gettingStarted/source.svg|frame|alt="The source model"|float=left]]
 
 
 ### The mapping###
