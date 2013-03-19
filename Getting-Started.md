@@ -1,7 +1,5 @@
 # Getting started #
 
-[[_TOC_]]
-
 
 * [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/GettingStarted.java)
 * [Get the tutorials launcher]()
