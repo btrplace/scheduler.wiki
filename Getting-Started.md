@@ -28,37 +28,27 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 * some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/ModelView.html) (optional that indicate options for certain elements.
 
-In this tutorial, we will reproduce the model that is depicted by the following figure.
+In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 6 running VMs.
 
-[[img/gettingStarted/source.svg|frame|alt="The source model"|float=left]]
+[[img/gettingStarted/source.svg|frame|alt="The source model"]]
 
 
 ### The mapping###
 
-In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID.
+In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snipped describe how to create the mapping declare the online node `n1` and place some VMs on it:
 
 ```java
-UUID n1 = UUID.randomUUID();
-UUID n2 = UUID.randomUUID();
-UUID n3 = UUID.randomUUID();
-UUID n4 = UUID.randomUUID();
-
 Mapping m = new DefaultMapping();
-//4 online nodes        
+
+UUID n1 = UUID.randomUUID();
+UUID vm2 = UUID.randomUUID();
+UUID vm3 = UUID.randomUUID();
+//n1 is online
 map.addOnlineNode(n1);
-map.addOnlineNode(n2);
-map.addOnlineNode(n3);
-map.addOnlineNode(n4);
 
-//The 6 running VMs
-map.addRunningVM(vm3, n1); //vm3 runs on n1
+//vm3 and vm2 runs on n1
+map.addRunningVM(vm3, n1);
 map.addRunningVM(vm2, n1);
-
-map.addRunningVM(vm1, n3);
-map.addRunningVM(vm5, n3);
-map.addRunningVM(vm4, n3);
-
-map.addRunningVM(vm6, n4);
 ```
 
 ### Describing the current resource usage ##
