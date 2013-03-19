@@ -1,12 +1,11 @@
 # Getting started #
 
 Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
-Basically, it will manage VMs according to stated constraints. As a user of the algorithm, you only
-have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and
-a schedule of actions to reach it by itself.
+Basically, it manages VMs according to constraints that control their behavior and propers.
 
-This tutorial presents how to use Btrplace to solve
-a basic placement problems. The complete source code of this tutorial can be found [there](https://github.com/fhermeni/btrplace-solver/blob/feature-gettingStarted/examples/src/main/java/btrplace/examples/GettingStarted.java).
+As a user of the algorithm, you only have to declare the constraints you want to have satisfied. Btrplace will then compute a viable placement, and a schedule of actions to reach it by itself.
+
+This tutorial presents the basic elements of Btrplace which are the model, the constraints, the reconfiguration algorithm and the reconfiguration plan. The complete source code of this tutorial can be found [there](https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/GettingStarted.java).
 
 ## Defining a model ##
 
