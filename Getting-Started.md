@@ -110,3 +110,17 @@ Using Btrplace, it is possible to compute a new model that satisfies all the sta
 ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
 ReconfigurationPlan plan = ra.solve(origin, cstrs);
 ```
+
+`plan` contains the following schedule of actions that will lead to a new model satisfying all the constraints in `cstrs`:
+
+2:3 {action=shutdown(node=00000000-0000-0001-0000-000000000004)}
+3:3 {action=allocate(vm=00000000-0000-0000-0000-000000000001, on=00000000-0000-0001-0000-000000000003, rc=cpu, amount=3)}
+
+
+Period |  Action
+----------------
+0:00 to 0:01 | migrate(vm=vm5, from=n3, to=n2)
+0:00 to 0:01 | migrate(vm=vm3, from=n1, to=n2)
+0:01 to 0:02 | migrate(vm=vm6, from=n4, to=n1)
+0:02 to 0:03 | shutdown(node=n4)
+0:03 to 0:03 | allocate(vm=vm1, on=n3, rc="cpu", amount=3)
