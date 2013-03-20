@@ -49,28 +49,21 @@ map.addRunningVM(vm3, n1);
 map.addRunningVM(vm2, n1);
 ```
 
-### Describing the current resource usage ##
+### Describing the current resource usage with Views##
 
-In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/btrplace/model/view/ShareableResource.html). This allows to specify
-the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
+In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.php?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
 
-Below is the code to use to declare a "cpu" resource.For this example, it will indicates the amount of physical CPUs available on the nodes, and the amount of virtual CPUs that are allocated to the VMs.
+Below is the snippet to declare a resource called "cpu".For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
 
 ```java
         ShareableResource rcCPU = new ShareableResource("cpu");
-        //Each of the node has 8 pCPUs
+        //n1 has 8 physical CPUs
         rcCPU.set(n1, 8);
-        rcCPU.set(n2, 8);
-        rcCPU.set(n3, 8);
-        rcCPU.set(n4, 8);
-
-        //VMs uses between 2 and 5 vCPUs
-        rcCPU.set(vm1, 2);
+        
+        //vm2 has 3 virtual CPUs
         rcCPU.set(vm2, 3);
+        //vm3 has 3 virtual CPUs
         rcCPU.set(vm3, 4);
-        rcCPU.set(vm4, 3);
-        rcCPU.set(vm5, 3);
-        rcCPU.set(vm6, 5);
 ```
 
 ### Building the resulting model ###
