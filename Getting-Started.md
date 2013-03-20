@@ -33,7 +33,7 @@ In this tutorial, we will reproduce the model that is depicted by the figure on 
 
 ### The mapping ###
 
-In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and place VMs `vm2` and `vm3` on it. Next it creates a model:
+In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and place VMs `vm2` and `vm3` on it. Next it creates a model `origin`:
 
 ```java
 Mapping m = new DefaultMapping();
@@ -48,14 +48,14 @@ map.addOnlineNode(n1);
 map.addRunningVM(vm3, n1);
 map.addRunningVM(vm2, n1);
 
-Model mo = new DefaultModel(map);
+Model origin = new DefaultModel(map);
 ```
 
 ### Describing the current resource usage with Views##
 
 In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.php?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
 
-Below is the snippet to declare a resource called "cpu" and attach it to the model `mo`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
+Below is the snippet to declare a resource called "cpu" and attach it to the model `origin`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
 
 ```java
         ShareableResource rcCPU = new ShareableResource("cpu");
@@ -68,7 +68,7 @@ Below is the snippet to declare a resource called "cpu" and attach it to the mod
         rcCPU.set(vm3, 4);
         
         //the rcCPU view is attached to the model
-        mo.attach(rcCPU);
+        origin.attach(rcCPU);
 ```
 
 ## Stating constraints ##
@@ -94,5 +94,20 @@ The following code creates 5 constraints:
   Offline offN4 = new Offline(Collections.singleton(n4));
   
   Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4));
-
 ```
+
+## Use BtrPlace to compute a viable model ##
+
+If we oppose the model `origin` with the set of constraints:
+
+* `spread(vm2, vm3)` is not satisfied in `mo` as both VMs are running on `n1`.
+* `preserve(vm1, "cpu", 3)` is not satisfied as the VMs currently has 2 virtual CPUs.
+* `offline(n4)` is not satisfied as `n4` is online.
+
+Using Btrplace, it is possible to compute a new model that satisfies all the stated constraints. The following snipped instantiates the default reconfiguration algorithm and solve the current problem:
+
+````java
+        ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
+        ReconfigurationPlan plan = ra.solve(origin, cstrs);
+
+````
