@@ -93,6 +93,6 @@ The following code creates 5 constraints:
   //node N4 must be offline
   Offline offN4 = new Offline(Collections.singleton(n4));
   
-  Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4);
+  Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4));
 
 ```
