@@ -113,7 +113,7 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 
 `plan` contains the following schedule of actions that will lead to a new model satisfying all the constraints in `cstrs`:
 
-|Period       |                    Action |
+|Schedule     |                    Action |
 |-------------| --------------------------|
 |0:00 to 0:01 | migrate vm5 from n3 to n2
 |0:00 to 0:01 | migrate vm3 from n1 to n2
@@ -121,6 +121,9 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 |0:02 to 0:03 | shutdown n4
 |0:03 to 0:03 | allocate 3 "cpu" on vm1
 
-If this plan is applyed, the resulting model, accesible to `plan.getResultingModel()` will be:
+If this plan is applyed, the resulting model, accesible through `plan.getResultingModel()` will be:
 
 [[img/gettingStarted/destination.svg|frame]]
+
+The actions schedule has been infered from the actions semantics but also a theroretical estimation
+of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data.
