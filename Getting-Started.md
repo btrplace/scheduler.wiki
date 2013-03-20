@@ -58,17 +58,17 @@ In Btrplace, a resource is defined using a special view called [ShareableResourc
 Below is the snippet to declare a resource called "cpu" and attach it to the model `origin`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
 
 ```java
-    ShareableResource rcCPU = new ShareableResource("cpu");
-    //n1 has 8 physical CPUs
-    rcCPU.set(n1, 8);
+ShareableResource rcCPU = new ShareableResource("cpu");
+//n1 has 8 physical CPUs
+rcCPU.set(n1, 8);
         
-    //vm2 has 3 virtual CPUs
-    rcCPU.set(vm2, 3);
-    //vm3 has 3 virtual CPUs
-    rcCPU.set(vm3, 4);
+//vm2 has 3 virtual CPUs
+rcCPU.set(vm2, 3);
+//vm3 has 3 virtual CPUs
+rcCPU.set(vm3, 4);
         
-    //the rcCPU view is attached to the model
-    origin.attach(rcCPU);
+//the rcCPU view is attached to the model
+origin.attach(rcCPU);
 ```
 
 ## Stating constraints ##
@@ -78,22 +78,22 @@ A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidoc
 The following code creates 5 constraints:
 
 ```java
-  //We disallow CPU overbooking, so each unit of
-  //virtual resource consumes one unit of physical
-  //resource on every node
-  Set<UUID> allNodes = new HashSet<UUID>(Arrays.asList(n1, n2, n3, n4));
-  Overbook cpuOverbook = new Overbook(allNodes, "cpu", 1);      
+//We disallow CPU overbooking, so each unit of
+//virtual resource consumes one unit of physical
+//resource on every node
+Set<UUID> allNodes = new HashSet<UUID>(Arrays.asList(n1, n2, n3, n4));
+Overbook cpuOverbook = new Overbook(allNodes, "cpu", 1);      
 
-  //VM2 and VM3 must be running on distinct nodes
-  Spread s = new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3)));
+//VM2 and VM3 must be running on distinct nodes
+Spread s = new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3)));
 
-  //VM1 must have at least 3 virtual CPU dedicated to it
-  Preserve cpu4vm1 = new Preserve(Collections.singleton(vm1), "cpu", 3);
+//VM1 must have at least 3 virtual CPU dedicated to it
+Preserve cpu4vm1 = new Preserve(Collections.singleton(vm1), "cpu", 3);
 
-  //node N4 must be offline
-  Offline offN4 = new Offline(Collections.singleton(n4));
+//node N4 must be offline
+Offline offN4 = new Offline(Collections.singleton(n4));
   
-  Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4));
+Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4));
 ```
 
 ## Use BtrPlace to compute a viable model ##
@@ -107,6 +107,6 @@ If we oppose the model `origin` with the set of constraints:
 Using Btrplace, it is possible to compute a new model that satisfies all the stated constraints. The following snipped instantiates the default reconfiguration algorithm and solve the current problem:
 
 ```java
-  ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
-  ReconfigurationPlan plan = ra.solve(origin, cstrs);
+ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
+ReconfigurationPlan plan = ra.solve(origin, cstrs);
 ```
