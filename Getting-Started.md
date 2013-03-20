@@ -28,7 +28,7 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 In this tutorial, we will reproduce the model that is depicted by the figure on the left. It represents a model composed by 4 online servers hosting 6 running VMs.
 
-[[img/gettingStarted/source.png|frame|height=200px]]
+[[img/gettingStarted/source.png|frame]]
 
 
 ### The mapping ###
