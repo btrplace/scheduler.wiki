@@ -58,17 +58,17 @@ In Btrplace, a resource is defined using a special view called [ShareableResourc
 Below is the snippet to declare a resource called "cpu" and attach it to the model `origin`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
 
 ```java
-        ShareableResource rcCPU = new ShareableResource("cpu");
-        //n1 has 8 physical CPUs
-        rcCPU.set(n1, 8);
+    ShareableResource rcCPU = new ShareableResource("cpu");
+    //n1 has 8 physical CPUs
+    rcCPU.set(n1, 8);
         
-        //vm2 has 3 virtual CPUs
-        rcCPU.set(vm2, 3);
-        //vm3 has 3 virtual CPUs
-        rcCPU.set(vm3, 4);
+    //vm2 has 3 virtual CPUs
+    rcCPU.set(vm2, 3);
+    //vm3 has 3 virtual CPUs
+    rcCPU.set(vm3, 4);
         
-        //the rcCPU view is attached to the model
-        origin.attach(rcCPU);
+    //the rcCPU view is attached to the model
+    origin.attach(rcCPU);
 ```
 
 ## Stating constraints ##
