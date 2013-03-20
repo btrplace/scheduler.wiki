@@ -31,9 +31,9 @@ In this tutorial, we will reproduce the model that is depicted by the figure on 
 [[img/gettingStarted/source.svg|frame]]
 
 
-### The mapping###
+### The mapping ###
 
-In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and place VMs `vm2` and `vm3` on it:
+In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and place VMs `vm2` and `vm3` on it. Next it creates a model:
 
 ```java
 Mapping m = new DefaultMapping();
@@ -47,13 +47,15 @@ map.addOnlineNode(n1);
 //vm3 and vm2 runs on n1
 map.addRunningVM(vm3, n1);
 map.addRunningVM(vm2, n1);
+
+Model mo = new DefaultModel(map);
 ```
 
 ### Describing the current resource usage with Views##
 
 In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.php?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
 
-Below is the snippet to declare a resource called "cpu".For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
+Below is the snippet to declare a resource called "cpu" and attach it to the model `mo`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
 
 ```java
         ShareableResource rcCPU = new ShareableResource("cpu");
@@ -64,13 +66,9 @@ Below is the snippet to declare a resource called "cpu".For this example, itindi
         rcCPU.set(vm2, 3);
         //vm3 has 3 virtual CPUs
         rcCPU.set(vm3, 4);
-```
-
-### Building the resulting model ###
-```java
-
-Model mo = new DefaultModel(map);
-mo.attach(rcCPU);
+        
+        //the rcCPU view is attached to the model
+        mo.attach(rcCPU);
 ```
 
 ## Stating constraints ##
