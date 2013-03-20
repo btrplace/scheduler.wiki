@@ -33,7 +33,7 @@ In this tutorial, we will reproduce the model that is depicted by the figure on 
 
 ### The mapping###
 
-In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snipped describe how to create the mapping declare the online node `n1` and place some VMs on it:
+In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and place VMs `vm2` and `vm3` on it:
 
 ```java
 Mapping m = new DefaultMapping();
