@@ -117,8 +117,8 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 3:3 {action=allocate(vm=00000000-0000-0000-0000-000000000001, on=00000000-0000-0001-0000-000000000003, rc=cpu, amount=3)}
 
 
-Period |  Action
-----------------
+|Period |  Action |
+|-------| ----------|
 0:00 to 0:01 | migrate(vm=vm5, from=n3, to=n2)
 0:00 to 0:01 | migrate(vm=vm3, from=n1, to=n2)
 0:01 to 0:02 | migrate(vm=vm6, from=n4, to=n1)
