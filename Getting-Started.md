@@ -120,3 +120,7 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 |0:01 to 0:02 | migrate vm6 from n4 to n1
 |0:02 to 0:03 | shutdown n4
 |0:03 to 0:03 | allocate 3 "cpu" on vm1
+
+If this plan is applyed, the resulting model, accesible to `plan.getResultingModel()` will be:
+
+[[img/gettingStarted/destination.svg|frame]]
