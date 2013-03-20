@@ -11,7 +11,7 @@ BtrPlace is articulated around 4 primitives:
 
 * A [reconfiguration plan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html). A plan consists of a scheduled set of actions to execute. A plan allows to transit from a source model to a destination model.
 
-* A set of [Satisfaction Oriented Constraints ( SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/SatConstraint.html). A SatConstraint imposes a restriction on a model or a reconfiguration. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction. Basically, it allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
+* A set of [Satisfaction Oriented Constraints ( SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/SatConstraint.html). A SatConstraint imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. In practice, a constraint allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
 
 * A [reconfiguration algorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/ReconfigurationAlgorithm.html) is an algorithm that takes a model and a set of constraints as a parameter. It checks if the model is consistent with regards to the states constraints. If not, it computes a plan to reach a model that satisfies all the constraints simultaneously.
 
@@ -73,26 +73,26 @@ Below is the snippet to declare a resource called "cpu" and attach it to the mod
 
 ## Stating constraints ##
 
-Constraints are independant elements that impose
-a restriction on a model. Typically, it may restrict the VMs placement, their state, their resource allocation, ...
+A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
 
-The following code creates a set of 5 constraints
+The following code creates 5 constraints:
 
 ```java
-  Set<SatConstraint> cstrs = new HashSet<SatConstraint>();
-
   //We disallow CPU overbooking, so each unit of
   //virtual resource consumes one unit of physical
-  //resource on every nodes
+  //resource on every node
   Set<UUID> allNodes = new HashSet<UUID>(Arrays.asList(n1, n2, n3, n4));
-  cstrs.add(new Overbook(allNodes, "cpu", 1));      
+  Overbook cpuOverbook = new Overbook(allNodes, "cpu", 1);      
 
   //VM2 and VM3 must be running on distinct nodes
-  cstrs.add(new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3))));
+  Spread s = new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3)));
 
   //VM1 must have at least 3 virtual CPU dedicated to it
-  cstrs.add(new Preserve(Collections.singleton(vm1), "cpu", 3));
+  Preserve cpu4vm1 = new Preserve(Collections.singleton(vm1), "cpu", 3);
 
   //node N4 must be offline
-  cstrs.add(new Offline(Collections.singleton(n4)));
+  Offline offN4 = new Offline(Collections.singleton(n4));
+  
+  Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4);
+
 ```
