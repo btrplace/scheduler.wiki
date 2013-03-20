@@ -106,8 +106,7 @@ If we oppose the model `origin` with the set of constraints:
 
 Using Btrplace, it is possible to compute a new model that satisfies all the stated constraints. The following snipped instantiates the default reconfiguration algorithm and solve the current problem:
 
-````java
-        ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
-        ReconfigurationPlan plan = ra.solve(origin, cstrs);
-
-````
+```java
+  ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
+  ReconfigurationPlan plan = ra.solve(origin, cstrs);
+```
