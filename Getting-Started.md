@@ -28,7 +28,7 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 In this tutorial, we will reproduce the model that is depicted by the figure on the left. It represents a model composed by 4 online servers hosting 6 running VMs.
 
-[[img/gettingStarted/source.svg|frame]]
+[[img/gettingStarted/source.png|frame]]
 
 
 ### The mapping ###
@@ -123,7 +123,7 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 
 If this plan is applyed, the resulting model, accesible through `plan.getResultingModel()` will be:
 
-[[img/gettingStarted/destination.svg|frame]]
+[[img/gettingStarted/destination.png|frame]]
 
 The actions schedule has been infered from the actions semantics but also a theroretical estimation
 of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data.
