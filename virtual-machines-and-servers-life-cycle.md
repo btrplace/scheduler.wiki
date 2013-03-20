@@ -2,4 +2,4 @@
 
 ## VMs life cycle ##
 
-[[VMlifeCycle.png|frame|align=center]]
+[[img/lifeCycle/VMlifeCycle.png|frame|align=center]]
