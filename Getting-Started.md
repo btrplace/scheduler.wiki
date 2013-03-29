@@ -122,11 +122,9 @@ If this plan is applyed, the resulting model, accesible through `plan.getResulti
 The actions schedule has been infered from the actions semantics but also a theroretical estimation
 of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data.
 
-As the practical duration of the actions may exceed there estimated duration, it is not reliable to rely
-on a time-based action schedule to execute the actions on a real infrastructure.
-A solution is to extract the actions dependencies using a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). 
-This allow to infer an event-based reconfiguration plan where blocked actions are delayed until all of there
-dependencies have been met (until the unblocking actions are terminated). Here, the resulting event-based plan will be:
+The practical duration of an actions may exceed its estimated duration. It is then not safe
+to rely only on the time-based schedule to execute a reconfiguration plan on a real infrastructure.
+A solution is to extract the actions dependencies using a [DependencyBasedPlanApplier](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). This produces an event-based reconfiguration plan where blocked actions are delayed until there dependencies have been met (*i.e* until the unblocking actions are terminated). Here, the resulting event-based plan will be:
 
 |Dependency    |                    Action |
 |-------------     | --------------------------|
