@@ -123,12 +123,15 @@ The actions schedule has been infered from the actions semantics but also a ther
 of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data.
 
 As the practical duration of the actions may exceed there estimated duration, it is not reliable to rely
-on a time-based action schedule. A solution is to extract a dependency-based schedule from it using 
-a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). Here, the resulting event-based plan will be:
+on a time-based action schedule to execute the actions on a real infrastructure.
+A solution is to extract the actions dependencies using a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html btrplace/plan/DependencyBasedPlanApplier.html). 
+This allow to infer an event-based reconfiguration plan where blocked actions are delayed until all of there
+dependencies have been met (until the unblocking actions are terminated). Here, the resulting event-based plan will be:
 
-|Pre-condition     |                    Action |
+|Dependency    |                    Action |
 |-------------     | --------------------------|
-| - | migrate vm5 from n3 to n2 && migrate vm3 from n1 to n2 |
+| - | migrate vm5 from n3 to n2 |
+| - | migrate vm3 from n1 to n2 |
 | migrate vm3 from n1 to n2 | migrate vm6 from n4 to n1 |
 |migrate vm6 from n4 to n1 | shutdown n4 |
 |migrate vm5 from n3 to n2 | allocate 3 "cpu" on vm1
