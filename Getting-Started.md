@@ -124,7 +124,7 @@ of the actions duration. By default, each action takes one second to complete. T
 
 As the practical duration of the actions may exceed there estimated duration, it is not reliable to rely
 on a time-based action schedule to execute the actions on a real infrastructure.
-A solution is to extract the actions dependencies using a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html btrplace/plan/DependencyBasedPlanApplier.html). 
+A solution is to extract the actions dependencies using a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). 
 This allow to infer an event-based reconfiguration plan where blocked actions are delayed until all of there
 dependencies have been met (until the unblocking actions are terminated). Here, the resulting event-based plan will be:
 
