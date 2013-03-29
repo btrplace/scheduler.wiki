@@ -121,3 +121,13 @@ If this plan is applyed, the resulting model, accesible through `plan.getResulti
 
 The actions schedule has been infered from the actions semantics but also a theroretical estimation
 of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data.
+
+As the practical duration of the actions may exceed there estimated duration, it is not reliable to rely
+on a time-based action schedule. A solution is to extract a dependency-based schedule from it using 
+a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). Here, the resulting event-based plan will be:
+
+[] -> {action=migrate(vm=00000000-0000-0000-0000-000000000005, from=00000000-0000-0001-0000-000000000003, to=00000000-0000-0001-0000-000000000002)}
+[] -> {action=migrate(vm=00000000-0000-0000-0000-000000000003, from=00000000-0000-0001-0000-000000000001, to=00000000-0000-0001-0000-000000000002)}
+[{action=migrate(vm=00000000-0000-0000-0000-000000000003, from=00000000-0000-0001-0000-000000000001, to=00000000-0000-0001-0000-000000000002)}] -> {action=migrate(vm=00000000-0000-0000-0000-000000000006, from=00000000-0000-0001-0000-000000000004, to=00000000-0000-0001-0000-000000000001)}
+[{action=migrate(vm=00000000-0000-0000-0000-000000000006, from=00000000-0000-0001-0000-000000000004, to=00000000-0000-0001-0000-000000000001)}] -> {action=shutdown(node=00000000-0000-0001-0000-000000000004)}
+[{action=migrate(vm=00000000-0000-0000-0000-000000000005, from=00000000-0000-0001-0000-000000000003, to=00000000-0000-0001-0000-000000000002)}] -> {action=allocate(vm=00000000-0000-0000-0000-000000000001, on=00000000-0000-0001-0000-000000000003, rc=cpu, amount=3)}
