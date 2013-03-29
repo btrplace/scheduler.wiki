@@ -78,12 +78,6 @@ A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidoc
 The following code creates 5 constraints:
 
 ```java
-//We disallow CPU overbooking, so each unit of
-//virtual resource consumes one unit of physical
-//resource on every node
-Set<UUID> allNodes = new HashSet<UUID>(Arrays.asList(n1, n2, n3, n4));
-Overbook cpuOverbook = new Overbook(allNodes, "cpu", 1);      
-
 //VM2 and VM3 must be running on distinct nodes
 Spread s = new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3)));
 
@@ -93,7 +87,7 @@ Preserve cpu4vm1 = new Preserve(Collections.singleton(vm1), "cpu", 3);
 //node N4 must be offline
 Offline offN4 = new Offline(Collections.singleton(n4));
   
-Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpuOverbook, cpu4vm1, offN4));
+Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4vm1, offN4));
 ```
 
 ## Use BtrPlace to compute a viable model ##
