@@ -126,8 +126,9 @@ As the practical duration of the actions may exceed there estimated duration, it
 on a time-based action schedule. A solution is to extract a dependency-based schedule from it using 
 a DependencyBasedPlanApplier (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). Here, the resulting event-based plan will be:
 
-[] -> {action=migrate(vm=00000000-0000-0000-0000-000000000005, from=00000000-0000-0001-0000-000000000003, to=00000000-0000-0001-0000-000000000002)}
-[] -> {action=migrate(vm=00000000-0000-0000-0000-000000000003, from=00000000-0000-0001-0000-000000000001, to=00000000-0000-0001-0000-000000000002)}
-[{action=migrate(vm=00000000-0000-0000-0000-000000000003, from=00000000-0000-0001-0000-000000000001, to=00000000-0000-0001-0000-000000000002)}] -> {action=migrate(vm=00000000-0000-0000-0000-000000000006, from=00000000-0000-0001-0000-000000000004, to=00000000-0000-0001-0000-000000000001)}
-[{action=migrate(vm=00000000-0000-0000-0000-000000000006, from=00000000-0000-0001-0000-000000000004, to=00000000-0000-0001-0000-000000000001)}] -> {action=shutdown(node=00000000-0000-0001-0000-000000000004)}
-[{action=migrate(vm=00000000-0000-0000-0000-000000000005, from=00000000-0000-0001-0000-000000000003, to=00000000-0000-0001-0000-000000000002)}] -> {action=allocate(vm=00000000-0000-0000-0000-000000000001, on=00000000-0000-0001-0000-000000000003, rc=cpu, amount=3)}
+|Pre-condition     |                    Action |
+|-------------     | --------------------------|
+| - | migrate vm5 from n3 to n2 && migrate vm3 from n1 to n2 |
+| migrate vm3 from n1 to n2 | migrate vm6 from n4 to n1 |
+|migrate vm6 from n4 to n1 | shutdown n4 |
+|migrate vm5 from n3 to n2 | allocate 3 "cpu" on vm1
