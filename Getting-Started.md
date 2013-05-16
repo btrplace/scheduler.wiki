@@ -139,7 +139,7 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 A couple of getters/setters allows to tune basic parameters of the algorithm. These methods
 are in [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html)
 
-### Optimizing ###
+### Optimizing the computed solution###
 
 By default, Btrplace stops once a solution has been found. However, it might be worthy to let it try to
 improve the solution if a [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) has been set to optimize a solution to the possible.
