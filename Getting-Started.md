@@ -133,3 +133,24 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 | migrate vm3 from n1 to n2 | migrate vm6 from n4 to n1 |
 |migrate vm6 from n4 to n1 | shutdown n4 |
 |migrate vm5 from n3 to n2 | allocate 3 "cpu" on vm1
+
+## Basic tuning the solving process ##
+
+### Optimizing ###
+
+By default, Btrplace stops once a solution has been found. However, it might be worthy to let it try to
+improve the solution if an Objective is set.
+
+* The method `ChocoReconfigurationAlgorihm.doOptimize(boolean)` tells BtrPlace if it can continue searching
+once a first solution has been computed
+
+* The method `ChocoReconfigurationAlgorihm.setObjective(boolean)` declare the [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) to consider when solving a problem. By default, it is [MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/minMTTR/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible.
+
+
+### Setting a timeout ###
+
+By default, BtrPlace will stop the solving process until a solution has been found. Solving big or hard problems may then take a non-reasonnable time (from milliseconds to hours or even days). The method `ChocoReconfigurationAlgorihm.setTimeLimit(int)` specifies a timeout value.
+
+### Repair mode ###
+
+B 
