@@ -22,9 +22,9 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 * The [mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) (required) declares the current servers states and the current VMs states and placement.
 
-* a serie of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
+* a serie of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
 
-* some [attributes] (http://btrp.inria.fr:8080/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/ModelView.html) (optional that indicate options for certain elements.
+* some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) (optional that indicate options for certain elements.
 
 In this tutorial, we will reproduce the model that is depicted by the figure on the left. It represents a model composed by 4 online servers hosting 6 running VMs.
 
@@ -53,7 +53,7 @@ Model origin = new DefaultModel(map);
 
 ### Describing the current resource usage with Views##
 
-In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.php?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
+In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
 
 Below is the snippet to declare a resource called "cpu" and attach it to the model `origin`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
 
@@ -73,7 +73,7 @@ origin.attach(rcCPU);
 
 ## Stating constraints ##
 
-A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
+A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
 
 The following code creates 5 constraints:
 
