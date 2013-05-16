@@ -14,6 +14,6 @@ The following tutorials illustrate how to extend the reconfiguration algorithm o
 
 * Adding a duration evaluators
 
-* Adding a new satisfaction-oriented constraints
+* Adding a new satisfaction constraint
 
-* Adding a new optimization-oriented constraints
+* Adding a new optimization constraint
