@@ -136,6 +136,9 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 
 ## Basic tuning the solving process ##
 
+A couple of getters/setters allows to tune the basic parameters of the solving process. These methods
+are in [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html)
+
 ### Optimizing ###
 
 By default, Btrplace stops once a solution has been found. However, it might be worthy to let it try to
@@ -144,13 +147,13 @@ improve the solution if an Objective is set.
 * The method `ChocoReconfigurationAlgorihm.doOptimize(boolean)` tells BtrPlace if it can continue searching
 once a first solution has been computed
 
-* The method `ChocoReconfigurationAlgorihm.setObjective(boolean)` declare the [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) to consider when solving a problem. By default, it is [MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/minMTTR/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible.
+* The method `ChocoReconfigurationAlgorihm.setObjective(boolean)` declares the [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) to consider when solving a problem. By default, it is [MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/minMTTR/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible.
 
 
 ### Setting a timeout ###
 
-By default, BtrPlace will stop the solving process until a solution has been found. Solving big or hard problems may then take a non-reasonnable time (from milliseconds to hours or even days). The method `ChocoReconfigurationAlgorihm.setTimeLimit(int)` specifies a timeout value.
+By default, BtrPlace stops the solving process until a solution has been found. Solving big or hard problems may then take a non-reasonnable time (from milliseconds to hours or even days). The method `ChocoReconfigurationAlgorihm.setTimeLimit(int)` specifies a timeout value.
 
 ### Repair mode ###
 
-B 
+By default, BtrPlace considers every VMs when it solves a model. This may lead to a long solving process even when a single constraint is violated by the placement of a single VM. A solution to speed up the solving process is to use the _repair_ approach. When enabled, BtrPlace will only consider a reduced set of VMs. The downside is that in some corner cases, it may not be able to compute a solution. 
