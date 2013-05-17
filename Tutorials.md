@@ -4,6 +4,8 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 ## Using BtrPlace ##
 
+* [Install BtrPlace](https://github.com/fhermeni/btrplace-solver/blob/master/README.md)
+
 * [[Getting Started]]: Solve your first problem using BtrPlace
 
 * [[Basic Tuning]]: How to tune the a reconfiguration algorithm
