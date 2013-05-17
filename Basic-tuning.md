@@ -39,6 +39,8 @@ There is only a few [implementations](http://btrp.inria.fr/apidocs/releases/btrp
 The following code makes a new evaluator and associates it to the action of VM live-migration. The evaluator states the action duration equals the amount of memory allocated to the VM plus 3 seconds:
 
 ```java
+  ChocoReconfigurationAlgorithm cra = ...
+  ...
   DurationEvaluators devs = cra.getDurationEvaluators();
 
   DurationEvaluator ev = new DurationEvaluator() {
