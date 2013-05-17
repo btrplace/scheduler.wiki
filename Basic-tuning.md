@@ -10,7 +10,7 @@ The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrpla
 By default, BtrPlace estimates an action takes 1 second to complete. This can be changed to reflect your
 infrastructure more properly.
 
-The action duration is estimated from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/0.29/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter.
+The action duration is estimated from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter.
 
 The `DurationEvaluators` allows to register one [DurationEvaluator (http://btrp.inria.fr/apidocs/releases/btrplace/solver/0.29/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) per action. Such an evaluator will be used automatically by the reconfiguration algorithm to get the estimated duration of an action on a given VM.
 
