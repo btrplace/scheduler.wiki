@@ -6,6 +6,8 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 * [[Getting Started]]: Solve your first problem using BtrPlace
 
+* [[Basic Tuning]]: How to tune the solving process
+
 * [[JSON serialization]]: How-to serialize and un-serialize the BtrPlace primitives
 
 ## Extending BtrPlace ##
@@ -14,6 +16,6 @@ The following tutorials illustrate how to extend the reconfiguration algorithm o
 
 * Adding a duration evaluators
 
-* Adding a new satisfaction-oriented constraints
+* Adding a new satisfaction constraint
 
-* Adding a new optimization-oriented constraints
+* Adding a new optimization constraint
