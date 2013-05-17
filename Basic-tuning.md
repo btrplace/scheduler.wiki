@@ -1,9 +1,9 @@
 # Basic tuning of the reconfiguration algorithm #
 
-[Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/BasicTuning.java)
 
 
-The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters.
+The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a basic model and tune the reconfiguration algorithm. [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/BasicTuning.java)
+
 
 ## Customizing the estimated action duration ##
 
@@ -16,7 +16,7 @@ The `DurationEvaluators` allows to register one [DurationEvaluator](http://btrp.
 
 There is only a few [implementations](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) of `DurationEvaluator` and these may not cover all your needs. If you need to develop your own, just make a new implementation and register it inside the `DurationEvaluators` associated to the reconfiguration algorithm.
 
-The following code makes a new evaluator and associates it to the action of VM live-migration. The evaluator states the action duration equals the amount of memory allocated to the VM plus 3 seconds:
+The following code makes a new evaluator and associates it to the action of VM live-migration. The evaluator states the action duration equals the amount of memory allocated to the VM plus 3 seconds (see method `customizeMigrationDution` in the tutorial source code):
 
 ```java
   ChocoReconfigurationAlgorithm cra = ...
