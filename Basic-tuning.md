@@ -43,6 +43,17 @@ once a first solution has been computed
 
 * `ChocoReconfigurationAlgorihm.setObjective(boolean)` declares the [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) to consider when solving a problem. By default, it is [MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/minMTTR/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible.
 
+The following output is the resulting statistics. The solving process is not deterministic, so the results may differ on your machine:
+
+```
+100 node(s); 600 VM(s); 20 constraint(s); optimize; timeout: 5s
+Building duration: 902ms (core-RP) + 22ms (specialization)
+After 5030ms of search (timeout): 3965 opened search node(s), 5549 backtrack(s), 3 solution(s):
+  1) at 403ms: 812 node(s), 20 backtrack(s), objective: 368
+  2) at 604ms: 1624 node(s), 33 backtrack(s), objective: 236
+	3) at 804ms: 2436 node(s), 44 backtrack(s), objective: 140
+```
+
 ## Setting a timeout ##
 
 By default, BtrPlace stops the solving process until a solution has been found. Solving big or hard problems may then take a non-reasonnable time (from milliseconds to hours or even days). `ChocoReconfigurationAlgorihm.setTimeLimit(int)` specifies a timeout value. This timeout must be set carefully. If the value is too big, BtrPlace may waste some time at trying to improve a solution. If the value is too short, BtrPlace may not have enough time to compute a single solution.
