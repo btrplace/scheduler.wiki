@@ -1,8 +1,8 @@
 # Basic tuning of the reconfiguration algorithm #
 
+The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters.
 
-
-The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a basic model and tune the reconfiguration algorithm. [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/BasicTuning.java)
+In this tutorial, we create a model involving 100 nodes and 600 VMs. The stated constraints makes some of the VMs ask for more network bandwidth. Btrplace must then compute a plan that relocate some VMs to satisfy the constraints. [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/BasicTuning.java)
 
 
 ## Customizing the estimated action duration ##
