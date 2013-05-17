@@ -1,5 +1,8 @@
 # Basic tuning of the reconfiguration algorithm #
 
+[Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/BasicTuning.java)
+
+
 The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters.
 
 ## Optimizing the computed solution##
