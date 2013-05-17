@@ -51,7 +51,7 @@ Building duration: 902ms (core-RP) + 22ms (specialization)
 After 5030ms of search (timeout): 3965 opened search node(s), 5549 backtrack(s), 3 solution(s):
   1) at 403ms: 812 node(s), 20 backtrack(s), objective: 368
   2) at 604ms: 1624 node(s), 33 backtrack(s), objective: 236
-	3) at 804ms: 2436 node(s), 44 backtrack(s), objective: 140
+3) at 804ms: 2436 node(s), 44 backtrack(s), objective: 140
 ```
 
 ## Setting a timeout ##
