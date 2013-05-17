@@ -8,11 +8,9 @@ The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrpla
 By default, BtrPlace estimates an action takes 1 second to complete. This can be changed to reflect your
 infrastructure more properly.
 
-For each kind of action, a [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) estimates its duration. These evaluators are accessiblefrom the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter.
+For each kind of action, a [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) estimates its duration. These evaluators are accessiblefrom the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter. There is only a few [implementations](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) of `DurationEvaluator`. If you need to develop your own, just make a new implementation and register it inside the `DurationEvaluators` associated to the reconfiguration algorithm.
 
-There is only a few [implementations](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) of `DurationEvaluator` and these may not cover all your needs. If you need to develop your own, just make a new implementation and register it inside the `DurationEvaluators` associated to the reconfiguration algorithm.
-
-The following snipped makes a new evaluator and associates it to the action of VM live-migration. The evaluator states the action duration equals the amount of memory allocated to the VMs plus 3 seconds (see method `customizeMigrationDution` in the tutorial source code):
+The following snipped makes a new evaluator and associates it to the action of VM live-migration. This evaluator states the action duration equals the amount of memory allocated to the VMs plus 3 seconds (see method `customizeMigrationDution` in the tutorial source code):
 
 ```java
   ChocoReconfigurationAlgorithm cra = ...
@@ -39,7 +37,7 @@ once a first solution has been computed
 
 * `ChocoReconfigurationAlgorihm.setObjective(boolean)` declares the [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) to consider when solving a problem. By default, it is [MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/minMTTR/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible.
 
-The following output is the statistics related to the solving process. These are obtained using `ChocoReconfigurationAlgorithm.getSolvingStatistics()`. As the solving process is not deterministic, so the results may differ on your machine:
+The following output is the statistics related to the solving process of our sample model. The statistics were obtained using `ChocoReconfigurationAlgorithm.getSolvingStatistics()`. As the solving process is not deterministic, so the results may differ on your machine:
 
 ```
 100 node(s); 600 VM(s); 20 constraint(s); optimize; timeout: 5s
@@ -60,7 +58,7 @@ By default, BtrPlace considers every VMs when it solves a model. This may lead t
 
 `ChocoReconfigurationAlgorihm.doRepair(boolean)` allows to enable/disable the repair approach.
 
-The following output corresponds to our model once the repair mode enabled. With regards to the previous resolution, BtrPlace only focuses on 20 VMs instead of 600 VMs. The solving process duration decreased from 800ms to 100ms while providing a solution with the same quality (_i.e_ the same objective value).
+The following output shows the statistics about the resolution of our sample problem using the repair mode. With regards to the previous resolution, BtrPlace only focuses on 20 VMs instead of 600 VMs. The solving process duration decreased from 800ms to 100ms while providing a solution with the same quality (_i.e_ the same objective value).
 
 ```
 100 node(s); 600 VM(s) (20 managed); 20 constraint(s); optimize; timeout: 5s
