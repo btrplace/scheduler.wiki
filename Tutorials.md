@@ -6,7 +6,7 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 * [[Getting Started]]: Solve your first problem using BtrPlace
 
-* [[Basic Tuning]]: How to tune the solving process
+* [[Basic Tuning]]: How to tune the a reconfiguration algorithm
 
 * [[JSON serialization]]: How-to serialize and un-serialize the BtrPlace primitives
 
