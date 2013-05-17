@@ -158,3 +158,5 @@ By default, BtrPlace stops the solving process until a solution has been found. 
 By default, BtrPlace considers every VMs when it solves a model. This may lead to a non-reasonnable solving process duration when a few number of constraints are violated. The _repair_ approach addresses that problem by trying to reduce as possible the number of VMs to consider in the model. The downside is that in some corner cases, it may not be able to compute a solution. 
 
 `ChocoReconfigurationAlgorihm.doRepair(boolean)` allows to enable/disable the repair approach
+
+### Customizing the estimated action duration
