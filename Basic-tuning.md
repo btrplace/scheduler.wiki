@@ -30,4 +30,6 @@ infrastructure more properly.
 
 The action duration is estimated from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/0.29/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided by it can be accessed/changed from a getter/setter.
 
-This object allows the develop to register one [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/0.29/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) per action. Such an evaluator will provide the estimated duration of an action on a given VM.
+The `DurationEvaluators` allows to register one [DurationEvaluator (http://btrp.inria.fr/apidocs/releases/btrplace/solver/0.29/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) per action. Such an evaluator will be used automatically by the reconfiguration algorithm to get the estimated duration of an action on a given VM.
+
+There is only a few [implementations](http://btrp.inria.fr/apidocs/releases/btrplace/solver/0.29/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) of `DurationEvaluator` and of course, these may not cover all your needs. If you need to develop your own, just make an new implementation and register it inside the `DurationEvaluators` associated to the reconfiguration algorithm.
