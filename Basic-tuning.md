@@ -58,7 +58,7 @@ By default, BtrPlace considers every VMs when it solves a model. This may lead t
 
 `ChocoReconfigurationAlgorihm.doRepair(boolean)` allows to enable/disable the repair approach.
 
-The following output shows the statistics about the resolution of our sample problem using the repair mode. With regards to the previous resolution, BtrPlace only focuses on 20 VMs instead of 600 VMs. The solving process duration decreased from 800ms to 100ms while providing a solution with the same quality (_i_._e_ the same objective value).
+The following output shows the statistics about the resolution of our sample problem using the repair mode. With regards to the previous resolution, BtrPlace only focuses on 20 VMs instead of 600 VMs. The solving process duration decreased from 800ms to 100ms while providing a solution with the same quality (ie. the same objective value).
 
 ```
 100 node(s); 600 VM(s) (20 managed); 20 constraint(s); optimize; timeout: 5s
