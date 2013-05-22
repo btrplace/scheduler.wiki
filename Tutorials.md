@@ -14,8 +14,6 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 The following tutorials illustrate how to extend the reconfiguration algorithm of BtrPlace
 
-* Adding a duration evaluators
-
 * Adding a new satisfaction constraint
 
 * Adding a new optimization constraint
