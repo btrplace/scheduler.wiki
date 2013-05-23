@@ -1,5 +1,7 @@
 # Life cycle of the VMs and the servers #
 
+This document presents the possible state for a VM or a node. This states are specified to BtrPlace through the [Mapping]((http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) embedded in the [Model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html).
+
 ## VMs life cycle ##
 
 [[img/lifeCycle/VMlifeCycle.png|frame|align=center]]
