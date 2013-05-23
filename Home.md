@@ -7,5 +7,5 @@ This wiki is the main source of documentation for developers and users working w
 
 | [[img/howto.png|title="How-to"]] |[[img/internals.png]] |
 |:---------------:|:-----:|
-|**How-to** | **BtrPlace internals**|
+|[[**How-to**|Tutorials]] | **BtrPlace internals**|
 | about the basic usages of BtrPlace  | Documentation for developers|
