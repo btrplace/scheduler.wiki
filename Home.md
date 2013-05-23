@@ -1,7 +1,11 @@
 # Btrplace-solver Wiki #
 
-This wiki aggregates some documentation related to BtrPlace.
+Welcome to the wiki of BtrPlace.
+BtrPlace is an open-source virtual machines placement algorithm for hosting platforms.
 
-* [[Tutorials]]: How-to use or extend BtrPlace
+This wiki is the main source of documentation for developers and users working with (or contributing to) BtrPlace. If this is your first time hearing about BtrPlace, we recommend starting with the [BtrPlace website](http://btrp.inria.fr).
 
-* [[Inside BtrPlace]]: How BtrPlace works internally.
+
+|[[Tutorials]]     | [[Inside BtrPlace]] |
+|-------------| --------------------------|
+|How-to about the basic usages of BtrPlace  | BtrPlace internals|
