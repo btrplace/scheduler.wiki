@@ -4,7 +4,7 @@ This document presents the possible state for a VM or a node. This states are sp
 
 ## VMs life cycle ##
 
-[[img/lifeCycle/VMlifeCycle.png|frame|align=center]]
+[[img/lifeCycle/VMlifeCycle.png|frame|float|align=center]]
 
 This finite-state automaton depicts the lifecycle of a VM
 inside BtrPlace. The possible states are ``Init``, ``Ready``, ``Running``, ``Sleeping``, ``Killed``. The state of a VM is changed using an [action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Action.html) on it.
