@@ -3,3 +3,16 @@
 ## VMs life cycle ##
 
 [[img/lifeCycle/VMlifeCycle.png|frame|align=center]]
+
+This finite-state automaton depicts the lifecycle of a VM
+inside BtrPlace. The possible states are ``Init``, ``Ready``, ``Running``, ``Sleeping``, ``Killed``. The state of a VM is changed using an [action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Action.html) on it.
+
+* ``Init``: depicts a VM that is unknown by BtrPlace. Typically, a new VM that is even not configured.
+
+* ``Ready``: the VM has been configured through the [``forgeVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ForgeVM.html) action. The VM is now ready to be boot on a node using the [``bootVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/BootVM.html) action.
+
+* ``Running``: the VM is running on a node. Using the [``shutdownVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownVM.html) action, it will be set back to the ``Ready`` state. Using the [``suspendVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SuspendVM.html) action, it will be setto the ``Sleeping`` state. The [``relocateVM``] action is an abstract action. There is currently two possible approach to relocate a VM. First, using a [``migration``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/MigrateVM.html), second using a [[re-instantiation]].
+
+* ``Sleeping``: the VM is has been *suspended on a node disk*. The [``resumeVM```](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ResumeVM.html) set the VM back to the ``Running`` state
+
+* ``Killed``: the VM has been destroyed. It will no longer be referenced inside BtrPlace. This state can be obtained from any other state using the [``killVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/KillVM.html) action
