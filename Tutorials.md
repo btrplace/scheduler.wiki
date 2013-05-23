@@ -7,17 +7,14 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 ### [[Install BtrPlace]] ###
 
 Not really a tutorial. This just explains how to download, integrate or compile BtrPlace.
-
 **Keywords:** maven, git, java
 
 ### [[Getting Started]] ###
 This tutorial presents how to solve a simple problem using BtrPlace.
-
 **Keywords:** VM and node lifecycle, Model, Mapping, View, Reconfiguration algorithm, Reconfiguration Plan, actions, Satisfaction-oriented constraints, Spread, Preserve, Offline
 
 ### [[Basic Tuning]] ###
 This tutorial presents how to tune a reconfiguration algorithm to speed it up or increase the quality of the computed solutions.
-
 **Keywords:** actions duration, optimizer, timeout, repair mode.
 
 ## Extending BtrPlace ##
