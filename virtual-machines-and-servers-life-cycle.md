@@ -21,3 +21,5 @@ inside BtrPlace. The possible states are ``Init``, ``Ready``, ``Running``, ``Sle
 * ``Killed``: the VM has been destroyed. It will no longer be referenced inside BtrPlace. This state can be obtained from any other state using the [``killVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/KillVM.html) action
 
 When BtrPlace solves a problem, it considers the state of the VMs stays unchanged expect if constraints forces the changes. However, BtrPlace only allows one state transition per VM. It is then not possible to have a VM in the ``Running`` state and to re-locate it twice. Or have a VM in the ``Ready`` state, and asks for BtrPlace to put it in the ``Sleeping`` state.
+
+## Lifecycle of a node ##
