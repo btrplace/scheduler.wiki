@@ -6,8 +6,7 @@ This document presents the possible state for a VM or a node. This states are sp
 ## Lifecycle of a VM##
 
 
-The following finite-state automaton depicts the lifecycle of a VM
-inside BtrPlace. The possible states are ``Init``, ``Ready``, ``Running``, ``Sleeping``, ``Killed``. The state of a VM is changed using an [action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Action.html) on it.
+The following finite-state automaton depicts the lifecycle of a VM inside BtrPlace. The possible states are ``Init``, ``Ready``, ``Running``, ``Sleeping``, ``Killed``. The state of a VM is changed using an [action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Action.html) on it.
 
 [[img/lifeCycle/VMlifeCycle.png|float]]
 
@@ -21,8 +20,14 @@ inside BtrPlace. The possible states are ``Init``, ``Ready``, ``Running``, ``Sle
 
 * ``Killed``: the VM has been destroyed. It will no longer be referenced inside BtrPlace. This state can be obtained from any other state using the [``killVM``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/KillVM.html) action
 
-When BtrPlace solves a problem, it considers the state of the VMs stays unchanged expect if constraints forces the changes. However, BtrPlace only allows one state transition per VM. It is then not possible to have a VM in the ``Running`` state and to re-locate it twice. Or have a VM in the ``Ready`` state, and asks for BtrPlace to put it in the ``Sleeping`` state.
+When BtrPlace solves a problem, it considers the state of the VMs stays unchanged expect if constraints forces the change. BtrPlace only allows one state transition per VM. It is then not possible to have a VM in the ``Running`` state and to re-locate it twice. Or have a VM in the ``Ready`` state, and asks for BtrPlace to put it in the ``Sleeping`` state.
 
 ## Lifecycle of a node ##
+
+The following finite-state automaton depicts the lifecycle of a node inside BtrPlace. The possible states are ``Offline``, and ``Online``. The state of a node is changed using an [action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Action.html) on it.
+
+* ``Offline``: the node  is not powered. It can not host any VMs. The [``bootNode``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/BootNode.html) actions makes it ``Online``.
+
+* ``Online``: the node is powered up and can be used to host ``Running`` or ``Sleeping`` VMs. The action [``shutdownNode``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownNode.html) turns it off and set it back to the ``Offline`` state.
 
 [[img/lifeCycle/nodeLifeCycle.png|float]]
