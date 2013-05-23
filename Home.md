@@ -8,4 +8,4 @@ This wiki is the main source of documentation for developers and users working w
 | [[img/howto.png|title="How-to"]] |[[img/internals.png]] |
 |:---------------:|:-----:|
 |**[[Tutorials]]** | **[[Inside BtrPlace]]**|
-| about the basic usages of BtrPlace  | Documentation for developers|
+| Basic usages of BtrPlace  | Documentation for developers|
