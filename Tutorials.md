@@ -18,10 +18,6 @@ This tutorial presents how to tune a reconfiguration algorithm to speed it up or
 
 **Keywords:** Actions duration; Optimisation Constraint; Timeout; Repair mode, Overbook.
 
-## Extending BtrPlace ##
+### [[Custom Satisfaction Constraint]] ###
 
-The following tutorials illustrate how to extend the reconfiguration algorithm of BtrPlace
-
-* A New Satisfaction Constraint
-
-* A New Optimization Constraint
+### [[Custom Optimization Constraint]] ###
