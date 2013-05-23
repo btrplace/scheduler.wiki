@@ -28,7 +28,7 @@ The following finite-state automaton depicts the lifecycle of a node inside BtrP
 
 [[img/lifeCycle/nodeLifeCycle.png|float]]
 
-* ``Offline``: the node  is not powered. It can not host any VMs. The [``bootNode``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/BootNode.html) actions makes it ``Online``.
+* ``Offline``: the node  is not powered. It can not host any VMs. The [``bootNode``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/BootNode.html) action makes it ``Online``.
 
 * ``Online``: the node is powered up and can be used to host ``Running`` or ``Sleeping`` VMs. The action [``shutdownNode``](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownNode.html) turns it off and set it back to the ``Offline`` state.
 
