@@ -4,11 +4,21 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 ## Using BtrPlace ##
 
-* [Install BtrPlace](https://github.com/fhermeni/btrplace-solver/blob/master/README.md)
+### [[Install BtrPlace]] ###
 
-* [[Getting Started]]: Solve your first problem using BtrPlace
+Not really a tutorial. This just explains how to download, integrate or compile BtrPlace.
 
-* [[Basic Tuning]]: How to tune the a reconfiguration algorithm
+**Keywords:** maven, git, java
+
+### [[Getting Started]] ###
+This tutorial presents how to solve a simple problem using BtrPlace.
+
+**Keywords:** VM and node lifecycle, Model, Mapping, View, Reconfiguration algorithm, Reconfiguration Plan, actions, Satisfaction-oriented constraints, Spread, Preserve, Offline
+
+### [[Basic Tuning]] ###
+This tutorial presents how to tune a reconfiguration algorithm to speed it up or increase the quality of the computed solutions.
+
+**Keywords:** actions duration, optimizer, timeout, repair mode.
 
 ## Extending BtrPlace ##
 
