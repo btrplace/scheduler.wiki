@@ -107,9 +107,9 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 
 |Schedule     |                    Action |
 |-------------| --------------------------|
-|0:00 to 0:01 | migrate vm5 from n3 to n2
-|0:00 to 0:01 | migrate vm3 from n1 to n2
-|0:01 to 0:02 | migrate vm6 from n4 to n1
+|0:00 to 0:01 | boot vm5 on n2 then allocate 2 "mem" and 3 "cpu" resources
+|0:00 to 0:01 | shutdown vm4
+|0:01 to 0:02 | migrate vm6 from n4 to n3
 |0:02 to 0:03 | shutdown n4
 |0:03 to 0:03 | allocate 3 "cpu" on vm1
 
@@ -124,13 +124,14 @@ The practical duration of an actions may exceed its estimated duration. It is th
 to rely only on the time-based schedule to execute a reconfiguration plan on a real infrastructure.
 A solution is to extract the actions dependencies using a [DependencyBasedPlanApplier](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). This produces an event-based reconfiguration plan where blocked actions are delayed until there dependencies have been met (i.e. until the unblocking actions are terminated). Here, the resulting event-based plan will be:
 
+
 |Dependency    |                    Action |
 |-------------     | --------------------------|
-| - | migrate vm5 from n3 to n2 |
-| - | migrate vm3 from n1 to n2 |
-| migrate vm3 from n1 to n2 | migrate vm6 from n4 to n1 |
-|migrate vm6 from n4 to n1 | shutdown n4 |
-|migrate vm5 from n3 to n2 | allocate 3 "cpu" on vm1
+| - | boot vm5 on n2 |
+| - | shutdown vm4 |
+| shutdown vm4 | migrate vm6 from n4 to n3 |
+|migrate vm6 from n4 to n3 | shutdown n4 |
+|shutdown vm4 | allocate 3 "cpu" on vm1
 
 ## Conclusion ##
 
