@@ -106,13 +106,15 @@ Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4
 
 ## Use BtrPlace to compute a viable model ##
 
-If we oppose the model `origin` with the set of constraints:
+If we oppose the model `origin` to the stated constraints:
 
 * `spread(vm2, vm3)` is not satisfied in `mo` as both VMs are running on `n1`.
 * `preserve(vm1, "cpu", 3)` is not satisfied as the VMs currently has 2 virtual CPUs.
-* `offline(n4)` is not satisfied as `n4` is online.
+* `offline(n4)` is not satisfied as `n4` is online
+* `ready(vm4)` is not satisfied as `vm4` is running
+* `running(vm5)` is not satisfied as `vm5` is ready.
 
-Using Btrplace, it is possible to compute a new model that satisfies all the stated constraints. The following snipped instantiates the default reconfiguration algorithm and solve the current problem:
+Using Btrplace, it is possible to try to compute a new model that satisfies all the stated constraints. The following snipped instantiates the default reconfiguration algorithm and solve the current problem:
 
 ```java
 ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
