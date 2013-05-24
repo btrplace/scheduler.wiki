@@ -48,7 +48,7 @@ map.addRunningVM(vm2, n1);
 
 Model origin = new DefaultModel(map);
 ```
-BtrPlace support more states for VMs and nodes. For additional informations, see [[VMs and nodes lifecycle]].
+BtrPlace support more states for VMs and nodes. For additional informations, see [[VMs and nodes life cycle]].
 
 ### Describing the current resource usage with Views##
 
