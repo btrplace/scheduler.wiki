@@ -25,7 +25,7 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 * some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) (optional) that indicate options for certain elements.
 
-In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 6 running VMs.
+In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 5 VMs and a sixth ready for being running.
 
 [[img/gettingStarted/source.png|frame]]
 
