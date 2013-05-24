@@ -24,11 +24,6 @@ This tutorial presents how to tune a reconfiguration algorithm to speed it up or
 
 **Keywords:** Actions duration; Optimisation Constraint; Timeout; Repair mode, Overbook.
 
-## [[Migration or Re-instantiation]] ##
-This tutorial shows how using attribute, BtrPlace can infer the best relocation method for a VM.
-
-**Keywords:** Actions durations; Cloneable VM; Attributes
-
 ## [[Custom Satisfaction Constraint]] ##
 
 ## [[Custom Optimization Constraint]] ##
