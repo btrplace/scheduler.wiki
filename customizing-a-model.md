@@ -22,7 +22,7 @@ The following snipped makes a new evaluator and associates it to the action of V
   };
   //Associate the evaluator to an action.
   devs.register(MigrateVM.class, ev);
-  
+```
 
 ## Element attributes ##
 
