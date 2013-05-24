@@ -31,7 +31,7 @@ In this tutorial, we will reproduce the model that is depicted by the following 
 
 ### The mapping ###
 
-In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and place VMs `vm2` and `vm3` on it. Next it creates a model `origin`:
+In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and set VMs `vm2` and `vm3` running on it. `vm5` is indicated to be ready for being running on a node. `origin` will be the resulting model:
 
 ```java
 Mapping m = new DefaultMapping();
@@ -48,6 +48,7 @@ map.addRunningVM(vm2, n1);
 
 Model origin = new DefaultModel(map);
 ```
+BtrPlace support more states for VMs and nodes. For additional informations, see [[VMs and nodes lifecycle]].
 
 ### Describing the current resource usage with Views##
 
