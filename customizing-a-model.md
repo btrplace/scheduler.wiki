@@ -12,7 +12,7 @@ For each kind of action, a [DurationEvaluator](http://btrp.inria.fr/apidocs/rele
 [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) allow to provide additional informations
 about given elements in a model. The page [[Attributes]] describes the support attributes.
 
-As an example, it is possible to indicat a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate the VM template to use to re-instantiate a new VM if needed.
+As an example, it is possible to indicat a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate thetemplate to use to re-instantiate a new VM if needed.
 
 ## Conclusion ##
 
