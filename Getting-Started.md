@@ -23,7 +23,7 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 * a serie of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
 
-* some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) (optional that indicate options for certain elements.
+* some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) (optional) that indicate options for certain elements.
 
 In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 6 running VMs.
 
