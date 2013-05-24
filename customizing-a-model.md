@@ -55,7 +55,7 @@ for (UUID vm : mo.getMapping().getAllVMs()) {
 In the tutorial, The evaluator `MyForgeEvaluator` is used to customize the duration of a VM forge depending on its template.
 
 
-## Resolution of the problem
+## Solving the problem using migration or re-instantiation:
 
 In this tutorials, the following constraints were defined:
 
