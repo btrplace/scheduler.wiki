@@ -5,7 +5,24 @@
 By default, BtrPlace estimates an action takes 1 second to complete. This can be changed to reflect your
 infrastructure more properly.
 
-For each kind of action, a [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) estimates its duration. These evaluators are accessiblefrom the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter. using [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or [[custom|Custom Duration Evaluators]] implementations of `DurationEvaluator`.
+For each kind of action, a [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) estimates its duration. These evaluators are accessiblefrom the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter. using [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or a custom implementations of `DurationEvaluator`.
+
+The following snipped makes a new evaluator and associates it to the action of VM live-migration. This evaluator states the action duration equals the amount of memory allocated to the VMs plus 3 seconds (see method `customizeMigrationDution` in the tutorial source code):
+
+```java
+  ChocoReconfigurationAlgorithm cra = ...
+  ...
+  DurationEvaluators devs = cra.getDurationEvaluators();
+
+  DurationEvaluator ev = new DurationEvaluator() {
+    @Override
+    public int evaluate(UUID e) {
+      return rcMem.get(e) + 3;
+    }
+  };
+  //Associate the evaluator to an action.
+  devs.register(MigrateVM.class, ev);
+  
 
 ## Element attributes ##
 
