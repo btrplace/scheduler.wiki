@@ -46,6 +46,9 @@ map.addOnlineNode(n1);
 map.addRunningVM(vm3, n1);
 map.addRunningVM(vm2, n1);
 
+//vm5 is ready for being running on a node.
+map.addReadyVM(vm5);
+
 Model origin = new DefaultModel(map);
 ```
 BtrPlace support more states for VMs and nodes. For additional informations, see [[VMs and nodes life cycle]].
