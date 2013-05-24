@@ -5,7 +5,7 @@
 By default, BtrPlace estimates an action takes 1 second to complete. This can be changed to reflect your
 infrastructure more properly. For each kind of action, a [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html) estimates its duration. These evaluators are accessiblefrom the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to the `ChocoReconfigurationAlgorithm`. A default one is provided but it can be accessed/changed from a getter/setter. using [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or a custom implementations of `DurationEvaluator`.
 
-The following snipped makes a new evaluator. This evaluator states the action duration equals two times the amount of memory allocated to the VMs plus 3 seconds:
+The following snippet makes a new evaluator. This evaluator states the action duration equals two times the amount of memory allocated to the VMs plus 3 seconds:
 
 ```java
 class MyMigrationEvaluator implements DurationEvaluator {
@@ -38,7 +38,7 @@ about given elements in a model. The supported attributs are described [[here|At
 
 As an example, it is possible to indicate a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate the template to use to re-instantiate a new VM if needed.
 
-The following snipped set the template for the VMs. In addition, the *clone* attribute is set to allow their re-instantiation:
+The following snippet set the template for the VMs. In addition, the *clone* attribute is set to allow their re-instantiation:
 
 ```java
 Attributes attrs = mo.getAttributes();
