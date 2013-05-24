@@ -96,7 +96,8 @@ Preserve mem4vm5 = new Preserve(Collections.singleton(vm5), "mem", 2);
 //VM4 must be set back to the ready state
 Ready readyVM4 = new Ready(Collections.singleton(vm4)));
 
-Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4vm1, offN4, runVM5, mem4vm5, cpu4vm5, readyVM4));
+Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4vm1, offN4,
+    runVM5, mem4vm5, cpu4vm5, readyVM4));
 
 ```
 
