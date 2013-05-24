@@ -36,9 +36,22 @@ dev.register(MigrateVM.class,
 ## Element attributes ##
 
 [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) allow to provide additional informations
-about given elements in a model. The page [[Attributes]] describes the support attributes.
+about given elements in a model. The supported attributs are described [[here|Attributes]].
 
-As an example, it is possible to indicat a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate thetemplate to use to re-instantiate a new VM if needed.
+As an example, it is possible to indicat a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate the template to use to re-instantiate a new VM if needed.
+
+The following snipped set the template for all the VMs by alternating *small* and *large* templates. In addition, the *clone* attribute is set to `true` for every VM to allow their re-instantiation.
+
+```java
+Attributes attrs = mo.getAttributes();
+
+for (UUID vm : mo.getMapping().getAllVMs()) {
+  long i = vm.getLeastSignificantBits();
+  attrs.put(vm, "template", i % 2 == 0 ? "small" : "large");
+  attrs.put(vm , "clone", true);
+}        
+```
+
 
 | Schedule     | Action             |
 |--------------|-------------------
