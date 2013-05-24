@@ -11,7 +11,7 @@ Not really a tutorial. This just explains how to download, integrate or compile 
 ## [[Getting Started]] ##
 This tutorial presents how to solve a simple problem using BtrPlace.
 
-**Keywords:** VM and node lifecycle; Model; Mapping; View; Reconfiguration algorithm; Reconfiguration Plan; Actions; Satisfaction constraints; Spread; Preserve; Offline
+**Keywords:** VM and node lifecycle; Model; Mapping; View; Reconfiguration algorithm; Reconfiguration Plan; Actions; Satisfaction constraints; Spread; Preserve; Offline; Ready; Running
 
 ## [[Customizing a model]]
 This tutorial presents how to customize a model using
