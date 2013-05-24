@@ -27,9 +27,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:zoom="2.2695313"
-     inkscape:cx="53.628476"
-     inkscape:cy="112.84733"
+     inkscape:zoom="2.5798188"
+     inkscape:cx="144.26854"
+     inkscape:cy="79.124231"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="true"
@@ -37,7 +37,7 @@
      inkscape:window-height="752"
      inkscape:window-x="0"
      inkscape:window-y="22"
-     inkscape:window-maximized="1"
+     inkscape:window-maximized="0"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
@@ -60,7 +60,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -590,50 +590,35 @@
          id="tspan4241"
          x="-74.306046"
          y="656.1626">VM1</tspan></text>
-    <rect
-       style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       id="rect3101"
-       width="33.161644"
-       height="22.107763"
-       x="-53.742687"
-       y="620.10297" />
-    <text
-       xml:space="preserve"
-       style="font-size:11.05388165px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
-       x="-48.787868"
-       y="635.10773"
-       id="text3103"
-       sodipodi:linespacing="125%"><tspan
-         style="fill:#333333;fill-opacity:1;stroke:none"
-         sodipodi:role="line"
-         id="tspan3105"
-         x="-48.787868"
-         y="635.10773">VM5</tspan></text>
-    <rect
-       y="586.61597"
-       x="-20.811302"
-       height="33.161644"
-       width="33.161644"
-       id="rect3109"
-       style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       inkscape:export-filename="/Users/fhermeni/Sites/btrplace/img/source.png"
-       inkscape:export-xdpi="43.98"
-       inkscape:export-ydpi="43.98" />
-    <text
-       sodipodi:linespacing="125%"
-       id="text3111"
-       y="607.55121"
-       x="-15.79894"
-       style="font-size:11.05388165px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
-       xml:space="preserve"
-       inkscape:export-filename="/Users/fhermeni/Sites/btrplace/img/source.png"
-       inkscape:export-xdpi="43.98"
-       inkscape:export-ydpi="43.98"><tspan
-         style="fill:#333333;fill-opacity:1;stroke:none"
-         y="607.55121"
+    <g
+       id="g3081"
+       transform="translate(-33.335675,22.094575)">
+      <rect
+         inkscape:export-ydpi="43.98"
+         inkscape:export-xdpi="43.98"
+         inkscape:export-filename="/Users/fhermeni/Sites/btrplace/img/source.png"
+         style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+         id="rect3109"
+         width="33.161644"
+         height="33.161644"
+         x="-20.811302"
+         y="586.61597" />
+      <text
+         inkscape:export-ydpi="43.98"
+         inkscape:export-xdpi="43.98"
+         inkscape:export-filename="/Users/fhermeni/Sites/btrplace/img/source.png"
+         xml:space="preserve"
+         style="font-size:11.05388165px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
          x="-15.79894"
-         id="tspan3113"
-         sodipodi:role="line">VM4</tspan></text>
+         y="607.55121"
+         id="text3111"
+         sodipodi:linespacing="125%"><tspan
+           sodipodi:role="line"
+           id="tspan3113"
+           x="-15.79894"
+           y="607.55121"
+           style="fill:#333333;fill-opacity:1;stroke:none">VM4</tspan></text>
+    </g>
     <rect
        style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
        id="rect3827"
