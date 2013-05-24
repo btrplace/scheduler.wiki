@@ -2,4 +2,4 @@
 
 This page aggregates the documentation related to the BtrPlace internals
 
-* [[Virtual machines and servers life-cycle]]
+* [[VMs and nodes life-cycle]]
