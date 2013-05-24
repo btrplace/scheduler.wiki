@@ -57,13 +57,14 @@ In the tutorial, The evaluator `MyForgeEvaluator` is used to customize the durat
 
 ## Resolution of the problem
 
-In this tutorials, the following constraints are defined
+In this tutorials, the following constraints were defined:
+
 * `singleRunningCapacity({n1, n2}, 5)` to restrict to up to 5 the number of running VMs on each node
 * `gather({vm1,vm10})` to force both VMs being co-located
 * `split({vm1, vm2, vm4}, {vm5, vm6,vm8})` to force the 2 set of VMs to not share any nodes
 * `running({vm10})` to set this VM running.
 
-The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace states it was more efficient to choose a re-instantiation over a migration to relocate vm6. Indeed, its migration would take 9 seconds while its re-instantiation takes 3 seconds. BtrPlace also states it is more efficient to relocate vm5 using a migration.
+The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace stated it was more efficient to choose a re-instantiation over a migration to relocate vm6. Indeed, its migration would take 9 seconds while its re-instantiation takes 3 seconds. BtrPlace also stated it was more efficient to relocate vm5 using a migration over a re-instantiation.
 
 
 | Schedule     | Action             |
