@@ -148,4 +148,8 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 
 ## Conclusion ##
 
-That's all for this tutorial. We have seen how to create a basic model, state some satisfaction-oriented constraints and compute a plan that fix a non-viable model. Have a look to [[Basic Tuning]] to see how to tune the solving process.
+That's all for this tutorial. We have seen how to create a basic model, state some satisfaction-oriented constraints and compute a plan that fix a non-viable model. 
+
+Have a look to the [[VMs and nodes life cycle]] for a better understanding of the state management using BtrPlace or the [supported constraints](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/package-summary.html).
+
+Next tutorial is about the [[Basic Tuning]] of a reconfiguration algorithm.
