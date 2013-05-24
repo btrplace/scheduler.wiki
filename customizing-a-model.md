@@ -31,6 +31,14 @@ about given elements in a model. The page [[Attributes]] describes the support a
 
 As an example, it is possible to indicat a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate thetemplate to use to re-instantiate a new VM if needed.
 
+| Schedule     | Action             |
+|--------------|-------------------
+| 0:00 to 0:01 | boot vm10 on n1
+| 0:00 to 0:02 | forge vm6' 
+| 0:00 to 0:07 | migrate vm5 from n1 to n2
+| 0:02 to 0:03 | boot vm6' on n1
+| 0:03 to 0:04 | shutdown vm6
+
 ## Conclusion ##
 
 In this tutorial, we saw how to customize a model using attributes how to change the estimated actions duration.
