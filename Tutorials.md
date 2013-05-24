@@ -29,8 +29,6 @@ This tutorial shows how using attribute, BtrPlace can infer the best relocation 
 
 **Keywords:** Actions durations; Cloneable VM; Attributes
 
-## [[Custom Duration Evaluators]] ##
-
 ## [[Custom Satisfaction Constraint]] ##
 
 ## [[Custom Optimization Constraint]] ##
