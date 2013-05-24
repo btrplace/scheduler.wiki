@@ -13,7 +13,10 @@
    width="29.068001"
    id="svg3861"
    inkscape:version="0.48.2 r9819"
-   sodipodi:docname="internals.svg">
+   sodipodi:docname="internals.svg"
+   inkscape:export-filename="/Users/fhermeni/Research/Code/Btrplace/btrplace-solver.wiki/img/internals.png"
+   inkscape:export-xdpi="396.31"
+   inkscape:export-ydpi="396.31">
   <metadata
      id="metadata3884">
     <rdf:RDF>
@@ -22,6 +25,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
       </cc:Work>
     </rdf:RDF>
   </metadata>
