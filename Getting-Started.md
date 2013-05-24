@@ -74,6 +74,8 @@ origin.attach(rcCPU);
 
 A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
 
+Constraints control several aspects of the model (VM and nodes states, resource allocation, ...). By default, BtrPlace considers the state of a VM is not changed unless a constraint explicitely asks for a new state.
+
 The following code creates 5 constraints:
 
 ```java
@@ -86,7 +88,16 @@ Preserve cpu4vm1 = new Preserve(Collections.singleton(vm1), "cpu", 3);
 //node N4 must be offline
 Offline offN4 = new Offline(Collections.singleton(n4));
   
-Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4vm1, offN4));
+//VM5 must be running, It asks for 3 cpu and 2 mem resources
+Running runVM5 = new Running(Collections.singleton(vm5)));
+Preserve cpu4vm5 = new Preserve(Collections.singleton(vm5), "cpu", 3);
+Preserve mem4vm5 = new Preserve(Collections.singleton(vm5), "mem", 2);
+
+//VM4 must be set back to the ready state
+Ready readyVM4 = new Ready(Collections.singleton(vm4)));
+
+Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4vm1, offN4, runVM5, mem4vm5, cpu4vm5, readyVM4));
+
 ```
 
 ## Use BtrPlace to compute a viable model ##
