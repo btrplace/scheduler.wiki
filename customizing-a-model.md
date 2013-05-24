@@ -1,6 +1,5 @@
 # Customizing a Model #
 
-
 ## Customizing the estimated action duration ##
 
 By default, BtrPlace estimates an action takes 1 second to complete. This can be changed to reflect your
@@ -24,6 +23,10 @@ The following snipped makes a new evaluator and associates it to the action of V
   //Associate the evaluator to an action.
   devs.register(MigrateVM.class, ev);    
 ```
+## Customizing elements using Attributes ##
+
+[Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) allow to provide additional informations
+about given elements in a model. The page [[Attributes]] describes the support attributes
 
 ## Conclusion ##
 
