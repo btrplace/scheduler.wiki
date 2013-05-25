@@ -22,7 +22,13 @@ attributes and specific evaluators to estimate the actions duration.
 ## [[Tuning the Reconfiguration Algorithm]] ##
 This tutorial presents how to tune a reconfiguration algorithm to speed it up or increase the quality of the computed solutions.
 
-**Keywords:** Actions duration; Optimisation Constraint; Timeout; Repair mode, Overbook.
+**Keywords:** Optimisation; Timeout; Repair mode, Overbook.
+
+## [[Custom Duration Evaluators ]] ##
+This tutorial presents how to create your own
+evaluators to estimate the duration of actions.
+
+**Keyword:** Actions duration;
 
 ## [[Custom Satisfaction Constraint]] ##
 
