@@ -1,6 +1,6 @@
 # Attributes #
 
-This page declares the attributes that are currently supported by the ChocoReconfigurationAlgorithm.
+This page declares the attributes that are currently supported by a [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html).
 
 ## VM attributes ##
 
