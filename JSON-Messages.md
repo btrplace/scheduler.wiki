@@ -76,7 +76,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "id":"among",
 "continuous":false,
 "nodes":[[0,1],[4],[2,3]],
-"vms":[0,1,2]}`
+"vms":[0,1,2]}
 }
 ```
 ##### [Ban](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ban.html):
@@ -84,7 +84,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 {
 "id":"ban",
 "nodes":[0,1],
-"vms":[0,1]}
+"vms":[0,1]
 }
 ```
 ##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedResourceCapacity.html):
