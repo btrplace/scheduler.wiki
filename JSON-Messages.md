@@ -67,7 +67,9 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 ## JSON format for constraints
 
-#### Among
+Each message is a JSON object with at least an `id` attribute to provide the constraint name. See the apidoc of each constraint for an description of the attributes.
+
+##### Among
 ```json
 {
 "id":"among",
@@ -77,7 +79,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
-#### Ban:
+##### Ban:
 ```json
 {
 "id":"ban",
@@ -85,7 +87,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "vms":[0,1]}
 }
 ```
-#### CumulatedResourceCapacity
+##### CumulatedResourceCapacity
 ```json
 {
 "amount":5,
@@ -94,7 +96,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "rcId":"cpu",
 "nodes":[0,1,2]}
 ````
-#### SingleResourceCapacity:
+##### SingleResourceCapacity:
 ```json
 {
 "amount":5,
@@ -104,7 +106,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
-#### Fence
+##### Fence
 ```json
 {
 "id":"fence",
@@ -113,7 +115,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
-#### Gather
+##### Gather
 A message for a gather constraint with a discrete restriction and focus on 2 nodes. 
 ```json
 {
@@ -122,7 +124,7 @@ A message for a gather constraint with a discrete restriction and focus on 2 nod
 "vms":[0,1]
 }
 ```
-####Killed
+#####Killed
 A message for a killed constraint with a focus on 2 VMs. 
 ```json
 {
@@ -139,7 +141,7 @@ A message for a lonely constraint with a continuous restriction and a focus on 2
 "vms":[0,1]
 }
 ```
-####Offline
+#####Offline
 A message for a offline constraint with a focus on 3 nodes. 
 ```json
 {
@@ -147,7 +149,7 @@ A message for a offline constraint with a focus on 3 nodes.
 "nodes":[0,1,2]
 }
 ```
-#### Online
+##### Online
 A message for a online constraint with a focus on 3 nodes. 
 ```json
 {
@@ -155,7 +157,7 @@ A message for a online constraint with a focus on 3 nodes.
 "nodes":[0,1,2]
 }
 ```
-####Overbook
+#####Overbook
 ```json
 {
 "id":"overbook",
@@ -165,7 +167,7 @@ A message for a online constraint with a focus on 3 nodes.
 "nodes":[0,1,2]
 }
 ```
-#### Preserve
+##### Preserve
 ```json
 {
 "amount":5,
@@ -174,7 +176,7 @@ A message for a online constraint with a focus on 3 nodes.
 "vms":[0,1]
 }
 ```
-####Quarantine
+#####Quarantine
 A message for a quarantine constraint with a focus on 3 nodes. 
 ```json
 {
@@ -182,7 +184,7 @@ A message for a quarantine constraint with a focus on 3 nodes.
 "nodes":[0,1,2]
 }
 ```
-####Ready
+#####Ready
 A message for a ready constraint with a focus on 2 VMs. 
 ```json
 {
@@ -190,7 +192,7 @@ A message for a ready constraint with a focus on 2 VMs.
 "vms":[0,1]
 }
 ```
-####Root
+#####Root
 A message for a root constraint with a focus on 2 VMs. 
 ```json
 {
@@ -199,7 +201,7 @@ A message for a root constraint with a focus on 2 VMs.
 }
 ```
 
-#### Running
+#####Running
 A message for a running constraint with a focus on 2 VMs. 
 ```json
 {
@@ -207,14 +209,17 @@ A message for a running constraint with a focus on 2 VMs.
 "vms":[0,1]
 }
 ```
-####SequentialVMTransitions
+#####SequentialVMTransitions
+A message for a sequentialVMTransitions constraint with a focus on 3 VMs.
 ```json
 {
 "id":"sequentialVMTransitions",
 "vms":[0,1,2]
 }
 ```
-####SingleResourceCapacity
+##### SingleResourceCapacity
+A message for a singleRunningCapacity constraint with a discrete restriction, a focus on 3 nodes and
+a maximum hosting capacity of 3 virtual CPU units
 ```json
 {
 "amount":5,
@@ -224,9 +229,8 @@ A message for a running constraint with a focus on 2 VMs.
 "nodes":[0,1,2]
 }
 ```
-####SingleRunningCapacity
+#####SingleRunningCapacity
 A message for a singleRunningCapacity constraint with a discrete restriction and a focus on 3 nodes.
-
 ```json
 {
 "amount":5,
@@ -236,9 +240,8 @@ A message for a singleRunningCapacity constraint with a discrete restriction and
 }
 ```
 
-####Sleeping
+##### Sleeping
 A message for a sleeping constraint with a focus on 2 VMs. 
-
 ```json
 {
 "id":"sleeping",
@@ -246,11 +249,8 @@ A message for a sleeping constraint with a focus on 2 VMs.
 }
 ```
 
-#### SplitAmong
-A message for a splitAmong constraint with a discrete restriction and a focus on 3 groups of up to two VMs each
-and 3 groups of at least 2 nodes each.
-Groups must be disjoint.
-
+##### SplitAmong
+A message for a splitAmong constraint with a discrete restriction and a focus on 3 groups of up to two VMs each and 3 groups of at least 2 nodes each. Groups must be disjoint.
 ```json
 {
 "id":"splitAmong",
@@ -260,7 +260,7 @@ Groups must be disjoint.
 }
 ```
 
-#### Split
+##### Split
 A message for a split constraint with a discrete restriction and a focus on 3 groups of up to two VMs each. Groups must be disjoint.
 ```json
 {
