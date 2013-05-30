@@ -13,6 +13,20 @@ that is unique among all the elements of a same type. It is then fine to have a 
 This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/ModelConverter.html)
 
 ### JSON format for attributes
+```json
+{
+"nodes":{
+"1":{"ba":1.34},
+"0":{"foo":false}
+},
+"vms":{
+"2":{"baz":"zab"},
+"1":{"bar":5},
+"0":{"foo":true}
+}
+}
+```
+
 
 ### JSON format for views
 
