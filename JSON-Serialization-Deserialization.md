@@ -62,6 +62,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 #### Gather
+A message for a gather constraint with a discrete restriction and focus on 2 nodes. 
 ```json
 {
 "id":"gather",
@@ -70,6 +71,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 ####Killed
+A message for a killed constraint with a focus on 2 VMs. 
 ```json
 {
 "id":"killed",
