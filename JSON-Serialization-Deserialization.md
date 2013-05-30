@@ -14,10 +14,42 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 
 ### JSON format for constraints
 
-* Among: `{"id":"among", "continuous":false, "nodes":[[0,1],[4],[2,3]], "vms":[0,1,2]}`
-* Ban: `{"id":"ban", "nodes":[0,1], "vms":[0,1]}`
-* CumulatedResourceCapacity: `{"amount":5, "id":"cumulatedResourceCapacity", "continuous":false, "rcId":"cpu", "nodes":[0,1,2]}`
-* SingleResourceCapacity: `{"amount":5, "id":"cumulatedRunningCapacity", "continuous":false, "nodes":[0,1,2]}`
+#### Among
+```json
+{
+"id":"among",
+"continuous":false,
+"nodes":[[0,1],[4],[2,3]],
+"vms":[0,1,2]}`
+}
+```
+
+#### Ban:
+```json
+{
+"id":"ban",
+"nodes":[0,1],
+"vms":[0,1]}
+}
+```
+#### CumulatedResourceCapacity
+```json
+{
+"amount":5,
+"id":"cumulatedResourceCapacity",
+"continuous":false,
+"rcId":"cpu",
+"nodes":[0,1,2]}
+````
+####SingleResourceCapacity:
+```json
+{
+"amount":5,
+"id":"cumulatedRunningCapacity",
+"continuous":false,
+"nodes":[0,1,2]
+}
+```
 
 #### Fence
 ```json
