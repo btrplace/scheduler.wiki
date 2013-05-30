@@ -14,14 +14,10 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 
 ### JSON format for constraints
 
+* Among: `{"id":"among", "continuous":false, "nodes":[[0,1],[4],[2,3]], "vms":[0,1,2]}`
 #### Among
 ```json
-{
-"id":"among",
-"continuous":false,
-"nodes":[[0,1],[4],[2,3]],
-"vms":[0,1,2]
-}
+{"id":"among", "continuous":false, "nodes":[[0,1],[4],[2,3]], "vms":[0,1,2]}
 ```
 
 #### Ban
