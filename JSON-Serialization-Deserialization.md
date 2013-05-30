@@ -18,6 +18,22 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 
 #### ShareableResources
 
+```json
+{
+"id":"shareableResource",
+"rcId":"foo",
+"nodes":{
+ "1":6,
+ "0":5
+},
+"vms":{
+  "1":4,
+  "0":3
+},
+"defCapacity":3,
+"defConsumption":8
+}
+```
 ## JSON format for constraints
 
 #### Among
