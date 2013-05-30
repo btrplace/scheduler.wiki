@@ -4,3 +4,4 @@ This page aggregates the documentation related to the BtrPlace internals
 
 * [[VMs and nodes life-cycle]]
 * [[Supported attributes|Attributes]]
+* [[JSON Messages]]
