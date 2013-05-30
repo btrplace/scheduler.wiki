@@ -68,49 +68,49 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 ## JSON format for constraints
 
-Each message is a JSON object with at least an `id` attribute to provide the constraint name. See the apidoc of each constraint for an description of the attributes.
+Each message is a JSON object with at least an `id` attribute to provide the constraint name. See the apidoc of each constraint for a complete description of the message attributes.
 
 ##### [Among](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Among.html):
 ```json
 {
 "id":"among",
-"continuous":false,
+"vms":[0,1,2]},
 "nodes":[[0,1],[4],[2,3]],
-"vms":[0,1,2]}
+"continuous":false
 }
 ```
 ##### [Ban](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ban.html):
 ```json
 {
 "id":"ban",
-"nodes":[0,1],
-"vms":[0,1]
+"vms":[0,1],
+"nodes":[0,1]
 }
 ```
 ##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedResourceCapacity.html):
 ```json
 {
 "id":"cumulatedResourceCapacity",
-"amount":5,
-"continuous":false,
+"nodes":[0,1,2]},
 "rcId":"cpu",
-"nodes":[0,1,2]}
+"amount":5,
+"continuous":false
 ```
 ##### [SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
 ```json
 {
 "id":"cumulatedRunningCapacity",
+"nodes":[0,1,2],
 "amount":5,
-"continuous":false,
-"nodes":[0,1,2]
+"continuous":false
 }
 ```
 ##### [Fence](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Fence.html):
 ```json
 {
 "id":"fence",
-"nodes":[0,1],
-"vms":[0,1]
+"vms":[0,1],
+"nodes":[0,1]
 }
 ```
 
@@ -118,8 +118,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"gather",
-"continuous":false,
-"vms":[0,1]
+"vms":[0,1],
+"continuous":false
 }
 ```
 #####[Killed]((http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Killed.html):
@@ -133,8 +133,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"lonely",
-"continuous":true,
-"vms":[0,1]
+"vms":[0,1],
+"continuous":true
 }
 ```
 #####[Offline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Offline.html):
@@ -155,19 +155,19 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"overbook",
-"continuous":true,
+"nodes":[0,1,2],
 "rcId":"foo",
 "ratio":1.4,
-"nodes":[0,1,2]
+"continuous":true
 }
 ```
 #####[Preserve](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Preserve.html):
 ```json
 {
 "id":"preserve",
-"amount":5,
+"vms":[0,1],
 "rcId":"cpu",
-"vms":[0,1]
+"amount":5
 }
 ```
 #####[Quarantine](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Quarantine.html):
@@ -210,19 +210,19 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"singleResourceCapacity",
-"amount":5,
-"continuous":false,
+"nodes":[0,1,2],
 "rcId":"cpu",
-"nodes":[0,1,2]
+"amount":5,
+"continuous":false
 }
 ```
 #####[SingleRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleRunningCapacity.html):
 ```json
 {
 "id":"singleRunningCapacity",
+"nodes":[0,1,2],
 "amount":5,
-"continuous":false,
-"nodes":[0,1,2]
+"continuous":false
 }
 ```
 
@@ -238,9 +238,9 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"splitAmong",
-"continuous":false,
+"vms":[[0,1,2],[3,4,5],[6,7]],
 "nodes":[[0,1],[4],[2,3]],
-"vms":[[0,1,2],[3,4,5],[6,7]]
+"continuous":false
 }
 ```
 
@@ -248,8 +248,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"split",
-"continuous":false,
-"vms":[[0,1],[4],[2,3]]
+"vms":[[0,1],[4],[2,3]],
+"continuous":false
 }
 ```
 
@@ -257,8 +257,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"spread",
-"continuous":true,
-"vms":[5,7]
+"vms":[5,7],
+"continuous":true
 }
 ```
 
