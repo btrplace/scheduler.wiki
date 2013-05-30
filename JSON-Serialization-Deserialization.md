@@ -16,7 +16,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ### JSON format for constraints
 
 #### Spread
-A sample message for a continuous spread constraint which focus on 2 VMs having 5 and 7 as identifiers.
+A sample message for a spread constraint with a continuous restriction and a focus on 2 VMs having 5 and 7 as identifiers.
 
 ```json
 {
