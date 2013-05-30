@@ -130,7 +130,7 @@ A message for a killed constraint with a focus on 2 VMs.
 "vms":[0,1]
 }
 ```
-####Lonely
+#####Lonely
 A message for a lonely constraint with a continuous restriction and a focus on 2 VMs. 
 ```json
 {
