@@ -12,6 +12,11 @@ that is unique among all the elements of a same type. It is then fine to have a 
 
 This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/ModelConverter.html)
 
+### JSON format for attributes
+
+### JSON format for views
+
+#### ShareableResources
 
 ## JSON format for constraints
 
