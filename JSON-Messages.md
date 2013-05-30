@@ -270,7 +270,7 @@ A message for a split constraint with a discrete restriction and a focus on 3 gr
 }
 ```
 
-#####[Spread](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Spread.html)
+######[Spread](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Spread.html)
 A message for a spread constraint with a continuous restriction and a focus on 2 VMs.
 
 ```json
