@@ -12,7 +12,24 @@ that is unique among all the elements of a same type. It is then fine to have a 
 
 This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/ModelConverter.html)
 
+```json
+{
+"views":[...]
+"mapping":{
+  "onlineNodes":{
+    "0":{
+      "runningVMs":[],
+      "sleepingVMs":[]}
+     },
+  "offlineNodes":[],
+  "readyVMs":[0]
+},
+"attributes": ...
+```
 ### JSON format for attributes
+```json
+{"nodes":{"0":{"type":"xen"}},"vms":{"0":{"boot":5}}}}
+```
 ```json
 {
 "nodes":{
