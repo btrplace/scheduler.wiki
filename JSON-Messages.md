@@ -26,6 +26,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 },
 "attributes": ...
 ```
+
 ### JSON format for attributes
 ```json
 {"nodes":{"0":{"type":"xen"}},"vms":{"0":{"boot":5}}}}
@@ -78,7 +79,6 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "vms":[0,1,2]}`
 }
 ```
-
 ##### [Ban](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ban.html):
 ```json
 {
@@ -95,7 +95,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "continuous":false,
 "rcId":"cpu",
 "nodes":[0,1,2]}
-````
+```
 ##### [SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
 ```json
 {
@@ -105,7 +105,6 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "nodes":[0,1,2]
 }
 ```
-
 ##### [Fence](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Fence.html):
 ```json
 {
