@@ -24,7 +24,6 @@ A sample message for a continuous spread constraint which focus on 2 VMs having 
 "continuous":false,
 "vms":[5,7]
 }
-
 ```
 
 ## Serialization/Deserialization of a ReconfigurationPlan
