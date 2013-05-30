@@ -181,6 +181,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
+#### SplitAmong
 ```json
 {
 "id":"splitAmong",
@@ -190,6 +191,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
+#### Split
 ```json
 {
 "id":"split",
