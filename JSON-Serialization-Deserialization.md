@@ -12,12 +12,6 @@ that is unique among all the elements of a same type. It is then fine to have a 
 
 This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/ModelConverter.html)
 
-```json
-{
-
-}
-```
-
 ### JSON format for constraints
 
 #### Among
@@ -38,6 +32,8 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "vms":[0,1]
 }
 ```
+
+#### CumulatedResourceCapacity
 ```json
 {
 "amount":5,
@@ -47,6 +43,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "nodes":[0,1,2]
 }
 ```
+#### SingleResourceCapacity
 ```json
 {
 "amount":5,
@@ -55,7 +52,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "nodes":[0,1,2]
 }
 ```
-
+#### Fence
 ```json
 {
 "id":"fence",
@@ -64,6 +61,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
+#### Gather
 ```json
 {
 "id":"gather",
@@ -71,14 +69,14 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "vms":[0,1]
 }
 ```
-
+####Killed
 ```json
 {
 "id":"killed",
 "vms":[0,1]
 }
 ```
-
+####Lonely
 ```json
 {
 "id":"lonely",
@@ -86,21 +84,21 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "vms":[0,1]
 }
 ```
-
+####Offline
 ```json
 {
 "id":"offline",
 "nodes":[0,1,2]
 }
 ```
-
+#### Online
 ```json
 {
 "id":"online",
 "nodes":[0,1,2]
 }
 ```
-
+####Overbook
 ```json
 {
 "id":"overbook",
@@ -110,7 +108,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "nodes":[0,1,2]
 }
 ```
-
+#### Preserve
 ```json
 {
 "amount":5,
@@ -119,21 +117,21 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "vms":[0,1]
 }
 ```
-
+####Quarantine
 ```json
 {
 "id":"quarantine",
 "nodes":[0,1,2]
 }
 ```
-
+####Ready
 ```json
 {
 "id":"ready",
 "vms":[0,1]
 }
 ```
-
+####Root
 ```json
 {
 "id":"root",
@@ -141,20 +139,21 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
+#### Running
 ```json
 {
 "id":"running",
 "vms":[0,1]
 }
 ```
-
+####SequentialVMTransitions
 ```json
 {
 "id":"sequentialVMTransitions",
 "vms":[0,1,2]
 }
 ```
-
+####SingleResourceCapacity
 ```json
 {
 "amount":5,
@@ -164,7 +163,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "nodes":[0,1,2]
 }
 ```
-
+####SingleRunningCapacity
 ```json
 {
 "amount":5,
@@ -174,6 +173,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 
+####Sleeping
 ```json
 {
 "id":"sleeping",
