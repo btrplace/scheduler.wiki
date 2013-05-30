@@ -1,6 +1,6 @@
 # Basic tuning of the reconfiguration algorithm #
 
-The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 2GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints. [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/BasicTuning.java)
+The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 2GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints. [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/SolverTuning.java)
 
 ## Optimizing the computed solution##
 
@@ -16,11 +16,10 @@ The following output is the statistics related to the solving process of our sam
 
 ```
 100 node(s); 600 VM(s); 20 constraint(s); optimize; timeout: 5s
-Building duration: 902ms (core-RP) + 22ms (specialization)
-After 5030ms of search (timeout): 3965 opened search node(s), 5549 backtrack(s), 3 solution(s):
-  1) at 403ms: 812 node(s), 20 backtrack(s), objective: 368
-  2) at 604ms: 1624 node(s), 33 backtrack(s), objective: 236
-  3) at 804ms: 2436 node(s), 44 backtrack(s), objective: 140
+Building duration: 618ms (core-RP) + 20ms (specialization)
+After 5027ms of search (timeout): 2139 opened search node(s), 1419 backtrack(s), 2 solution(s):
+	1) at 1204ms: 812 node(s), 15 backtrack(s), objective: 252
+	2) at 2007ms: 1624 node(s), 26 backtrack(s), objective: 140
 ```
 
 ## Setting a timeout ##
