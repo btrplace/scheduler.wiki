@@ -77,14 +77,16 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 ####Lonely
+A message for a lonely constraint with a continuous restriction and a focus on 2 VMs. 
 ```json
 {
 "id":"lonely",
-"continuous":false,
+"continuous":true,
 "vms":[0,1]
 }
 ```
 ####Offline
+A message for a offline constraint with a focus on 3 nodes. 
 ```json
 {
 "id":"offline",
@@ -92,6 +94,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 #### Online
+A message for a online constraint with a focus on 3 nodes. 
 ```json
 {
 "id":"online",
@@ -118,6 +121,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 ####Quarantine
+A message for a quarantine constraint with a focus on 3 nodes. 
 ```json
 {
 "id":"quarantine",
@@ -125,6 +129,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 ####Ready
+A message for a ready constraint with a focus on 2 VMs. 
 ```json
 {
 "id":"ready",
@@ -132,6 +137,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 ####Root
+A message for a root constraint with a focus on 2 VMs. 
 ```json
 {
 "id":"root",
@@ -140,6 +146,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 #### Running
+A message for a running constraint with a focus on 2 VMs. 
 ```json
 {
 "id":"running",
@@ -164,6 +171,8 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 }
 ```
 ####SingleRunningCapacity
+A message for a singleRunningCapacity constraint with a discrete restriction and a focus on 3 nodes.
+
 ```json
 {
 "amount":5,
@@ -174,6 +183,8 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 ####Sleeping
+A message for a sleeping constraint with a focus on 2 VMs. 
+
 ```json
 {
 "id":"sleeping",
@@ -182,6 +193,10 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 #### SplitAmong
+A message for a splitAmong constraint with a discrete restriction and a focus on 3 groups of up to two VMs each
+and 3 groups of at least 2 nodes each.
+Groups must be disjoint.
+
 ```json
 {
 "id":"splitAmong",
@@ -192,6 +207,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 #### Split
+A message for a split constraint with a discrete restriction and a focus on 3 groups of up to two VMs each. Groups must be disjoint.
 ```json
 {
 "id":"split",
@@ -201,7 +217,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 #### Spread
-A sample message for a spread constraint with a continuous restriction and a focus on 2 VMs having 5 and 7 as identifiers.
+A message for a spread constraint with a continuous restriction and a focus on 2 VMs.
 
 ```json
 {
