@@ -1,6 +1,6 @@
 # JSON Serialization/Deserialization
 
-BtrPlace provides by default a serialization from/to JSON for every basic components.
+BtrPlace provides by default a serialization from/to [JSON](http://json.org/) for every basic components.
 This page describes their format.
 
 ## Generalities
@@ -69,7 +69,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 
 Each message is a JSON object with at least an `id` attribute to provide the constraint name. See the apidoc of each constraint for an description of the attributes.
 
-##### [Among](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Among.html)
+##### [Among](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Among.html):
 ```json
 {
 "id":"among",
@@ -79,7 +79,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-##### [Ban](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ban.html)
+##### [Ban](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ban.html):
 ```json
 {
 "id":"ban",
@@ -87,7 +87,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "vms":[0,1]}
 }
 ```
-##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedResourceCapacity.html)
+##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedResourceCapacity.html):
 ```json
 {
 "amount":5,
@@ -106,7 +106,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-##### [Fence](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Fence.html)
+##### [Fence](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Fence.html):
 ```json
 {
 "id":"fence",
@@ -115,8 +115,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-##### [Gather](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Gather.html)
-A message for a gather constraint with a discrete restriction and focus on 2 nodes. 
+##### [Gather](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Gather.html):
 ```json
 {
 "id":"gather",
@@ -124,16 +123,14 @@ A message for a gather constraint with a discrete restriction and focus on 2 nod
 "vms":[0,1]
 }
 ```
-#####[Killed]((http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Killed.html)
-A message for a killed constraint with a focus on 2 VMs. 
+#####[Killed]((http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Killed.html):
 ```json
 {
 "id":"killed",
 "vms":[0,1]
 }
 ```
-#####[Lonely](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Lonely.html)
-A message for a lonely constraint with a continuous restriction and a focus on 2 VMs. 
+#####[Lonely](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Lonely.html):
 ```json
 {
 "id":"lonely",
@@ -141,23 +138,21 @@ A message for a lonely constraint with a continuous restriction and a focus on 2
 "vms":[0,1]
 }
 ```
-#####[Offline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Offline.html)
-A message for a offline constraint with a focus on 3 nodes. 
+#####[Offline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Offline.html):
 ```json
 {
 "id":"offline",
 "nodes":[0,1,2]
 }
 ```
-#####[Online](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Online.html)
-A message for a online constraint with a focus on 3 nodes. 
+#####[Online](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Online.html):
 ```json
 {
 "id":"online",
 "nodes":[0,1,2]
 }
 ```
-#####[Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html)
+#####[Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html):
 ```json
 {
 "id":"overbook",
@@ -167,7 +162,7 @@ A message for a online constraint with a focus on 3 nodes.
 "nodes":[0,1,2]
 }
 ```
-#####[Preserve](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Preserve.html)
+#####[Preserve](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Preserve.html):
 ```json
 {
 "amount":5,
@@ -176,24 +171,21 @@ A message for a online constraint with a focus on 3 nodes.
 "vms":[0,1]
 }
 ```
-#####[Quarantine](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Quarantine.html)
-A message for a quarantine constraint with a focus on 3 nodes. 
+#####[Quarantine](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Quarantine.html):
 ```json
 {
 "id":"quarantine",
 "nodes":[0,1,2]
 }
 ```
-#####[Ready](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ready.html)
-A message for a ready constraint with a focus on 2 VMs. 
+#####[Ready](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ready.html):
 ```json
 {
 "id":"ready",
 "vms":[0,1]
 }
 ```
-#####[Root](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Root.html)
-A message for a root constraint with a focus on 2 VMs. 
+#####[Root](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Root.html):
 ```json
 {
 "id":"root",
@@ -201,25 +193,21 @@ A message for a root constraint with a focus on 2 VMs.
 }
 ```
 
-#####[Running](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Running.html)
-A message for a running constraint with a focus on 2 VMs. 
+#####[Running](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Running.html):
 ```json
 {
 "id":"running",
 "vms":[0,1]
 }
 ```
-#####[SequentialVMTransitions](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SequentialVMTransitions.html)
-A message for a sequentialVMTransitions constraint with a focus on 3 VMs.
+#####[SequentialVMTransitions](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SequentialVMTransitions.html):
 ```json
 {
 "id":"sequentialVMTransitions",
 "vms":[0,1,2]
 }
 ```
-#####[SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html)
-A message for a singleRunningCapacity constraint with a discrete restriction, a focus on 3 nodes and
-a maximum hosting capacity of 3 virtual CPU units
+#####[SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
 ```json
 {
 "amount":5,
@@ -229,8 +217,7 @@ a maximum hosting capacity of 3 virtual CPU units
 "nodes":[0,1,2]
 }
 ```
-#####[SingleRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleRunningCapacity.html)
-A message for a singleRunningCapacity constraint with a discrete restriction and a focus on 3 nodes.
+#####[SingleRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleRunningCapacity.html):
 ```json
 {
 "amount":5,
@@ -240,8 +227,7 @@ A message for a singleRunningCapacity constraint with a discrete restriction and
 }
 ```
 
-#####[Sleeping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Sleeping.html)
-A message for a sleeping constraint with a focus on 2 VMs. 
+#####[Sleeping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Sleeping.html):
 ```json
 {
 "id":"sleeping",
@@ -249,8 +235,7 @@ A message for a sleeping constraint with a focus on 2 VMs.
 }
 ```
 
-#####[SplitAmong](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SplitAmong.html)
-A message for a splitAmong constraint with a discrete restriction and a focus on 3 groups of up to two VMs each and 3 groups of at least 2 nodes each. Groups must be disjoint.
+#####[SplitAmong](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SplitAmong.html):
 ```json
 {
 "id":"splitAmong",
@@ -260,8 +245,7 @@ A message for a splitAmong constraint with a discrete restriction and a focus on
 }
 ```
 
-#####[Split](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Split.html)
-A message for a split constraint with a discrete restriction and a focus on 3 groups of up to two VMs each. Groups must be disjoint.
+#####[Split](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Split.html):
 ```json
 {
 "id":"split",
@@ -270,9 +254,7 @@ A message for a split constraint with a discrete restriction and a focus on 3 gr
 }
 ```
 
-######[Spread](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Spread.html)
-A message for a spread constraint with a continuous restriction and a focus on 2 VMs.
-
+#####[Spread](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Spread.html):
 ```json
 {
 "id":"spread",
