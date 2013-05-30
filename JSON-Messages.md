@@ -90,8 +90,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedResourceCapacity.html):
 ```json
 {
-"amount":5,
 "id":"cumulatedResourceCapacity",
+"amount":5,
 "continuous":false,
 "rcId":"cpu",
 "nodes":[0,1,2]}
@@ -99,8 +99,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ##### [SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
 ```json
 {
-"amount":5,
 "id":"cumulatedRunningCapacity",
+"amount":5,
 "continuous":false,
 "nodes":[0,1,2]
 }
@@ -164,8 +164,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 #####[Preserve](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Preserve.html):
 ```json
 {
-"amount":5,
 "id":"preserve",
+"amount":5,
 "rcId":"cpu",
 "vms":[0,1]
 }
@@ -209,8 +209,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 #####[SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
 ```json
 {
-"amount":5,
 "id":"singleResourceCapacity",
+"amount":5,
 "continuous":false,
 "rcId":"cpu",
 "nodes":[0,1,2]
@@ -219,8 +219,8 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 #####[SingleRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleRunningCapacity.html):
 ```json
 {
-"amount":5,
 "id":"singleRunningCapacity",
+"amount":5,
 "continuous":false,
 "nodes":[0,1,2]
 }
