@@ -32,8 +32,7 @@ In this tutorial, we will reproduce the model that is depicted by the following 
 ### The mapping ###
 
 VMs and servers are created from a model. The element state and positions are then specified through the model mapping. The next snippet is a part of the `makeModel()` method in the tutorial. It creates
-a model, 
-creates a mapping that declare the online node `n1` and set VMs `vm2` and `vm3` running on it. `vm5` is indicated to be ready for being running on a node. `origin` will be the resulting model:
+a model, 4 nodes and 6VMs:
 
 ```java
 Model model = new DefaultModel();
@@ -72,7 +71,7 @@ ShareableResource rcCPU = new ShareableResource("cpu", 8, 0);
 rcCPU.setConsumption(vms.get(2), 4);
         
 //the rcCPU view is attached to the model
-origin.attach(rcCPU);
+model.attach(rcCPU);
 ```
 By default, BtrPlace considers at most 1 unit of virtual resource can be mapped to 1 unit of physical resource. See the [Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html) constraint to change this behavior.
 
