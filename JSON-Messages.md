@@ -47,9 +47,10 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 
 
 ### JSON format for views
+A message for a view necessarily provides a key `id` to indicates the view identifier.
+Next is the default views available in BtrPlace. See their apidoc for a better explanation of the parameters.
 
-#### ShareableResources
-
+##### [ShareableResources](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ShareableResource.html)
 ```json
 {
 "id":"shareableResource",
@@ -66,6 +67,9 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "defConsumption":8
 }
 ```
+In this message, `nodes` and `vms` are regular JSON objects where each key is an element identifier and
+its associated value its capacity/consumption, depending on the element type.
+
 ## JSON format for constraints
 
 Each message is a JSON object with at least an `id` attribute to provide the constraint name. Below are sample JSON messages for each of the constraints in BtrPlace. See the apidoc of each constraint for a complete description of the message attributes.
