@@ -14,13 +14,14 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 
 ```json
 {
-"views":[...]
+"views":[...],
 "mapping":{
   "onlineNodes":{
     "0":{
       "runningVMs":[],
-      "sleepingVMs":[]}
-     },
+      "sleepingVMs":[]
+    }
+  },
   "offlineNodes":[],
   "readyVMs":[0]
 },
