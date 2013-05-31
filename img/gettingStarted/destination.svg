@@ -27,17 +27,17 @@
      borderopacity="1.0"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:zoom="2.0545016"
-     inkscape:cx="72.061958"
-     inkscape:cy="62.439415"
+     inkscape:zoom="3.3140905"
+     inkscape:cx="100.32153"
+     inkscape:cy="92.906245"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="true"
      inkscape:window-width="1280"
      inkscape:window-height="752"
-     inkscape:window-x="0"
+     inkscape:window-x="1"
      inkscape:window-y="22"
-     inkscape:window-maximized="1"
+     inkscape:window-maximized="0"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
@@ -84,7 +84,7 @@
          sodipodi:role="line"
          id="tspan4396"
          x="-92.431274"
-         y="575.88745">N1</tspan></text>
+         y="575.88745">N0</tspan></text>
     <text
        sodipodi:linespacing="125%"
        id="text4398"
@@ -98,10 +98,10 @@
          y="675.37231"
          x="-92.431274"
          id="tspan4400"
-         sodipodi:role="line">N3</tspan></text>
+         sodipodi:role="line">N2</tspan></text>
     <text
        xml:space="preserve"
-       style="font-size:12.05877972000000042px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#666666;fill-opacity:1;stroke:none;font-family:Sans;-inkscape-font-specification:Sans Bold;opacity:0.3"
+       style="font-size:12.05877972px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:start;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;opacity:0.3;fill:#666666;fill-opacity:1;stroke:none;font-family:Sans;-inkscape-font-specification:Sans Bold"
        x="18.107544"
        y="675.37231"
        id="text4402"
@@ -112,7 +112,7 @@
          sodipodi:role="line"
          id="tspan4404"
          x="18.107544"
-         y="675.37231">N4</tspan></text>
+         y="675.37231">N3</tspan></text>
     <rect
        y="487.13107"
        x="-76.080719"
@@ -420,46 +420,28 @@
          id="tspan4366"
          sodipodi:role="line"
          style="fill:#666666;fill-opacity:1">mem</tspan></text>
-    <rect
-       y="520.29272"
-       x="-76.080711"
-       height="44.215527"
-       width="44.215527"
-       id="rect3859"
-       style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" />
-    <text
-       xml:space="preserve"
-       style="font-size:11.05388165px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
-       x="-65.639435"
-       y="546.42426"
-       id="text4223"
-       sodipodi:linespacing="125%"><tspan
-         style="fill:#333333;fill-opacity:1;stroke:none"
-         sodipodi:role="line"
-         id="tspan4225"
-         x="-65.639435"
-         y="546.42426"><tspan
-   id="tspan4498"
-   style="fill:#333333;fill-opacity:1;stroke:none">VM</tspan>3</tspan></text>
-    <rect
-       style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       id="rect3895"
-       width="33.347546"
-       height="22.066658"
-       x="-76.080711"
-       y="641.88538" />
-    <text
-       xml:space="preserve"
-       style="font-size:8.84310532px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
-       x="-68.686157"
-       y="656.14203"
-       id="text4239"
-       sodipodi:linespacing="125%"><tspan
-         style="fill:#333333;fill-opacity:1;stroke:none"
-         sodipodi:role="line"
-         id="tspan4241"
+    <g
+       id="g3348">
+      <rect
+         y="641.88538"
+         x="-76.080711"
+         height="22.066658"
+         width="33.347546"
+         id="rect3895"
+         style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55269408;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" />
+      <text
+         sodipodi:linespacing="125%"
+         id="text4239"
+         y="656.14203"
          x="-68.686157"
-         y="656.14203">VM1</tspan></text>
+         style="font-size:8.84310532px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
+         xml:space="preserve"><tspan
+           y="656.14203"
+           x="-68.686157"
+           id="tspan4241"
+           sodipodi:role="line"
+           style="fill:#333333;fill-opacity:1;stroke:none">VM0</tspan></text>
+    </g>
     <g
        id="g4147"
        transform="translate(5.9548163,0.00476102)">
@@ -476,7 +458,7 @@
            sodipodi:role="line"
            id="tspan4408"
            x="18.107544"
-           y="575.88745">N2</tspan></text>
+           y="575.88745">N1</tspan></text>
       <rect
          y="487.13104"
          x="28.931152"
@@ -597,7 +579,7 @@
            id="tspan4237"
            x="33.820374"
            y="557.53491"
-           style="fill:#333333;fill-opacity:1;stroke:none">VM2</tspan></text>
+           style="fill:#333333;fill-opacity:1;stroke:none">VM1</tspan></text>
       <g
          transform="translate(105.12927,-99.560361)"
          id="g3368">
@@ -619,7 +601,7 @@
              sodipodi:role="line"
              id="tspan3105"
              x="-38.153587"
-             y="634.81573">VM5</tspan></text>
+             y="634.81573">VM4</tspan></text>
       </g>
     </g>
     <g
@@ -649,9 +631,30 @@
            x="78.131218"
            id="tspan4217"
            sodipodi:role="line"
-           style="fill:#333333;fill-opacity:1;stroke:none"><tspan
-   style="fill:#333333;fill-opacity:1;stroke:none"
-   id="tspan4526">VM</tspan>6</tspan></text>
+           style="fill:#333333;fill-opacity:1;stroke:none">VM5</tspan></text>
+    </g>
+    <g
+       id="g3085"
+       transform="translate(0.11737975,-0.25051263)">
+      <rect
+         y="520.29272"
+         x="-76.080711"
+         height="44.215527"
+         width="44.215527"
+         id="rect3079"
+         style="fill:#d2d8b1;fill-opacity:1;fill-rule:nonzero;stroke:#666666;stroke-width:0.55299997;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" />
+      <text
+         xml:space="preserve"
+         style="font-size:11.05388165px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;font-family:Sans"
+         x="-65.639435"
+         y="546.42426"
+         id="text3081"
+         sodipodi:linespacing="125%"><tspan
+           style="fill:#333333;fill-opacity:1"
+           sodipodi:role="line"
+           id="tspan3083"
+           x="-65.639435"
+           y="546.42426">VM2</tspan></text>
     </g>
   </g>
 </svg>
