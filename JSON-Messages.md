@@ -1,14 +1,13 @@
-# JSON Serialization/Deserialization
+# JSON Messages
 
-BtrPlace provides by default a serialization from/to [JSON](http://json.org/) for every basic components.
-This page describes their format.
+BtrPlace provides by default a serialization from/to [JSON](http://json.org/) messages for every basic components. This page describes their format.
 
-## Generalities
+## JSON format for nodes and VMs
 
-In practice, VMs and nodes are stored as a simple integer
-that is unique among all the elements of a same type. It is then fine to have a VM and a node with the identifier `1`.
+VMS and nodes are stored as simple integer that is unique among all the element having the same type.
+It is then correct to have both a VM and a node with the identifier `1`.
 
-## Serialization/Deserialization of a Model
+## JSON format of a Model
 
 This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/ModelConverter.html)
 
@@ -18,22 +17,26 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "mapping":{
   "onlineNodes":{
     "0":{
-      "runningVMs":[],
-      "sleepingVMs":[]
-    }
+      "runningVMs":[...],
+      "sleepingVMs":[...]
+    },
+    ...
   },
-  "offlineNodes":[],
-  "readyVMs":[0]
+  "offlineNodes":[...],
+  "readyVMs":[...]
 },
 "attributes": ...
 ```
+the key `mapping` contains the current state and placement of the VMs (see the [Mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) object).
+Keys for the object at `onlineNodes` are the nodes identifiers.
+
 Next is the description for the attributes and the views.
 
 ### JSON format for attributes
 
 The following snippet is a sample message for [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html).
 
-Elements are grouped in by their type and accessed by their identifiers. Here, there is one node (`0`) and 2 VMs (`0` and `3`). Each VM declares two attributes. An Attribute value can be an integer, a double, a string, or a boolean.
+Elements are grouped in by their type and accessed by their identifiers. An attribute key must be a string. An Attribute value can be an integer, a double, a string, or a boolean. Below is an example:
 
 ```json
 {
@@ -274,17 +277,17 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-## Serialization/Deserialization of a ReconfigurationPlan
+## JSON format of a [ReconfigurationPlan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html)
 
 This is available through a [ReconfigurationPlanConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/plan/ReconfigurationPlanConverter.html).
 
-A message describing a plan is an object with two keys.
-The `origin` key contains a JSON-formatted model.
-The `actions` key contains an array of JSON-formatted actions.
+A message describing a plan is an object with two keys:
+* `origin` contains a JSON-formatted model.
+* `actions` contains an array of JSON-formatted actions.
 
 ```json
 {
- "origin": ...
+ "origin": ...,
  "actions":[...]
 }
 ```
