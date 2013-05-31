@@ -26,6 +26,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 },
 "attributes": ...
 ```
+Next is the description for the attributes and the views.
 
 ### JSON format for attributes
 
