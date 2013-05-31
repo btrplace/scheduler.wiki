@@ -303,7 +303,7 @@ See the apidoc of each action for a better explanation of its parameters.
 "location":0,
 "rc":"mem",
 "amount":4,
-"hooks":{"post":[...],"pre":[...]},
+"hooks":{"pre":[...],"post":[...]},
 "start":3,
 "end":5
 }
@@ -314,7 +314,7 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"bootNode",
  "node":0,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -326,7 +326,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"bootVM",
  "vm":0,
  "destination":0,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -336,7 +336,7 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"forgeVM",
  "vm":0,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -347,7 +347,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"killVM",
  "vm":0,
  "location":0,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -357,7 +357,7 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"shutdownNode",
  "node":1,
- "hooks":{"post":[...],"pre":[...]}, 
+ "hooks":{"pre":[...],"post":[...]}, 
  "start":0,
  "end":5
 }
@@ -368,7 +368,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"shutdownVM",
  "vm":0,
  "location":0,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -380,7 +380,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "destination":1,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -393,7 +393,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "destination":1,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
@@ -405,7 +405,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "destination":1,
- "hooks":{"post":[...],"pre":[...]},
+ "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
 }
