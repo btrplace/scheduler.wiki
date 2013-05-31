@@ -421,7 +421,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "end":5,
  "destination":1
 }
-````
+```
 ##### [SuspendVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SuspendVM.html)
 ```json
 {
@@ -436,8 +436,24 @@ See the apidoc of each action for a better explanation of its parameters.
  "end":5,
  "destination":1
 }
-````
+```
 
 ##### [Allocate Event](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/AllocateEvent.html)
 
+```json
+{
+"id":"allocate",
+"vm":1,
+"qty":5,
+"rc":"bar"
+}
+```
+
 ##### [SubstitutedVM Event](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SubstitutedVM.html)
+
+```json
+{
+"id":"substitutedVM",
+"vm":1,
+"newvm":2
+}
