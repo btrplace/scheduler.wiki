@@ -28,23 +28,31 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 
 ### JSON format for attributes
-```json
-{"nodes":{"0":{"type":"xen"}},"vms":{"0":{"boot":5}}}}
-```
+
+The following snippet is a sample message for [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html).
+
+Elements are grouped in by their type and accessed by their identifiers. Here, there is one node (`0`) and 2 VMs (`0` and `3`). Each VM declares two attributes. An Attribute value can be an integer, a double, a string, or a boolean.
+
 ```json
 {
-"nodes":{
-"1":{"ba":1.34},
-"0":{"foo":false}
-},
-"vms":{
-"2":{"baz":"zab"},
-"1":{"bar":5},
-"0":{"foo":true}
-}
+ "nodes":{
+  "0":{
+    "boot":7,
+  }
+ },
+ "vms":{
+   "0":{
+    "template": "xen",
+    "forge":3
+   },
+   "3":{
+     "template":"kvm",
+     "clone":true
+   }
+  }
+ }
 }
 ```
-
 
 ### JSON format for views
 A message for a view necessarily provides a key `id` to indicates the view identifier.
