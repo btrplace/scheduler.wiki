@@ -47,7 +47,8 @@ Elements are grouped in by their type and accessed by their identifiers. Here, t
    },
    "3":{
      "template":"kvm",
-     "clone":true
+     "clone":true,
+     "foo":1.3
    }
   }
  }
