@@ -275,4 +275,47 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 
 ## Serialization/Deserialization of a ReconfigurationPlan
 
-This is available through a [ReconfigurationPlanConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/plan/ReconfigurationPlanConverter.html)
+This is available through a [ReconfigurationPlanConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/plan/ReconfigurationPlanConverter.html).
+
+A message describing a plan is an object with two keys.
+The `origin` key contains a JSON-formatted model.
+The `actions` key contains an array of JSON-formatted actions.
+
+```json
+{
+ "origin": ...
+ "actions":[...]
+}
+```
+
+A message describing an action contains necessarily an `id` key to indicate its type.
+Keys `start` and `end` indicates the actions bounds.
+Finally, the `hook` keys has its value equals to the events attached as arrays
+to the `pre` and the `post` hooks.
+
+See the apidoc of each action for a better explanation of its parameters.
+
+#### Allocate action
+```json
+{
+"id":"allocate",
+"vm":0,
+"location":0,
+"hooks":{"post":[],"pre":[]},
+"qty":4,
+"rc":"foo",
+"start":3,
+"end":5
+}
+{"id":"bootNode","node":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
+{"id":"bootVM","vm":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":0}
+{"id":"forgeVM","vm":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
+{"id":"killVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
+[{"id":"bootVM","vm":0,"hooks":{"post":[],"pre":[]},"start":0,"end":5,"destination":0},{"id":"shutdownNode","node":1,"hooks":{"post":[],"pre":[]},"start":0,"end":5}]
+{"id":"migrateVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":1}
+{"id":"resumeVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":1}
+{"id":"shutdownNode","node":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
+{"id":"suspendVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":1}
+{"nodes":{"0":{"boot":7}},"vms":{"3":{"template":"kvm","clone":true,"foo":1.3},"0":{"template":"xen","forge":3}}}
+{"views":[{"id":"shareableResource","rcId":"cpu","nodes":{"0":10},"defCapacity":0,"vms":{"0":5},"defConsumption":0}],"mapping":{"onlineNodes":{"0":{"runningVMs":[],"sleepingVMs":[]}},"offlineNodes":[],"readyVMs":[0]},"attributes":{"nodes":{"0":{"type":"xen"}},"vms":{"0":{"boot":5}}}}
+{"id":"bootNode","node":0,"hooks":{"post":[{"id":"allocate","vm":1,"qty":5,"rc":"bar"},{"id":"allocate","vm":2,"qty":2,"rc":"baz"}],"pre":[{"id":"allocate","vm":0,"qty":3,"rc":"foo"}]},"start":3,"end":5}
