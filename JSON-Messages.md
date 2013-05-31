@@ -3,10 +3,10 @@
 BtrPlace provides by default a serialization from/to [JSON](http://json.org/) for every basic components.
 This page describes their format.
 
-## Generalities
+## JSON format for nodes and VMs.
 
-In practice, VMs and nodes are stored as a simple integer
-that is unique among all the elements of a same type. It is then fine to have a VM and a node with the identifier `1`.
+VMS and nodes are stored as simple integer that is unique among all the element having the same type.
+It is then correct to have both a VM and a node with the identifier `1`.
 
 ## Serialization/Deserialization of a Model
 
