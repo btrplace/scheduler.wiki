@@ -56,8 +56,8 @@ Elements are grouped in by their type and accessed by their identifiers. Here, t
 ```
 
 ### JSON format for views
-A message for a view necessarily provides a key `id` to indicates the view identifier.
-Next is the default views available in BtrPlace. See their apidoc for a better explanation of the parameters.
+A message for a view necessarily provides a key `id` to indicate the view identifier.
+Next is the default views available in BtrPlace. See their apidoc for a better explanation of their parameters.
 
 ##### [ShareableResources](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ShareableResource.html)
 ```json
