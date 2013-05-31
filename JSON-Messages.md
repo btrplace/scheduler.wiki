@@ -37,7 +37,7 @@ Next is the description for the attributes and the views.
 
 The following snippet is a sample message for [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html).
 
-Elements are grouped in by their type and accessed by their identifiers. Here, there is one node (`0`) and 2 VMs (`0` and `3`). Each VM declares two attributes. An Attribute value can be an integer, a double, a string, or a boolean.
+Elements are grouped in by their type and accessed by their identifiers. An attribute key must be a string. An Attribute value can be an integer, a double, a string, or a boolean. Below is an example:
 
 ```json
 {
