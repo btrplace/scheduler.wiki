@@ -301,9 +301,9 @@ See the apidoc of each action for a better explanation of its parameters.
 "id":"allocate",
 "vm":0,
 "location":0,
+"rc":"mem",
+"amount":4,
 "hooks":{"post":[...],"pre":[...]},
-"qty":4,
-"rc":"foo",
 "start":3,
 "end":5
 }
