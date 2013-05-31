@@ -91,7 +91,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"cumulatedResourceCapacity",
-"nodes":[0,1,2]},
+"nodes":[0,1,2],
 "rc":"cpu",
 "amount":5,
 "continuous":false
