@@ -96,7 +96,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "amount":5,
 "continuous":false
 ```
-##### [SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
+##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedRunningCapacity.html):
 ```json
 {
 "id":"cumulatedRunningCapacity",
