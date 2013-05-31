@@ -6,9 +6,9 @@ Basically, it manages VMs with respect to constraints that are stated by the use
 
 BtrPlace is articulated around 4 primitives:
 
-* The [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) depicts the current state of a virtualized hosting platforms. It is usually generated from monitoring data
+* The [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) depicts the current state of a virtualized hosting platform. It is usually generated from monitoring data
 
-* A [reconfiguration plan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html). A plan consists of a scheduled set of actions to execute. A plan allows to transit from a source model to a destination model.
+* A [reconfiguration plan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html). A plan consists of a scheduled set of actions to execute. A plan allows to transfer from a source model to a destination model.
 
 * A set of [Satisfaction Oriented Constraints (SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/package-summary.html). A SatConstraint imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. In practice, a constraint allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
 
@@ -21,7 +21,7 @@ A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?
 
 * The [mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) (required) declares the current servers states and the current VMs states and placement.
 
-* a serie of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
+* a collection of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
 
 * some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) (optional) that indicate options for certain elements.
 
@@ -31,25 +31,31 @@ In this tutorial, we will reproduce the model that is depicted by the following 
 
 ### The mapping ###
 
-In Btrplace, as in many hypervisors, elements such as servers and VMs are identified by a UUID. The next snippet creates a mapping that declare the online node `n1` and set VMs `vm2` and `vm3` running on it. `vm5` is indicated to be ready for being running on a node. `origin` will be the resulting model:
+VMs and servers are created from a model. The element state and positions are then specified through the model mapping. The next snippet is a part of the `makeModel()` method in the tutorial. It creates
+a model, 
+creates a mapping that declare the online node `n1` and set VMs `vm2` and `vm3` running on it. `vm5` is indicated to be ready for being running on a node. `origin` will be the resulting model:
 
 ```java
-Mapping m = new DefaultMapping();
+Model model = new DefaultModel();
+Mapping map = model.getMapping();
 
-UUID n1 = UUID.randomUUID();
-UUID vm2 = UUID.randomUUID();
-UUID vm3 = UUID.randomUUID();
-//n1 is online
-map.addOnlineNode(n1);
+//Create 4 online nodes: N0 to N3
+for (int i = 0; i < 4; i++) {
+  Node n = model.newNode();
+  map.addOnlineNode(n);
+}
 
-//vm3 and vm2 runs on n1
-map.addRunningVM(vm3, n1);
-map.addRunningVM(vm2, n1);
+//Create 6 VMs: VM0 to VM5
+for (int i = 0; i < 6; i++) {
+  VM v = model.newVM();
+  vms.add(v);
+}
 
-//vm5 is ready for being running on a node.
-map.addReadyVM(vm5);
+//set VM2 running on N0
+map.addRunningVM(vms.get(2), nodes.get(0));
 
-Model origin = new DefaultModel(map);
+//set VM4 is ready to be running on a node.
+map.addReadyVM(vms.get(4));
 ```
 BtrPlace support more states for VMs and nodes. For additional informations, see [[VMs and nodes life cycle]].
 
@@ -57,21 +63,18 @@ BtrPlace support more states for VMs and nodes. For additional informations, see
 
 In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
 
-Below is the snippet to declare a resource called "cpu" and attach it to the model `origin`. For this example, itindicates the number of physical CPUs available on `n1`, and the number of virtual CPUs that are allocated to `vm2` and `vm3`.
-
+Below is the snippet to declare a resource called "cpu" and attach it to the model
 ```java
-ShareableResource rcCPU = new ShareableResource("cpu");
-//n1 has 8 physical CPUs
-rcCPU.set(n1, 8);
+//By default, each node will provide 8 cpu resources
+ShareableResource rcCPU = new ShareableResource("cpu", 8, 0);
         
-//vm2 has 3 virtual CPUs
-rcCPU.set(vm2, 3);
-//vm3 has 3 virtual CPUs
-rcCPU.set(vm3, 4);
+//4 virtual cpu resources for VM2
+rcCPU.setConsumption(vms.get(2), 4);
         
 //the rcCPU view is attached to the model
 origin.attach(rcCPU);
 ```
+By default, BtrPlace considers at most 1 unit of virtual resource can be mapped to 1 unit of physical resource. See the [Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html) constraint to change this behavior.
 
 ## Stating constraints ##
 
@@ -79,57 +82,54 @@ A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidoc
 
 Constraints control several aspects of the model (VM and nodes states, resource allocation, ...). By default, BtrPlace considers the state of a VM is not changed unless a constraint explicitely asks for a new state.
 
-The following code creates 5 constraints:
+The following snippet creates 5 constraints:
 
 ```java
-//VM2 and VM3 must be running on distinct nodes
-Spread s = new Spread(new HashSet<UUID>(Arrays.asList(vm2, vm3)));
+//VM1 and VM2 must be running on distinct nodes
+SatConstraint c0 = new Spread(new HashSet<UUID>(Arrays.asList(vms.get(1), vms.get(2))));
 
-//VM1 must have at least 3 virtual CPU dedicated to it
-Preserve cpu4vm1 = new Preserve(Collections.singleton(vm1), "cpu", 3);
+//VM0 must have at least 3 virtual CPU dedicated to it
+SatConstraint c1 = new Preserve(Collections.singleton(vms.get(0)), "cpu", 3);
 
-//node N4 must be offline
-Offline offN4 = new Offline(Collections.singleton(n4));
-  
-//VM5 must be running, It asks for 3 cpu and 2 mem resources
-Running runVM5 = new Running(Collections.singleton(vm5)));
-Preserve cpu4vm5 = new Preserve(Collections.singleton(vm5), "cpu", 3);
-Preserve mem4vm5 = new Preserve(Collections.singleton(vm5), "mem", 2);
+//node N3 must be offline
+SatConstraint c2 = new Offline(Collections.singleton(ns.get(3));
+ 
+//VM4 must be running, It asks for 3 cpu and 2 mem resources
+SatConstraint c3 = new Running(Collections.singleton(vms.get(4)));
+SatConstraint c4 = new Preserve(Collections.singleton(vms.get(4)), "cpu", 3);
+SatConstraint c5 = new Preserve(Collections.singleton(vms.get(4)), "mem", 2);
 
-//VM4 must be set back to the ready state
-Ready readyVM4 = new Ready(Collections.singleton(vm4)));
+//VM3 must be set back to the ready state
+SatConstraint c6 = new Ready(Collections.singleton(vms.get(3)));
 
-Set<SatConstraint> cstrs = new HashSet<SatConstraint>(Arrays.asList(spread, cpu4vm1, offN4,
-            runVM5, mem4vm5, cpu4vm5, readyVM4));
-
+List<SatConstraint> cstrs = Arrays.asList(c0, c1, c2, c3, c4, c5, c6);
 ```
 
 ## Use BtrPlace to compute a viable model ##
 
 If we oppose the model `origin` to the stated constraints:
 
-* `spread(vm2, vm3)` is not satisfied in `mo` as both VMs are running on `n1`.
-* `preserve(vm1, "cpu", 3)` is not satisfied as the VMs currently has 2 virtual CPUs.
-* `offline(n4)` is not satisfied as `n4` is online
-* `ready(vm4)` is not satisfied as `vm4` is running
-* `running(vm5)` is not satisfied as `vm5` is ready.
+* `spread(VM1, VM2)` is not satisfied in `mo` as both VMs are running on `N1`.
+* `preserve(VM0, "cpu", 3)` is not satisfied as the VMs currently has 2 virtual CPUs.
+* `offline(N3)` is not satisfied as `N3` is online
+* `ready(VM3)` is not satisfied as `VM3` is running
+* `running(VM4)` is not satisfied as `VM4` is ready.
 
-Using Btrplace, it is possible to try to compute a new model that satisfies all the stated constraints. The following snipped instantiates the default reconfiguration algorithm and solve the current problem:
+Using Btrplace, it is possible to try to compute a new model that satisfies all the stated constraints. The following snippet instantiates a reconfiguration algorithm and solve the current problem:
 
 ```java
 ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
 ReconfigurationPlan plan = ra.solve(origin, cstrs);
 ```
-
 `plan` contains the following schedule of actions that will lead to a new model satisfying all the constraints in `cstrs`:
 
 |Schedule     |                    Action |
 |-------------| --------------------------|
-|0:00 to 0:01 | boot vm5 on n2 then allocate 2 "mem" and 3 "cpu" resources
-|0:00 to 0:01 | shutdown vm4
-|0:01 to 0:02 | migrate vm6 from n4 to n3
-|0:02 to 0:03 | shutdown n4
-|0:03 to 0:03 | allocate 3 "cpu" on vm1
+|0:00 to 0:01 | boot VM4 on N2 then allocate 2 "mem" and 3 "cpu" resources
+|0:00 to 0:01 | shutdown VM3
+|0:01 to 0:02 | migrate VM5 from N3 to N2
+|0:02 to 0:03 | shutdown N3
+|0:03 to 0:03 | allocate 3 "cpu" on VM0
 
 If this plan is applyed, the resulting model, accesible through `plan.getResultingModel()` will be:
 
@@ -145,11 +145,11 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 
 |Dependency    |                    Action |
 |-------------     | --------------------------|
-| - | boot vm5 on n2 |
-| - | shutdown vm4 |
-| shutdown vm4 | migrate vm6 from n4 to n3 |
-|migrate vm6 from n4 to n3 | shutdown n4 |
-|shutdown vm4 | allocate 3 "cpu" on vm1
+| - | boot VM4 on N1 |
+| - | shutdown VM3 |
+| shutdown VM3 | migrate VM5 from N3 to N2 |
+|migrate VM5 from N3 to N2 | shutdown N3 |
+|shutdown N3 | allocate 3 "cpu" on VM0
 
 ## Conclusion ##
 
