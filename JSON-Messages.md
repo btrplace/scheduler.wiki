@@ -289,8 +289,10 @@ The `actions` key contains an array of JSON-formatted actions.
 }
 ```
 
-A message describing an action contains necessarily an `id` key to indicate its type.
-Keys `start` and `end` indicates the actions bounds.
+Any message describing an actions must contains at least:
+* a `id` key to indicate its type.
+* a `start` and `end` key to indicate the actions bounds
+* a `hook` with two sub-keys `pre` and `post` to list the events attached
 Finally, the `hook` keys has its value equals to the events attached as arrays
 to the `pre` and the `post` hooks.
 
