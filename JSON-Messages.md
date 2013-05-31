@@ -304,9 +304,9 @@ Below are sample messages for each supported action and event. See their apidoc 
 "on":0,
 "rc":"mem",
 "amount":4,
-"hooks":{"pre":[...],"post":[...]},
 "start":3,
-"end":5
+"end":5,
+"hooks":{"pre":[...],"post":[...]}
 }
 ```
 
@@ -314,10 +314,10 @@ Below are sample messages for each supported action and event. See their apidoc 
 ```json
 {
  "id":"bootNode",
- "node":0,
- "hooks":{"pre":[...],"post":[...]},
+ "node":0, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 
@@ -326,20 +326,20 @@ Below are sample messages for each supported action and event. See their apidoc 
 {
  "id":"bootVM",
  "vm":0,
- "to":0,
- "hooks":{"pre":[...],"post":[...]},
+ "to":0, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 ##### [ForgeVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ForgeVM.html)
 ```json
 {
  "id":"forgeVM",
- "vm":0,
- "hooks":{"pre":[...],"post":[...]},
+ "vm":0, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 ##### [KillVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/KillVM.html)
@@ -347,20 +347,20 @@ Below are sample messages for each supported action and event. See their apidoc 
 {
  "id":"killVM",
  "vm":0,
- "on":0,
- "hooks":{"pre":[...],"post":[...]},
+ "on":0, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 ##### [ShutdownNode Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownNode.html)
 ```json
 {
  "id":"shutdownNode",
- "node":1,
- "hooks":{"pre":[...],"post":[...]}, 
+ "node":1, 
  "start":0,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 ##### [ShutdownVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownVM.html)
@@ -368,10 +368,10 @@ Below are sample messages for each supported action and event. See their apidoc 
 {
  "id":"shutdownVM",
  "vm":0,
- "on":0,
- "hooks":{"pre":[...],"post":[...]},
+ "on":0, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 ##### [MigrateVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/MigrateVM.html)
@@ -380,10 +380,10 @@ Below are sample messages for each supported action and event. See their apidoc 
  "id":"migrateVM",
  "vm":0,
  "from":0,
- "to":1,
- "hooks":{"pre":[...],"post":[...]},
+ "to":1, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 
@@ -393,10 +393,10 @@ Below are sample messages for each supported action and event. See their apidoc 
  "id":"resumeVM",
  "vm":0,
  "from":0,
- "to":1,
- "hooks":{"pre":[...],"post":[...]},
+ "to":1, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 ##### [SuspendVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SuspendVM.html)
@@ -405,10 +405,10 @@ Below are sample messages for each supported action and event. See their apidoc 
  "id":"suspendVM",
  "vm":0,
  "from":0,
- "to":1,
- "hooks":{"pre":[...],"post":[...]},
+ "to":1, 
  "start":3,
- "end":5
+ "end":5,
+ "hooks":{"pre":[...],"post":[...]}
 }
 ```
 
