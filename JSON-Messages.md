@@ -301,7 +301,7 @@ See the apidoc of each action for a better explanation of its parameters.
 "id":"allocate",
 "vm":0,
 "location":0,
-"hooks":{"post":[],"pre":[]},
+"hooks":{"post":[/*...*/],"pre":[/*...*/]},
 "qty":4,
 "rc":"foo",
 "start":3,
@@ -315,8 +315,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"bootNode",
  "node":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5
@@ -329,8 +329,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"bootVM",
  "vm":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5,
@@ -343,8 +343,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"forgeVM",
  "vm":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5
@@ -357,21 +357,21 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5
 }
-
+```
 ##### [ShutdownNode Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownNode.html)
 ```json
 {
  "id":"shutdownNode",
  "node":1,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":0,
  "end":5
@@ -384,8 +384,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5
@@ -398,8 +398,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5,
@@ -414,8 +414,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5,
@@ -429,8 +429,8 @@ See the apidoc of each action for a better explanation of its parameters.
  "vm":0,
  "location":0,
  "hooks":{
-  "post":[],
-  "pre":[]
+  "post":[...],
+  "pre":[...]
  },
  "start":3,
  "end":5,
