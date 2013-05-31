@@ -74,7 +74,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"among",
-"vms":[0,1,2]},
+"vms":[0,1,2],
 "parts":[[0,1],[4],[2,3]],
 "continuous":false
 }
