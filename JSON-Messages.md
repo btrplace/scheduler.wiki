@@ -1,14 +1,13 @@
-# JSON Serialization/Deserialization
+# JSON Messages
 
-BtrPlace provides by default a serialization from/to [JSON](http://json.org/) for every basic components.
-This page describes their format.
+BtrPlace provides by default a serialization from/to [JSON](http://json.org/) messages for every basic components. This page describes their format.
 
 ## JSON format for nodes and VMs.
 
 VMS and nodes are stored as simple integer that is unique among all the element having the same type.
 It is then correct to have both a VM and a node with the identifier `1`.
 
-## Serialization/Deserialization of a Model
+## JSON format of a Model
 
 This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/ModelConverter.html)
 
