@@ -1,17 +1,5 @@
 # Customizing a Model #
 
-## Custom estimated action duration ##
-
-BtrPlace computes a schedule for the reconfiguration actions using, among other things, an estimated duration of the actions. By default, BtrPlace estimates an action takes 1 second to complete but this can be overriden using attributes (see [[Supported Attributes]]).
-
-In practice, each action duration is estimated using a dedicated [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html). These evaluators are accessible from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to a `ChocoReconfigurationAlgorithm`. By default, a [DurationFromAttribute](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationFromAttribute.html) is used but this can be changed to another  [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or a [[custom implementations|Custom Duration Evaluators]] of `DurationEvaluator`.
-
-The following snippet associates a new evaluator for the MigrateVM action. This evaluator states the action duration equals two times the amount of memory allocated to the VMs plus 3 seconds:
-
-```java
-dev.register(MigrateVM.class, new LinearToAResourceDuration("mem", 2, 3));
-```
-
 ## Element attributes ##
 
 [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) allow to provide additional informations
@@ -31,12 +19,21 @@ for (UUID vm : mo.getMapping().getAllVMs()) {
 }        
 ```
 
-In the tutorial, The evaluator `MyForgeEvaluator` is used to customize the duration of a VM forge depending on its template.
+## Custom estimated action duration ##
 
+BtrPlace computes a schedule for the reconfiguration actions using, among other things, an estimated duration of the actions. By default, BtrPlace estimates an action takes 1 second to complete but this can be overriden using attributes (see [[Supported Attributes]]).
+
+In practice, each action duration is estimated using a dedicated [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html). These evaluators are accessible from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to a `ChocoReconfigurationAlgorithm`. By default, a [DurationFromAttribute](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationFromAttribute.html) is used but this can be changed to another  [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or a [[custom implementations|Custom Duration Evaluators]] of `DurationEvaluator`.
+
+The following snippet associates a new evaluator for the MigrateVM action. This evaluator states the action duration equals two times the amount of memory allocated to the VMs plus 3 seconds:
+
+```java
+dev.register(MigrateVM.class, new LinearToAResourceDuration("mem", 2, 3));
+```
 
 ## Solving the problem using migration or re-instantiation:
 
-In this tutorials, the following constraints were defined:
+In this tutorial, the following constraints are defined:
 
 * `singleRunningCapacity({n1, n2}, 5)` to restrict to up to 5 the number of running VMs on each node
 * `gather({vm1,vm10})` to force both VMs being co-located
@@ -56,6 +53,7 @@ The following reconfiguration plan is a solution that satisfies all the constrai
 
 ## Conclusion ##
 
-In this tutorial, we saw how to customize a model using attributes how to change the estimated actions duration.
+In this tutorial, we saw how to customize a model using attributes and
+how to change the estimated actions duration.
 Have a look to the complete list of [[supported attributes|Attributes]] for more informations about the attributes.
 The [[next tutorial|Basic Tuning]] is about the tuning of a reconfiguration algorithm to control the solving duration and the quality of the computed plans.
