@@ -277,17 +277,17 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-## Serialization/Deserialization of a ReconfigurationPlan
+## JSON format of a [ReconfigurationPlan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html)
 
 This is available through a [ReconfigurationPlanConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/plan/ReconfigurationPlanConverter.html).
 
-A message describing a plan is an object with two keys.
-The `origin` key contains a JSON-formatted model.
-The `actions` key contains an array of JSON-formatted actions.
+A message describing a plan is an object with two keys:
+* `origin` contains a JSON-formatted model.
+* `actions` contains an array of JSON-formatted actions.
 
 ```json
 {
- "origin": ...
+ "origin": ...,
  "actions":[...]
 }
 ```
