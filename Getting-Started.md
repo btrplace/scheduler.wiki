@@ -19,11 +19,11 @@ BtrPlace is articulated around 4 primitives:
 
 A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) is composed of several elements:
 
-* The [mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) (required) declares the current servers states and the current VMs states and placement.
+* The [mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) declares the current servers states and the current VMs states and placement.
 
-* a collection of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) (optional) to declare domain-specific informations about the elements, such as their resources consumptions.
+* a collection of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
 
-* some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) (optional) that indicate options for certain elements.
+* some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) that indicate options for certain elements.
 
 In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 5 VMs and a sixth ready for being running.
 
