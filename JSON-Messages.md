@@ -295,7 +295,7 @@ to the `pre` and the `post` hooks.
 
 See the apidoc of each action for a better explanation of its parameters.
 
-##### Allocate
+##### [Allocate Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Allocate.html)
 ```json
 {
 "id":"allocate",
@@ -309,7 +309,7 @@ See the apidoc of each action for a better explanation of its parameters.
 }
 ```
 
-##### BootNode
+##### [BootNode Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/BootNode.html)
 ```json
 {
  "id":"bootNode",
@@ -323,7 +323,7 @@ See the apidoc of each action for a better explanation of its parameters.
 }
 ```
 
-##### BootVM
+##### [BootVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/BootVM.html)
 ```json
 {
  "id":"bootVM",
@@ -337,7 +337,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "destination":0
 }
 ````
-##### ForgeVM
+##### [ForgeVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ForgeVM.html)
 ```json
 {
  "id":"forgeVM",
@@ -350,7 +350,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "end":5
 }
 ```
-##### KillVM
+##### [KillVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/KillVM.html)
 ```json
 {
  "id":"killVM",
@@ -364,7 +364,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "end":5
 }
 
-##### ShutdownNode
+##### [ShutdownNode Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownNode.html)
 ```json
 {
  "id":"shutdownNode",
@@ -377,7 +377,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "end":5
 }
 ```
-##### ShutdownVM
+##### [ShutdownVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ShutdownVM.html)
 ```json
 {
  "id":"shutdownVM",
@@ -391,7 +391,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "end":5
 }
 ```
-##### MigrateVM
+##### [MigrateVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/MigrateVM.html)
 ```json
 {
  "id":"migrateVM",
@@ -407,7 +407,7 @@ See the apidoc of each action for a better explanation of its parameters.
 }
 ```
 
-##### ResumeVM
+##### [ResumeVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ResumeVM.html)
 ```json
 {
  "id":"resumeVM",
@@ -422,7 +422,7 @@ See the apidoc of each action for a better explanation of its parameters.
  "destination":1
 }
 ````
-##### SuspendVM
+##### [SuspendVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SuspendVM.html)
 ```json
 {
  "id":"suspendVM",
@@ -438,6 +438,6 @@ See the apidoc of each action for a better explanation of its parameters.
 }
 ````
 
-##### Allocate event
+##### [Allocate Event](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/AllocateEvent.html)
 
-##### SubstitutedVM event
+##### [SubstitutedVM Event](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SubstitutedVM.html)
