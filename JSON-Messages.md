@@ -294,14 +294,14 @@ Any message describing an actions must contains at least:
 * a `start` and `end` key to indicate the actions bounds
 * a `hook` with two sub-keys `pre` and `post` to list the events attached to the `pre` and the `post` hooks.
 
-See the apidoc of each action for a better explanation of its parameters.
+Below are sample messages for each supported action and event. See their apidoc for a description of their parameters.
 
 ##### [Allocate Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/Allocate.html)
 ```json
 {
 "id":"allocate",
 "vm":0,
-"location":0,
+"on":0,
 "rc":"mem",
 "amount":4,
 "hooks":{"pre":[...],"post":[...]},
@@ -326,7 +326,7 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"bootVM",
  "vm":0,
- "destination":0,
+ "to":0,
  "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
@@ -347,7 +347,7 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"killVM",
  "vm":0,
- "location":0,
+ "on":0,
  "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
@@ -368,7 +368,7 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"shutdownVM",
  "vm":0,
- "location":0,
+ "on":0,
  "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
@@ -379,8 +379,8 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"migrateVM",
  "vm":0,
- "location":0,
- "destination":1,
+ "from":0,
+ "to":1,
  "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
@@ -392,8 +392,8 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"resumeVM",
  "vm":0,
- "location":0,
- "destination":1,
+ "from":0,
+ "to":1,
  "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
@@ -404,8 +404,8 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"suspendVM",
  "vm":0,
- "location":0,
- "destination":1,
+ "from":0,
+ "to":1,
  "hooks":{"pre":[...],"post":[...]},
  "start":3,
  "end":5
