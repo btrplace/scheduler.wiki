@@ -253,9 +253,13 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-*[Spread](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Spread.html):
+#####[Spread](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Spread.html):
 ```json
-{"id":"spread","vms":[5,7],"continuous":true}
+{
+"id":"spread",
+"vms":[5,7],
+"continuous":true
+}
 ```
 
 ## Serialization/Deserialization of a ReconfigurationPlan
