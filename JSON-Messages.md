@@ -68,7 +68,7 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 ```
 ## JSON format for constraints
 
-Each message is a JSON object with at least an `id` attribute to provide the constraint name. See the apidoc of each constraint for a complete description of the message attributes.
+Each message is a JSON object with at least an `id` attribute to provide the constraint name. Below are sample JSON messages for each of the constraints in BtrPlace. See the apidoc of each constraint for a complete description of the message attributes.
 
 ##### [Among](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Among.html):
 ```json
