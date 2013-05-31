@@ -325,10 +325,10 @@ See the apidoc of each action for a better explanation of its parameters.
 {
  "id":"bootVM",
  "vm":0,
+ "destination":0,
  "hooks":{"post":[...],"pre":[...]},
  "start":3,
- "end":5,
- "destination":0
+ "end":5
 }
 ````
 ##### [ForgeVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ForgeVM.html)
@@ -379,10 +379,10 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"migrateVM",
  "vm":0,
  "location":0,
+ "destination":1,
  "hooks":{"post":[...],"pre":[...]},
  "start":3,
- "end":5,
- "destination":1
+ "end":5
 }
 ```
 
@@ -392,10 +392,10 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"resumeVM",
  "vm":0,
  "location":0,
+ "destination":1,
  "hooks":{"post":[...],"pre":[...]},
  "start":3,
- "end":5,
- "destination":1
+ "end":5
 }
 ```
 ##### [SuspendVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/SuspendVM.html)
@@ -404,10 +404,10 @@ See the apidoc of each action for a better explanation of its parameters.
  "id":"suspendVM",
  "vm":0,
  "location":0,
+ "destination":1,
  "hooks":{"post":[...],"pre":[...]},
  "start":3,
- "end":5,
- "destination":1
+ "end":5
 }
 ```
 
@@ -417,8 +417,8 @@ See the apidoc of each action for a better explanation of its parameters.
 {
 "id":"allocate",
 "vm":1,
-"qty":5,
-"rc":"bar"
+"rc":"cpu",
+"amount":5
 }
 ```
 
