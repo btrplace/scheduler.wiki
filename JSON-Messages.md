@@ -295,7 +295,7 @@ to the `pre` and the `post` hooks.
 
 See the apidoc of each action for a better explanation of its parameters.
 
-#### Allocate action
+##### Allocate
 ```json
 {
 "id":"allocate",
@@ -307,15 +307,137 @@ See the apidoc of each action for a better explanation of its parameters.
 "start":3,
 "end":5
 }
-{"id":"bootNode","node":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
-{"id":"bootVM","vm":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":0}
-{"id":"forgeVM","vm":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
-{"id":"killVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
-[{"id":"bootVM","vm":0,"hooks":{"post":[],"pre":[]},"start":0,"end":5,"destination":0},{"id":"shutdownNode","node":1,"hooks":{"post":[],"pre":[]},"start":0,"end":5}]
-{"id":"migrateVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":1}
-{"id":"resumeVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":1}
-{"id":"shutdownNode","node":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5}
-{"id":"suspendVM","vm":0,"location":0,"hooks":{"post":[],"pre":[]},"start":3,"end":5,"destination":1}
-{"nodes":{"0":{"boot":7}},"vms":{"3":{"template":"kvm","clone":true,"foo":1.3},"0":{"template":"xen","forge":3}}}
-{"views":[{"id":"shareableResource","rcId":"cpu","nodes":{"0":10},"defCapacity":0,"vms":{"0":5},"defConsumption":0}],"mapping":{"onlineNodes":{"0":{"runningVMs":[],"sleepingVMs":[]}},"offlineNodes":[],"readyVMs":[0]},"attributes":{"nodes":{"0":{"type":"xen"}},"vms":{"0":{"boot":5}}}}
-{"id":"bootNode","node":0,"hooks":{"post":[{"id":"allocate","vm":1,"qty":5,"rc":"bar"},{"id":"allocate","vm":2,"qty":2,"rc":"baz"}],"pre":[{"id":"allocate","vm":0,"qty":3,"rc":"foo"}]},"start":3,"end":5}
+```
+
+##### BootNode
+```json
+{
+ "id":"bootNode",
+ "node":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5
+}
+```
+
+##### BootVM
+```json
+{
+ "id":"bootVM",
+ "vm":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5,
+ "destination":0
+}
+````
+##### ForgeVM
+```json
+{
+ "id":"forgeVM",
+ "vm":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5
+}
+```
+##### KillVM
+```json
+{
+ "id":"killVM",
+ "vm":0,
+ "location":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5
+}
+
+##### ShutdownNode
+```json
+{
+ "id":"shutdownNode",
+ "node":1,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":0,
+ "end":5
+}
+```
+##### ShutdownVM
+```json
+{
+ "id":"shutdownVM",
+ "vm":0,
+ "location":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5
+}
+```
+##### MigrateVM
+```json
+{
+ "id":"migrateVM",
+ "vm":0,
+ "location":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5,
+ "destination":1
+}
+```
+
+##### ResumeVM
+```json
+{
+ "id":"resumeVM",
+ "vm":0,
+ "location":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5,
+ "destination":1
+}
+````
+##### SuspendVM
+```json
+{
+ "id":"suspendVM",
+ "vm":0,
+ "location":0,
+ "hooks":{
+  "post":[],
+  "pre":[]
+ },
+ "start":3,
+ "end":5,
+ "destination":1
+}
+````
+
+##### Allocate event
+
+##### SubstitutedVM event
