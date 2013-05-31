@@ -10,13 +10,13 @@ As an example, it is possible to indicate a VM can be relocate using either live
 The following snippet set the template for the VMs. In addition, the *clone* attribute is set to allow their re-instantiation:
 
 ```java
-Attributes attrs = mo.getAttributes();
+Attributes attrs = model.getAttributes();
 
-for (UUID vm : mo.getMapping().getAllVMs()) {
-  long i = vm.getLeastSignificantBits();
-  attrs.put(vm, "template", i % 2 == 0 ? "small" : "large");
-  attrs.put(vm , "clone", true);
-}        
+for (VM vm : model.getMapping().getAllVMs()) {
+  attrs.put(vm, "template", vm.id() % 2 == 0 ? "small" : "large");
+  attrs.put(vm, "clone", true);
+  attrs.put(vm, "forge", vm.id() % 2 == 0 ? 2 : 6);
+}
 ```
 
 ## Custom estimated action duration ##
@@ -35,18 +35,18 @@ dev.register(MigrateVM.class, new LinearToAResourceDuration("mem", 2, 3));
 
 In this tutorial, the following constraints are defined:
 
-* `singleRunningCapacity({n1, n2}, 5)` to restrict to up to 5 the number of running VMs on each node
-* `gather({vm1,vm10})` to force both VMs being co-located
-* `split({vm1, vm2, vm4}, {vm5, vm6,vm8})` to force the 2 set of VMs to not share any nodes
-* `running({vm10})` to set this VM running.
+* `singleRunningCapacity({N0, N1}, 5)` to restrict to up to 5 the number of running VMs on each node
+* `gather({VM0,VM9})` to force both VMs being co-located
+* `split({VM0, VM1, VM3}, {VM4, VM5, VM7})` to force the 2 set of VMs to not share any nodes
+* `running({VM9})` to set this VM running.
 
 The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace stated it was more efficient to choose a re-instantiation over a migration to relocate vm6. Indeed, its migration would take 9 seconds while its re-instantiation takes 3 seconds. BtrPlace also stated it was more efficient to relocate vm5 using a migration over a re-instantiation.
 
 
 | Schedule     | Action             |
 |--------------|-------------------
-| 0:00 to 0:01 | boot vm10 on n1
-| 0:00 to 0:02 | forge vm6' 
+| 0:00 to 0:01 | boot VM9 on N0
+| 0:00 to 0:02 | forge VM10 
 | 0:00 to 0:07 | migrate vm5 from n1 to n2
 | 0:02 to 0:03 | boot vm6' on n1
 | 0:03 to 0:04 | shutdown vm6
