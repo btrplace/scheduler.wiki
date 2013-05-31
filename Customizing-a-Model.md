@@ -2,7 +2,7 @@
 
 ## Custom estimated action duration ##
 
-BtrPlace computes a schedule for the reconfiguration actions using, among other things, an estimated duration of the actions. By default, BtrPlace estimates an action takes 1 second to complete. This can be overriden using  dedicated attributes (see [[Attributes]]).
+BtrPlace computes a schedule for the reconfiguration actions using, among other things, an estimated duration of the actions. By default, BtrPlace estimates an action takes 1 second to complete. This can be overriden using  dedicated attributes (see [[Supported Attributes]]).
 
 In practice, each action duration is estimate using a dedicated [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html). These evaluators are accessible from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to a `ChocoReconfigurationAlgorithm`. By default, a [DurationFromAttribute](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationFromAttribute.html) is used but this can be changed to another  [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or a [[custom implementations|Custom Duration Evaluators]] of `DurationEvaluator`.
 
