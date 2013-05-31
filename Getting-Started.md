@@ -124,7 +124,7 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 
 |Schedule     |                    Action |
 |-------------| --------------------------|
-|0:00 to 0:01 | boot VM4 on N2 then allocate 2 "mem" and 3 "cpu" resources
+|0:00 to 0:01 | boot VM4 on N1 then allocate 2 "mem" and 3 "cpu" resources
 |0:00 to 0:01 | shutdown VM3
 |0:01 to 0:02 | migrate VM5 from N3 to N2
 |0:02 to 0:03 | shutdown N3
