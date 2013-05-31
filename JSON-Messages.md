@@ -331,7 +331,7 @@ Below are sample messages for each supported action and event. See their apidoc 
  "start":3,
  "end":5
 }
-````
+```
 ##### [ForgeVM Action](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/event/ForgeVM.html)
 ```json
 {
