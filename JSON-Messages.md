@@ -18,15 +18,19 @@ This is available through a [ModelConverter](http://btrp.inria.fr/apidocs/releas
 "mapping":{
   "onlineNodes":{
     "0":{
-      "runningVMs":[],
-      "sleepingVMs":[]
-    }
+      "runningVMs":[...],
+      "sleepingVMs":[...]
+    },
+    ...
   },
-  "offlineNodes":[],
-  "readyVMs":[0]
+  "offlineNodes":[...],
+  "readyVMs":[...]
 },
 "attributes": ...
 ```
+the key `mapping` contains the current state and placement of the VMs (see the [Mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) object).
+Keys for the object at `onlineNodes` are the nodes identifiers.
+
 Next is the description for the attributes and the views.
 
 ### JSON format for attributes
