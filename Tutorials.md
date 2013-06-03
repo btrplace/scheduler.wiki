@@ -6,7 +6,7 @@ This page summarizes the tutorials related to the usage or the extension of BtrP
 
 Not really a tutorial. This just explains how to download, integrate or compile BtrPlace.
 
-**Keywords:** maven, git, java
+**Keywords:** maven; git; java
 
 ## [[Getting Started]] ##
 This tutorial presents how to solve a simple problem using BtrPlace.
