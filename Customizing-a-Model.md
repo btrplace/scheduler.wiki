@@ -17,7 +17,7 @@ Attributes attrs = model.getAttributes();
 for (VM vm : model.getMapping().getAllVMs()) {
   attrs.put(vm, "template", vm.id() % 2 == 0 ? "small" : "large");
   attrs.put(vm, "clone", true);
-  attrs.put(vm, "forge", vm.id() % 2 == 0 ? 2 : 6);
+  attrs.put(vm, "forge", vm.id() % 2 == 0 ? 2 : 7);
 }
 ```
 
@@ -40,9 +40,25 @@ In this tutorial, the following constraints are defined:
 * `singleRunningCapacity({N0, N1}, 5)` to restrict to up to 5 the number of running VMs on each node
 * `gather({VM0,VM9})` to force both VMs being co-located
 * `split({VM0, VM1, VM3}, {VM4, VM5, VM7})` to force the 2 set of VMs to not share any nodes
-* `running({VM9})` to set this VM running.
+* `running(VM9)` to set this VM running.
 
-The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace stated it was more efficient to choose a re-instantiation over a migration to relocate vm6. Indeed, its migration would take 9 seconds while its re-instantiation takes 3 seconds. BtrPlace also stated it was more efficient to relocate vm5 using a migration over a re-instantiation.
+The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace stated it was
+a necessary to relocate VM4 and VM5 to be able to reach a new viable model. With the `clone` and the `template` attributes set, it is possible to choose between a migration or a re-instantiation to relocate the VMs.
+
+        //Relocate VM4:
+        //  using a migration: mem=2 -> 7 sec.
+        //  using a re-instantiation: 3 sec. (forge:2 + boot:1)
+        //Relocate VM5:
+        //  using a migration: mem=1 -> 5 sec.
+        //  using a re-instantiation: 8 sec. (forge:7 + boot:1)
+
+
+| VM    | Migration duration              | Re-instantiation duration
+|-------|--------------------             |--------------------------
+| VM4   | 7 sec. (2x mem + 3, mem==2)     | 3 sec. : 2 sec. (forge) + 1 sec. (boot)
+| VM5   | 5 sec. (2x mem + 3, mem==1)     | 8 sec. : 7 sec. (forge) + 1 sec. (boot)
+
+ more efficient to choose a re-instantiation over a migration to relocate vm6. Indeed, its migration would take 9 seconds while its re-instantiation takes 3 seconds. BtrPlace also stated it was more efficient to relocate vm5 using a migration over a re-instantiation.
 
 
 | Schedule     | Action             |
