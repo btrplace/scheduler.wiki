@@ -4,19 +4,11 @@ Welcome to the wiki of BtrPlace, a open-source flexible virtual machines placeme
 
 This wiki is the main source of documentation for developers and users working with (or contributing to) BtrPlace. If this is your first time hearing about BtrPlace, we recommend starting with the [BtrPlace website](http://btrp.inria.fr).
 
-<table>
-<tr>
-<td><img src="wiki/img/howto.png" title="how-to" alt="how-to"/></td>
-<td><a href="wiki/Tutorials"><b>How-to</b></a>
-<br/>
-Tutorials about BtrPlace usage
-</td>
-</tr>
-<tr>
-<td><img src="wiki/img/internals.png" title="internal" alt="internal"/></td>
-<td><a href="wiki/Inside-BtrPlace"><b>Documentation</b></a>
-<br/>
-Software documentation for users and developers
-</td>
-</tr>
-</table>
+## [[How-to|Tutorials]]
+Some tutorials about BtrPlace usage.
+
+## Documentation
+* [[VMs and nodes life-cycle]]</li>
+* [[Migration based or re-instantiation based VM relocation|Migration or Reinstantiation]]
+* [[Supported Attributes]]
+* [[JSON Messages]]
