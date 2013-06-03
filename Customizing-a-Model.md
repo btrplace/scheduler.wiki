@@ -1,5 +1,7 @@
 # Customizing a Model #
 
+[Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/master/examples/src/main/java/btrplace/examples/ModelCustomization.java)
+
 In this tutorial, we present how to customize a model using Model' Attributes a specific actions duration estimators. On the sample model associated to this tutorial, this customization allows BtrPlace to infer for the best possible relocation method for VMs.
 
 ## Element attributes ##
