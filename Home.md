@@ -8,6 +8,7 @@ This wiki is the main source of documentation for developers and users working w
 Some tutorials about BtrPlace usage.
 
 ## Documentation
+
 * [[VMs and nodes life-cycle]]</li>
 * [[Migration based or re-instantiation based VM relocation|Migration or Reinstantiation]]
 * [[Supported Attributes]]
