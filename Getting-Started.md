@@ -136,7 +136,7 @@ If this plan is applyed, the resulting model, accesible through `plan.getResulti
 [[img/gettingStarted/destination.png|frame]]
 
 The actions schedule has been infered from the actions semantics but also a theroretical estimation
-of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data (see [[Basic Tuning]]).
+of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data (see [[Customizing a Model]]).
 
 The practical duration of an actions may exceed its estimated duration. It is then not safe
 to rely only on the time-based schedule to execute a reconfiguration plan on a real infrastructure.
