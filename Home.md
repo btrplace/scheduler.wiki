@@ -16,7 +16,7 @@ Tutorials about BtrPlace usage
 <td><img src="wiki/img/internals.png" title="internal" alt="internal"/></td>
 <td><a href="wiki/Inside-BtrPlace"><b>Documentation</b></a>
 <br/>
-Software documentation
+Software documentation for users and developers
 </td>
 </tr>
 </table>
