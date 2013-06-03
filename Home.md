@@ -20,8 +20,3 @@ Software documentation
 </td>
 </tr>
 </table>
-
-| [[img/howto.png|title="How-to"]] | [[img/internals.png]] |
-|:---------------:|:-----:|
-|**[[Tutorials]]** | **[[Inside BtrPlace]]**|
-| Basic usages of BtrPlace  | Documentation for developers|
