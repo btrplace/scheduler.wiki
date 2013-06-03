@@ -5,6 +5,11 @@ There is only a few [implementations](http://btrp.inria.fr/apidocs/releases/btrp
 The following snippet makes a new evaluator and associates it to the ForgeVM action. This evaluator states the action duration depends on the template of the given VM:
 
 ```java
+public static void main() {
+
+}
+```
+```java
 public class MyForgeEvaluator implements DurationEvaluator<VM> {
 
   @Override
