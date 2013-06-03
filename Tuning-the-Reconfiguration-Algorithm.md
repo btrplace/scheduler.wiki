@@ -1,6 +1,8 @@
 # Basic tuning of the reconfiguration algorithm #
 
-The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 2GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints. [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/SolverTuning.java). By tuning the reconfiguration algorithm, we control the quality of the computed solutions and the solving duration.
+[Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/SolverTuning.java).
+
+The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 2GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints.  By tuning the reconfiguration algorithm, we control the quality of the computed solutions and the solving duration.
 
 ## Optimizing the computed solution##
 
