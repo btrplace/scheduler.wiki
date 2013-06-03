@@ -17,7 +17,7 @@ This tutorial presents how to solve a simple problem using BtrPlace.
 This tutorial presents how to customize a model using
 attributes and specific evaluators to estimate the actions duration.
 
-**Keywords:** Attributes; DurationEvaluator; Cloneable VM; re-instantiation; live-migration; Split; Gather; SingleRunningCapacity
+**Keywords:** Attributes; DurationEvaluator; Cloneable VM; re-instantiation; live-migration; Split; Gather; SingleRunningCapacity.
 
 ## [[Tuning the Reconfiguration Algorithm]] ##
 This tutorial presents how to tune a reconfiguration algorithm to speed it up or increase the quality of the computed solutions.
@@ -28,7 +28,7 @@ This tutorial presents how to tune a reconfiguration algorithm to speed it up or
 This tutorial presents how to create your own
 evaluators to estimate the duration of actions.
 
-**Keyword:** Actions duration;
+**Keyword:** Actions duration.
 
 ## Custom Satisfaction Constraint ##
 
