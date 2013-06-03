@@ -7,7 +7,7 @@ This wiki is the main source of documentation for developers and users working w
 <table>
 <tr>
 <td><img src="wiki/img/howto.png" title="how-to" alt="how-to"/></td>
-<td><a href="wiki/How-to"><b>How-to</b></a>
+<td><a href="wiki/Tutorials"><b>How-to</b></a>
 <br/>
 Tutorials about BtrPlace usage
 </td>
