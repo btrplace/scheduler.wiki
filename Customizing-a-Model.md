@@ -43,31 +43,22 @@ In this tutorial, the following constraints are defined:
 * `running(VM9)` to set this VM running.
 
 The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace stated it was
-a necessary to relocate VM4 and VM5 to be able to reach a new viable model. With the `clone` and the `template` attributes set, it is possible to choose between a migration or a re-instantiation to relocate the VMs.
-
-        //Relocate VM4:
-        //  using a migration: mem=2 -> 7 sec.
-        //  using a re-instantiation: 3 sec. (forge:2 + boot:1)
-        //Relocate VM5:
-        //  using a migration: mem=1 -> 5 sec.
-        //  using a re-instantiation: 8 sec. (forge:7 + boot:1)
-
+a necessary to relocate VM4 and VM5 to be able to reach a new viable model. With the `clone` and the `template` attributes set, it is possible to choose between a migration or a re-instantiation to relocate the VMs. The following table summarizes the relocation duration of these VMs depending on the relocation method.
 
 | VM    | Migration duration              | Re-instantiation duration
 |-------|--------------------             |--------------------------
 | VM4   | 7 sec. (2x mem + 3, mem==2)     | 3 sec. : 2 sec. (forge) + 1 sec. (boot)
 | VM5   | 5 sec. (2x mem + 3, mem==1)     | 8 sec. : 7 sec. (forge) + 1 sec. (boot)
 
- more efficient to choose a re-instantiation over a migration to relocate vm6. Indeed, its migration would take 9 seconds while its re-instantiation takes 3 seconds. BtrPlace also stated it was more efficient to relocate vm5 using a migration over a re-instantiation.
-
+Having these estimation, BtrPlace computes it is faster to relocate VM4 using a re-instantation and VM5 using a migration. The following table shows the resulting reconfiguration plan. VM10 is the new clone that will, once booted, substitute VM4.
 
 | Schedule     | Action             |
 |--------------|-------------------
 | 0:00 to 0:01 | boot VM9 on N0
 | 0:00 to 0:02 | forge VM10 
-| 0:00 to 0:07 | migrate vm5 from n1 to n2
-| 0:02 to 0:03 | boot vm6' on n1
-| 0:03 to 0:04 | shutdown vm6
+| 0:00 to 0:07 | migrate VM5 from N0 to N1
+| 0:02 to 0:03 | boot VM10 on N1
+| 0:03 to 0:04 | shutdown VM4
 
 ## Conclusion ##
 
