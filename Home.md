@@ -6,14 +6,14 @@ This wiki is the main source of documentation for developers and users working w
 
 <table>
 <tr>
-<td><img src="img/howto.png" title="how-to" alt="how-to"/></td>
+<td><img src="wiki/img/howto.png" title="how-to" alt="how-to"/></td>
 <td><a href="How-to"><b>How-to</b></a>
 <br/>
 Tutorials about BtrPlace usage
 </td>
 </tr>
 <tr>
-<td><img src="img/internals.png" title="internal" alt="internal"/></td>
+<td><img src="wiki/img/internals.png" title="internal" alt="internal"/></td>
 <td><a href="Inside BtrPlace"><b>Documentation</b></a>
 <br/>
 Software documentation
