@@ -11,8 +11,6 @@ This wiki is the main source of documentation for developers and users working w
 <br/>
 Tutorials about BtrPlace usage
 </td>
-</tr>
-<tr>
 <td><img src="wiki/img/internals.png" title="internal" alt="internal"/></td>
 <td><a href="wiki/Inside-BtrPlace"><b>Documentation</b></a>
 <br/>
