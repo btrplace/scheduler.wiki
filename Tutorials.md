@@ -1,6 +1,6 @@
 # Tutorials #
 
-This page summarizes the< tutorials related to the usage or the extension of BtrPlace. Each page provides a tutorial and the associated source code. The [examples sub-module](https://github.com/fhermeni/btrplace-solver/tree/develop/examples) aggregates all the tutorials. The module can be compiled as a distribution to compile and play the tutorials on your machine.
+This page summarizes the tutorials related to the usage or the extension of BtrPlace. Each page provides a tutorial and the associated source code. The [examples sub-module](https://github.com/fhermeni/btrplace-solver/tree/develop/examples) aggregates all the tutorials. The module can be compiled as a distribution to compile and play the tutorials on your machine.
 
 ## [Install BtrPlace](http://btrp.inria.fr/downloads.php) ##
 
@@ -30,6 +30,14 @@ evaluators to estimate the duration of actions.
 
 **Keyword:** Actions duration;
 
-## [[Custom Satisfaction Constraint]] ##
+## Custom Satisfaction Constraint ##
 
-## [[Custom Optimization Constraint]] ##
+Soon come ...
+
+## Custom View ##
+
+Soon come ...
+
+## Custom Optimization Constraint ##
+
+Soon come ...
