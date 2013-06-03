@@ -30,6 +30,14 @@ evaluators to estimate the duration of actions.
 
 **Keyword:** Actions duration;
 
-## [[Custom Satisfaction Constraint]] ##
+## Custom Satisfaction Constraint ##
 
-## [[Custom Optimization Constraint]] ##
+Soon come ...
+
+## Custom View ##
+
+Soon come ...
+
+## Custom Optimization Constraint ##
+
+Soon come ...
