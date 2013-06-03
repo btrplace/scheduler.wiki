@@ -9,7 +9,7 @@ about given elements in a model. The supported attributes are described [[here|A
 
 As an example, it is possible to indicate a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate the template to use to re-instantiate a new VM if needed.
 
-The following snippet set the template for the VMs. In addition, the *clone* attribute is set to allow their re-instantiation:
+The following snippet set the template for the VMs and states they are cloneable. It also indicates a specific forge duration for each VM.
 
 ```java
 Attributes attrs = model.getAttributes();
