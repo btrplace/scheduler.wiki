@@ -5,7 +5,7 @@ In this tutorial, we present how to customize a model using Model' Attributes a 
 ## Element attributes ##
 
 [Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) allow to provide additional informations
-about given elements in a model. The supported attributs are described [[here|Attributes]].
+about given elements in a model. The supported attributes are described [[here|Attributes]].
 
 As an example, it is possible to indicate a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate the template to use to re-instantiate a new VM if needed.
 
@@ -42,8 +42,10 @@ In this tutorial, the following constraints are defined:
 * `split({VM0, VM1, VM3}, {VM4, VM5, VM7})` to force the 2 set of VMs to not share any nodes
 * `running(VM9)` to set this VM running.
 
-The following reconfiguration plan is a solution that satisfies all the constraints. BtrPlace stated it was
-a necessary to relocate VM4 and VM5 to be able to reach a new viable model. With the `clone` and the `template` attributes set, it is possible to choose between a migration or a re-instantiation to relocate the VMs. The following table summarizes the relocation duration of these VMs depending on the relocation method.
+The following reconfiguration plan is a solution that satisfies all the constraints. 
+With the `clone`and the `template` attributes set, BtrPlace is aware it is possible to perform a VM relocation using a [[migration or a re-instantiation|Migration or Reinstantiation]].
+BtrPlace stated it was a necessary to relocate VM4 and VM5 to be able to reach a new viable model.
+The following table summarizes the relocation duration of these VMs depending on the relocation method.
 
 | VM    | Migration duration              | Re-instantiation duration
 |-------|--------------------             |--------------------------
