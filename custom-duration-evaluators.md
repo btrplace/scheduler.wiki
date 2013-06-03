@@ -25,4 +25,4 @@ public class MyForgeEvaluator implements DurationEvaluator<VM> {
 //Associate the evaluator to the ForgeVM action
 ChocoReconfigurationAlgorithm cra = new DefaultChocoReconfigurationAlgorithm();
 cra.getDurationEvaluators.register(ForgeVM.class, new MyForgeEvaluator());
-```  
+```
