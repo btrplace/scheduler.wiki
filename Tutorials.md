@@ -24,7 +24,7 @@ This tutorial presents how to tune a reconfiguration algorithm to speed it up or
 
 **Keywords:** Optimisation; Timeout; Repair mode, Overbook.
 
-## [[Custom Duration Evaluators ]] ##
+## [[Custom Duration Evaluators]] ##
 This tutorial presents how to create your own
 evaluators to estimate the duration of actions.
 
