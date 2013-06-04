@@ -13,3 +13,4 @@ Some tutorials about BtrPlace usage.
 * [[Migration based or re-instantiation based VM relocation|Migration or Reinstantiation]]
 * [[Supported Attributes]]
 * [[JSON Messages]]
+* [[Default Views]]
