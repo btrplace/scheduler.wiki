@@ -4,7 +4,7 @@ BtrPlace supports two relocation methods for a VM. This page describes how these
 
 ## Migration based relocation ##
 
-Using a migration, a VM is moved from one node to another one. Hypervisors usually support cold and live migration. The following figure depicts the migration process. During a migration, the VM is running on its original node but resources are also booked on the destination node. the VM state and associated data are then copied on the destination node. Once the migration process terminated, resources on the source node are liberated and the VM is set running on the destination node. 
+Using a migration, a VM is moved from one node to another one. Hypervisors usually support cold and live migration. The following figure depicts the migration process. During a migration, the VM is running on its original node but resources are also booked on the destination node. The VM state and associated data are then copied on the destination node. Once the migration process terminated, resources on the source node are liberated and the VM is set running on the destination node. 
 
 [[img/migration.png|frame|title="migration-based relocation"]]
 ## Re-instantiation based relocation ##
