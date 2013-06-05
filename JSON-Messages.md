@@ -155,6 +155,14 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "continuous":true
 }
 ```
+
+#####[MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MinMTTR.html) (since version `0.31`)
+```json
+{
+"id":"minimizeMTTR"
+}
+```
+
 #####[Offline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Offline.html):
 ```json
 {
