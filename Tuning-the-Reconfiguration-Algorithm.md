@@ -6,15 +6,15 @@ The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrpla
 
 ## Optimizing the computed solution##
 
-By default, Btrplace stops once a solution has been found. However, it might be worthy to let it try to
-improve the solution if a [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) has been set to optimize a solution to the possible.
+By default, Btrplace stops once a solution has been found. However, it might be worthy to rely
+on the OptConstraint passed as a parameter to make it try to improve the solution if possible.
+The default OptConstraint is [MinMTTR](http://btrp.inria.fr/apidocs/snapshots/btrplace/solver/index.html?btrplace/model/constraint/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible but it can be changed easily by giving another constraint as a parameter of the `solve()` method.
+
 
 * `ChocoReconfigurationAlgorihm.doOptimize(boolean)` tells BtrPlace if it can continue searching
 once a first solution has been computed
 
-* `ChocoReconfigurationAlgorihm.setObjective(boolean)` declares the [ReconfigurationObjective](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/ReconfigurationObjective.html) to consider when solving a problem. By default, it is [MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/objective/minMTTR/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible.
-
-The following output is the statistics related to the solving process of our sample model. The statistics were obtained using `ChocoReconfigurationAlgorithm.getSolvingStatistics()`. As the solving process is not deterministic, so the results may differ on your machine:
+The following output is the statistics related to the solving process of our sample model. The statistics were obtained using `ChocoReconfigurationAlgorithm.getStatistics()`. As the solving process is not deterministic, the results may differ on your machine:
 
 ```
 100 node(s); 600 VM(s); 20 constraint(s); optimize; timeout: 5s
