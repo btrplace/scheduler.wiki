@@ -13,7 +13,10 @@ BtrPlace is articulated around 4 primitives:
 
 * A set of [Satisfaction Oriented Constraints (SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/package-summary.html). A SatConstraint imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. In practice, a constraint allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
 
-* A [reconfiguration algorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/ReconfigurationAlgorithm.html) is an algorithm that takes a model and a set of constraints as a parameter. It checks if the model is consistent with regards to the states constraints. If not, it computes a plan to reach a model that satisfies all the constraints simultaneously.
+* One [Optimization Constraint (OptConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/OptConstraint.html). An OptConstraint is a special constraint that indicate
+to minimize or maximize a value. This kind of constraint will not be discussed in this tutorial.
+
+* A [reconfiguration algorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/ReconfigurationAlgorithm.html) is an algorithm that takes a model, a set of SatConstraints, and an OptConstraint as parameters. It checks if the model is consistent with regards to the stated SatConstraints. If not, it computes a plan to reach a model that satisfies all these constraints simultaneously.
 
 
 ## Defining a model ##
@@ -76,11 +79,11 @@ model.attach(rcCPU);
 ```
 By default, BtrPlace considers at most 1 unit of virtual resource can be mapped to 1 unit of physical resource. See the [Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html) constraint to change this behavior.
 
-## Stating constraints ##
+## Stating satisfaction-oriented constraints ##
 
 A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
 
-Constraints control several aspects of the model (VM and nodes states, resource allocation, ...). By default, BtrPlace considers the state of a VM is not changed unless a constraint explicitely asks for a new state.
+These constraints control several aspects of the model (VM and nodes states, resource allocation, ...). By default, BtrPlace considers the state of a VM is not changed unless a constraint explicitely asks for a new state.
 
 The following snippet creates 5 constraints:
 
@@ -131,11 +134,11 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 |0:02 to 0:03 | shutdown N3
 |0:03 to 0:03 | allocate 3 "cpu" on VM0
 
-If this plan is applyed, the resulting model, accesible through `plan.getResultingModel()` will be:
+If this plan is applied, the resulting model, accessible through `plan.getResultingModel()` will be:
 
 [[img/gettingStarted/destination.png|frame]]
 
-The actions schedule has been infered from the actions semantics but also a theroretical estimation
+The actions schedule has been inferred from the actions semantics but also a theoretical estimation
 of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data (see [[Customizing a Model]]).
 
 The practical duration of an actions may exceed its estimated duration. It is then not safe
