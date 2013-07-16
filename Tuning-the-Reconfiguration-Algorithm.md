@@ -7,8 +7,8 @@ The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrpla
 ## Optimizing the computed solution##
 
 By default, Btrplace stops once a solution has been found. However, it might be worthy to rely
-on the OptConstraint passed as a parameter to make it try to improve the solution if possible.
-The default OptConstraint is [MinMTTR](http://btrp.inria.fr/apidocs/snapshots/btrplace/solver/index.html?btrplace/model/constraint/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible but it can be changed easily by giving another constraint as a parameter of the `solve()` method.
+on the [OptConstraint](http://btrp.inria.fr/apidocs/snapshots/btrplace/solver/index.html?btrplace/model/constraint/OptConstraint.html) passed as a parameter to make it try to improve the solution if possible.
+The default OptConstraint is [MinMTTR](http://btrp.inria.fr/apidocs/snapshots/btrplace/solver/index.html?btrplace/model/constraint/MinMTTR.html) which tries to make reconfiguration plan as small and fast as possible but it can be changed easily by giving another constraint as a parameter of the `ChocoReconfigurationAlgorihm.solve()` method.
 
 
 * `ChocoReconfigurationAlgorihm.doOptimize(boolean)` tells BtrPlace if it can continue searching
