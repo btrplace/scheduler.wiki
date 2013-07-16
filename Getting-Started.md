@@ -13,8 +13,9 @@ BtrPlace is articulated around 4 primitives:
 
 * A set of [Satisfaction Oriented Constraints (SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/package-summary.html). A SatConstraint imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. In practice, a constraint allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
 
-* One [Optimization Constraint (OptConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/OptConstraint.html). An OptConstraint is a special constraint that indicate
-to minimize or maximize a value. This kind of constraint will not be discussed in this tutorial.
+* One [Optimization Constraint (OptConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/OptConstraint.html). An OptConstraint is a special constraint that indicates
+to minimize or maximize a value. As an example "reduce the MTTR", "use as few nodes as possible", ...
+This kind of constraints will not be discussed in this tutorial.
 
 * A [reconfiguration algorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/ReconfigurationAlgorithm.html) is an algorithm that takes a model, a set of SatConstraints, and an OptConstraint as parameters. It checks if the model is consistent with regards to the stated SatConstraints. If not, it computes a plan to reach a model that satisfies all these constraints simultaneously.
 
