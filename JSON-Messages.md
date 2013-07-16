@@ -284,6 +284,24 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "continuous":true
 }
 ```
+## JSON format of an [Instance](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Instance.html) (since version `0.31`)
+
+This is available through an [InstanceConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/InstanceConverter.html)
+
+An instance is an object to define a complete problem to solve. It contains the following keys
+
+* `model` : a JSON-formatted model
+* `objective` : one JSON-formatted optimization constraint
+* `constraints` : an array of JSON-formatted satisfaction-oriented constraints
+
+```json
+{
+  "model":...,
+  "objective":...,
+  "constraints":[...]
+}
+```
+
 
 ## JSON format of a [ReconfigurationPlan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html)
 
