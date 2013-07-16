@@ -88,6 +88,8 @@ its associated value its capacity/consumption, depending on the element type.
 
 Each message is a JSON object with at least an `id` attribute to provide the constraint name. Below are sample JSON messages for each of the constraints in BtrPlace. See the apidoc of each constraint for a complete description of the message attributes.
 
+### Satisfaction-oriented Constraints ([SatConstraints](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SatConstraint.html))
+
 ##### [Among](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Among.html):
 ```json
 {
@@ -153,13 +155,6 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "id":"lonely",
 "vms":[0,1],
 "continuous":true
-}
-```
-
-#####[MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MinMTTR.html) (since version `0.31`)
-```json
-{
-"id":"minimizeMTTR"
 }
 ```
 
@@ -284,6 +279,16 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "continuous":true
 }
 ```
+
+### Optimization Constraints ([OptConstraints](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/OptConstraint.html))
+
+#####[MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MinMTTR.html) (since version `0.31`)
+```json
+{
+"id":"minimizeMTTR"
+}
+```
+
 ## JSON format of an [Instance](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Instance.html) (since version `0.31`)
 
 This is available through an [InstanceConverter](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/json/model/InstanceConverter.html)
