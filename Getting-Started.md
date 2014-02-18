@@ -125,15 +125,15 @@ Using Btrplace, it is possible to try to compute a new model that satisfies all 
 ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
 ReconfigurationPlan plan = ra.solve(origin, cstrs);
 ```
-`plan` contains the following schedule of actions that will lead to a new model satisfying all the constraints in `cstrs`:
+`plan` contains the following schedule of actions (or a faster one) that will lead to a new model satisfying all the constraints in `cstrs`:
 
 |Schedule     |                    Action |
 |-------------| --------------------------|
-|0:00 to 0:01 | migrate VM5 from N3 to N1
-|0:00 to 0:01 | boot VM4 on N0 then allocate 2 "mem" and 3 "cpu" resources
+|0:00 to 0:01 | boot VM4 on N1 then allocate 2 "mem" and 3 "cpu" resources
 |0:00 to 0:01 | shutdown VM3
-|0:01 to 0:02 | shutdown N3
-|0:02 to 0:02 | allocate 3 "cpu" on VM0
+|0:01 to 0:02 | migrate VM5 from N3 to N2
+|0:02 to 0:03 | shutdown N3
+|0:03 to 0:03 | allocate 3 "cpu" on VM0
 
 If this plan is applied, the resulting model, accessible through `plan.getResultingModel()` will be:
 
@@ -149,11 +149,11 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 
 |Dependency    |                    Action |
 |-------------     | --------------------------|
-| - | migrate VM5 from N3 to N1 |
 | - | boot VM4 on N0 |
 | - | shutdown VM3 |
-|migrate VM5 from N3 to N1 | shutdown N3 |
-|shutdown N3 | allocate 3 "cpu" on VM0
+| shutdown VM3 | migrate VM5 from N3 to N1 |
+| migrate VM5 from N3 to N1 | shutdown N3 |
+| shutdown N3 | allocate 3 "cpu" on VM0
 
 ## Conclusion ##
 
