@@ -130,7 +130,7 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 |Schedule     |                    Action |
 |-------------| --------------------------|
 |0:00 to 0:01 | migrate VM5 from N3 to N1
-|0:00 to 0:01 | boot VM4 on N1 then allocate 2 "mem" and 3 "cpu" resources
+|0:00 to 0:01 | boot VM4 on N0 then allocate 2 "mem" and 3 "cpu" resources
 |0:00 to 0:01 | shutdown VM3
 |0:01 to 0:02 | shutdown N3
 |0:02 to 0:02 | allocate 3 "cpu" on VM0
@@ -150,7 +150,7 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 |Dependency    |                    Action |
 |-------------     | --------------------------|
 | - | migrate VM5 from N3 to N1 |
-| - | boot VM4 on N1 |
+| - | boot VM4 on N0 |
 | - | shutdown VM3 |
 |migrate VM5 from N3 to N1 | shutdown N3 |
 |shutdown N3 | allocate 3 "cpu" on VM0
