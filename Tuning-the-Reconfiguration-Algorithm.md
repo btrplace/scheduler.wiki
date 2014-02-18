@@ -2,7 +2,7 @@
 
 [Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/develop/examples/src/main/java/btrplace/examples/SolverTuning.java).
 
-The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 2GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints.  By tuning the reconfiguration algorithm, we can control the quality of the computed solutions and the solving duration.
+The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 1GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints.  By tuning the reconfiguration algorithm, we can control the quality of the computed solutions and the solving duration.
 
 ## Optimizing the computed solution##
 
@@ -17,11 +17,11 @@ once a first solution has been computed
 The following output is the statistics related to the solving process of our sample model. The statistics were obtained using `ChocoReconfigurationAlgorithm.getStatistics()`. As the solving process is not deterministic, the results may differ on your machine:
 
 ```
-100 node(s); 600 VM(s); 20 constraint(s); optimize; timeout: 5s
-Building duration: 618ms (core-RP) + 20ms (specialization)
-After 5027ms of search (timeout): 2139 opened search node(s), 1419 backtrack(s), 2 solution(s):
-	1) at 1204ms: 812 node(s), 15 backtrack(s), objective: 252
-	2) at 2007ms: 1624 node(s), 26 backtrack(s), objective: 140
+100 node(s); 600 VM(s); 120 constraint(s); optimize; timeout: 5s
+Building duration: 536ms (core-RP) + 23ms (specialization)
+After 5001ms of search (terminated): 1240 opened search node(s), 1617 backtrack(s), 2 solution(s):
+  1) at 2313ms: 703 node(s), 0 backtrack(s), objective: 140
+	2) at 4272ms: 1225 node(s), 1007 backtrack(s), objective: 138
 ```
 
 ## Setting a timeout ##
@@ -34,11 +34,12 @@ By default, BtrPlace considers every VMs when it solves a model. This may lead t
 
 `ChocoReconfigurationAlgorihm.doRepair(boolean)` allows to enable/disable the repair approach.
 
-The following output shows the statistics about the resolution of our sample problem using the repair mode. With regards to the previous resolution, BtrPlace only focuses on 20 VMs instead of 600 VMs and required less than 90ms to compute a reconfiguration plan having the same quality (ie. the same objective value).
+The following output shows the statistics about the resolution of our sample problem using the repair mode. With regards to the previous resolution, BtrPlace only focuses on 20 VMs instead of 600 VMs and required less than time to compute a reconfiguration plan having the same quality (ie. the same objective value).
 
 ```
-100 node(s); 600 VM(s) (20 managed); 20 constraint(s); optimize; timeout: 5s
-Building duration: 86ms (core-RP) + 4ms (specialization)
-After 5091ms of search (timeout): 896 opened search node(s), 36044 backtrack(s), 1 solution(s):
-	1) at 0ms: 232 node(s), 14 backtrack(s), objective: 140
+100 node(s); 600 VM(s) (20 managed); 120 constraint(s); optimize; timeout: 5s
+Building duration: 52ms (core-RP) + 5ms (specialization)
+After 5001ms of search (terminated): 1235 opened search node(s), 2107 backtrack(s), 2 solution(s):
+  1) at 254ms: 123 node(s), 0 backtrack(s), objective: 140
+	2) at 541ms: 259 node(s), 227 backtrack(s), objective: 138
 ```
