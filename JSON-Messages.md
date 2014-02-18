@@ -103,23 +103,23 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"ban",
-"vms":[0,1],
+"vm":0,
 "nodes":[0,1]
 }
 ```
-##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedResourceCapacity.html):
+##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/ResourceCapacity.html):
 ```json
 {
-"id":"cumulatedResourceCapacity",
+"id":"resourceCapacity",
 "nodes":[0,1,2],
 "rc":"cpu",
 "amount":5,
 "continuous":false
 ```
-##### [CumulatedRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/CumulatedRunningCapacity.html):
+##### [CumulatedRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/RunningCapacity.html):
 ```json
 {
-"id":"cumulatedRunningCapacity",
+"id":"runningCapacity",
 "nodes":[0,1,2],
 "amount":5,
 "continuous":false
@@ -129,7 +129,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"fence",
-"vms":[0,1],
+"vm":0,
 "nodes":[0,1]
 }
 ```
@@ -146,7 +146,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"killed",
-"vms":[0,1]
+"vms":0
 }
 ```
 #####[Lonely](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Lonely.html):
@@ -170,21 +170,21 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"offline",
-"nodes":[0,1,2]
+"node":0
 }
 ```
 #####[Online](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Online.html):
 ```json
 {
 "id":"online",
-"nodes":[0,1,2]
+"node":0
 }
 ```
 #####[Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html):
 ```json
 {
 "id":"overbook",
-"nodes":[0,1,2],
+"node":0,
 "rc":"foo",
 "ratio":1.4,
 "continuous":true
@@ -194,7 +194,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"preserve",
-"vms":[0,1],
+"vm":0,
 "rc":"cpu",
 "amount":5
 }
@@ -203,21 +203,21 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"quarantine",
-"nodes":[0,1,2]
+"node":0
 }
 ```
 #####[Ready](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Ready.html):
 ```json
 {
 "id":"ready",
-"vms":[0,1]
+"vm":0
 }
 ```
 #####[Root](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Root.html):
 ```json
 {
 "id":"root",
-"vms":[0,1]
+"vm":0
 }
 ```
 
@@ -225,7 +225,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"running",
-"vms":[0,1]
+"vm":0
 }
 ```
 #####[SequentialVMTransitions](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SequentialVMTransitions.html):
@@ -235,31 +235,11 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "vms":[0,1,2]
 }
 ```
-#####[SingleResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleResourceCapacity.html):
-```json
-{
-"id":"singleResourceCapacity",
-"nodes":[0,1,2],
-"rc":"cpu",
-"amount":5,
-"continuous":false
-}
-```
-#####[SingleRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SingleRunningCapacity.html):
-```json
-{
-"id":"singleRunningCapacity",
-"nodes":[0,1,2],
-"amount":5,
-"continuous":false
-}
-```
-
 #####[Sleeping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Sleeping.html):
 ```json
 {
 "id":"sleeping",
-"vms":[0,1]
+"vm":0
 }
 ```
 #####[Split](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Split.html):
@@ -290,7 +270,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 
 ### Optimization Constraints ([OptConstraints](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/OptConstraint.html))
 
-#####[MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MinMTTR.html) (since version `0.31`)
+#####[MinMTTR](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MinMTTR.html)
 ```json
 {
 "id":"minimizeMTTR"
