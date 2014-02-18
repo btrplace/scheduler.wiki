@@ -107,7 +107,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "nodes":[0,1]
 }
 ```
-##### [CumulatedResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/ResourceCapacity.html):
+##### [ResourceCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/ResourceCapacity.html):
 ```json
 {
 "id":"resourceCapacity",
@@ -116,7 +116,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "amount":5,
 "continuous":false
 ```
-##### [CumulatedRunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/RunningCapacity.html):
+##### [RunningCapacity](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/RunningCapacity.html):
 ```json
 {
 "id":"runningCapacity",
