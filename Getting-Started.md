@@ -93,18 +93,18 @@ The following snippet creates 5 constraints:
 SatConstraint c0 = new Spread(new HashSet<UUID>(Arrays.asList(vms.get(1), vms.get(2))));
 
 //VM0 must have at least 3 virtual CPU dedicated to it
-SatConstraint c1 = new Preserve(Collections.singleton(vms.get(0)), "cpu", 3);
+SatConstraint c1 = new Preserve(vms.get(0), "cpu", 3);
 
 //node N3 must be offline
-SatConstraint c2 = new Offline(Collections.singleton(ns.get(3));
+SatConstraint c2 = new Offline(ns.get(3));
  
 //VM4 must be running, It asks for 3 cpu and 2 mem resources
-SatConstraint c3 = new Running(Collections.singleton(vms.get(4)));
-SatConstraint c4 = new Preserve(Collections.singleton(vms.get(4)), "cpu", 3);
-SatConstraint c5 = new Preserve(Collections.singleton(vms.get(4)), "mem", 2);
+SatConstraint c3 = new Running(vms.get(4));
+SatConstraint c4 = new Preserve(vms.get(4), "cpu", 3);
+SatConstraint c5 = new Preserve(vms.get(4), "mem", 2);
 
 //VM3 must be set back to the ready state
-SatConstraint c6 = new Ready(Collections.singleton(vms.get(3)));
+SatConstraint c6 = new Ready(vms.get(3));
 
 List<SatConstraint> cstrs = Arrays.asList(c0, c1, c2, c3, c4, c5, c6);
 ```
@@ -129,11 +129,11 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 
 |Schedule     |                    Action |
 |-------------| --------------------------|
+|0:00 to 0:01 | migrate VM5 from N3 to N1
 |0:00 to 0:01 | boot VM4 on N1 then allocate 2 "mem" and 3 "cpu" resources
 |0:00 to 0:01 | shutdown VM3
-|0:01 to 0:02 | migrate VM5 from N3 to N2
-|0:02 to 0:03 | shutdown N3
-|0:03 to 0:03 | allocate 3 "cpu" on VM0
+|0:01 to 0:02 | shutdown N3
+|0:02 to 0:02 | allocate 3 "cpu" on VM0
 
 If this plan is applied, the resulting model, accessible through `plan.getResultingModel()` will be:
 
@@ -149,10 +149,10 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 
 |Dependency    |                    Action |
 |-------------     | --------------------------|
+| - | migrate VM5 from N3 to N1 |
 | - | boot VM4 on N1 |
 | - | shutdown VM3 |
-| shutdown VM3 | migrate VM5 from N3 to N2 |
-|migrate VM5 from N3 to N2 | shutdown N3 |
+|migrate VM5 from N3 to N1 | shutdown N3 |
 |shutdown N3 | allocate 3 "cpu" on VM0
 
 ## Conclusion ##
