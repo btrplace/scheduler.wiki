@@ -157,7 +157,6 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "continuous":true
 }
 ```
-
 #####[MaxOnline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MaxOnline.html):
 ```json
 {
@@ -451,5 +450,10 @@ Below are sample messages for each supported action and event. See their apidoc 
 {
 "id":"substitutedVM",
 "vm":1,
+<<<<<<< HEAD
 "newVm":2
 }
+=======
+"newvm":2
+}
+>>>>>>> develop
