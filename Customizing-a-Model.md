@@ -62,7 +62,7 @@ With these estimations, BtrPlace inferred it is faster to relocate VM4 using a r
 | 0:00 to 0:02 | forge VM10 
 | 0:00 to 0:09 | migrate VM5 from N0 to N1
 | 0:02 to 0:03 | boot VM10 on N1
-| 0:03 to 0:06 | shutdown VM4
+| 0:03 to 0:04 | shutdown VM4
 
 ## Conclusion ##
 
