@@ -146,7 +146,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 ```json
 {
 "id":"killed",
-"vms":0
+"vm":0
 }
 ```
 #####[Lonely](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Lonely.html):
