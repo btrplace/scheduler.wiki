@@ -19,7 +19,7 @@ Attributes attrs = model.getAttributes();
 for (VM vm : model.getMapping().getAllVMs()) {
   attrs.put(vm, "template", vm.id() % 2 == 0 ? "small" : "large");
   attrs.put(vm, "clone", true);
-  attrs.put(vm, "forge", vm.id() % 2 == 0 ? 2 : 7);
+  attrs.put(vm, "forge", vm.id() % 2 == 0 ? 2 : 10);
 }
 ```
 
@@ -39,30 +39,30 @@ dev.register(MigrateVM.class, new LinearToAResourceDuration("mem", 2, 3));
 
 In this tutorial, the following constraints are defined:
 
-* `singleRunningCapacity({N0, N1}, 5)` to restrict to up to 5 the number of running VMs on each node
+* `runningCapacity(N0, 5)` and `runningCapacity(N0, 5)` to restrict to up to 5 the number of running VMs on each node
 * `gather({VM0,VM9})` to force both VMs being co-located
 * `split({VM0, VM1, VM3}, {VM4, VM5, VM7})` to force the 2 set of VMs to not share any nodes
 * `running(VM9)` to set this VM running.
 
 The following reconfiguration plan is a solution that satisfies all the constraints. 
-With the `clone`and the `template` attributes set, BtrPlace is aware it is possible to perform a VM relocation using a [[migration or a re-instantiation|Migration or Reinstantiation]].
-BtrPlace stated it was a necessary to relocate VM4 and VM5 to be able to reach a new viable model.
+With the `clone`and the `template` attributes set, BtrPlace is aware it is possible to perform a relocation using a [[migration or a re-instantiation|Migration or Reinstantiation]].
+BtrPlace inferred it was a necessary to relocate VM4 and VM5 to be able to reach a new viable model.
 The following table summarizes the relocation duration of these VMs depending on the relocation method.
 
 | VM    | Migration duration              | Re-instantiation duration
 |-------|--------------------             |--------------------------
-| VM4   | 7 sec. (2x mem + 3, mem==2)     | 3 sec. : 2 sec. (forge) + 1 sec. (boot)
-| VM5   | 5 sec. (2x mem + 3, mem==1)     | 8 sec. : 7 sec. (forge) + 1 sec. (boot)
+| VM4   | 7 sec. (2 x mem + 3, mem=2)     | 4 sec. : 2 sec. (forge) + 1 sec. (boot) + 1 sec. (shutdown)
+| VM5   | 9 sec. (2 x mem + 3, mem=3)     | 12 sec. : 10 sec. (forge) + 1 sec. (boot) + 1 sec. (shutdown)
 
-Having these estimation, BtrPlace computes it is faster to relocate VM4 using a re-instantation and VM5 using a migration. The following table shows the resulting reconfiguration plan. VM10 is the new clone that will, once booted, substitute VM4.
+With these estimations, BtrPlace inferred it is faster to relocate VM4 using a re-instantation and VM5 using a migration. The following table shows the resulting reconfiguration plan. VM10 is the new clone that will, once booted, substitute VM4.
 
 | Schedule     | Action             |
 |--------------|-------------------
 | 0:00 to 0:01 | boot VM9 on N0
 | 0:00 to 0:02 | forge VM10 
-| 0:00 to 0:07 | migrate VM5 from N0 to N1
+| 0:00 to 0:09 | migrate VM5 from N0 to N1
 | 0:02 to 0:03 | boot VM10 on N1
-| 0:03 to 0:04 | shutdown VM4
+| 0:03 to 0:06 | shutdown VM4
 
 ## Conclusion ##
 
