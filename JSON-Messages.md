@@ -158,14 +158,6 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 }
 ```
 
-#####[MaxOnline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/MaxOnline.html) (since version `0.31`):
-```json
-{
-"id":"maxOnline",
-"nodes":[0,1],
-"continuous":true
-}
-```
 #####[Offline](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Offline.html):
 ```json
 {
