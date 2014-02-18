@@ -21,7 +21,7 @@ The following output is the statistics related to the solving process of our sam
 Building duration: 536ms (core-RP) + 23ms (specialization)
 After 5001ms of search (terminated): 1240 opened search node(s), 1617 backtrack(s), 2 solution(s):
   1) at 2313ms: 703 node(s), 0 backtrack(s), objective: 140
-	2) at 4272ms: 1225 node(s), 1007 backtrack(s), objective: 138
+  2) at 4272ms: 1225 node(s), 1007 backtrack(s), objective: 138
 ```
 
 ## Setting a timeout ##
@@ -41,5 +41,5 @@ The following output shows the statistics about the resolution of our sample pro
 Building duration: 52ms (core-RP) + 5ms (specialization)
 After 5001ms of search (terminated): 1235 opened search node(s), 2107 backtrack(s), 2 solution(s):
   1) at 254ms: 123 node(s), 0 backtrack(s), objective: 140
-	2) at 541ms: 259 node(s), 227 backtrack(s), objective: 138
+  2) at 541ms: 259 node(s), 227 backtrack(s), objective: 138
 ```
