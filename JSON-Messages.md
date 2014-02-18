@@ -471,5 +471,5 @@ Below are sample messages for each supported action and event. See their apidoc 
 {
 "id":"substitutedVM",
 "vm":1,
-"newvm":2
+"newVm":2
 }
