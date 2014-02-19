@@ -27,15 +27,15 @@
      borderopacity="1.0"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:zoom="2.6729587"
-     inkscape:cx="140.69184"
-     inkscape:cy="97.747806"
+     inkscape:zoom="3.0488435"
+     inkscape:cx="162.16212"
+     inkscape:cy="92.271507"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="true"
      inkscape:window-width="1280"
      inkscape:window-height="752"
-     inkscape:window-x="1"
+     inkscape:window-x="541"
      inkscape:window-y="22"
      inkscape:window-maximized="0"
      fit-margin-top="0"
@@ -62,7 +62,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -579,7 +579,7 @@
          sodipodi:role="line">VM1</tspan></text>
     <g
        id="g3368"
-       transform="translate(11.08409,-121.95571)">
+       transform="translate(111.08409,-99.63971)">
       <rect
          y="619.81097"
          x="-43.108402"
@@ -602,7 +602,7 @@
     </g>
     <g
        id="g3373"
-       transform="translate(5.8448322,-0.516049)">
+       transform="translate(-105.07517,99.483951)">
       <rect
          inkscape:export-ydpi="43.98"
          inkscape:export-xdpi="43.98"
