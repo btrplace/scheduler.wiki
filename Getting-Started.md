@@ -125,7 +125,7 @@ Using Btrplace, it is possible to try to compute a new model that satisfies all 
 ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
 ReconfigurationPlan plan = ra.solve(origin, cstrs);
 ```
-`plan` contains the following schedule of actions (or a faster one) that will lead to a new model satisfying all the constraints in `cstrs`:
+`plan` contains a schedule of actions that will lead to a new model satisfying all the constraints in `cstrs`. A possible one is:
 
 |Schedule     |                    Action |
 |-------------| --------------------------|
