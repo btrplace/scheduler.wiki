@@ -137,7 +137,7 @@ ReconfigurationPlan plan = ra.solve(origin, cstrs);
 
 If this plan is applied, the resulting model, accessible through `plan.getResultingModel()` will be:
 
-[[img/gettingStarted/source.png|frame]]
+[[img/gettingStarted/destination.png|frame]]
 
 The actions schedule has been inferred from the actions semantics but also a theoretical estimation
 of the actions duration. By default, each action takes one second to complete. This can be changed easily to comply with your data (see [[Customizing a Model]]).
