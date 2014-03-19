@@ -142,7 +142,7 @@ Each message is a JSON object with at least an `id` attribute to provide the con
 "continuous":false
 }
 ```
-#####[Killed]((http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Killed.html):
+#####[Killed](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Killed.html):
 ```json
 {
 "id":"killed",
