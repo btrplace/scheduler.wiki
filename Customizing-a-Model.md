@@ -1,12 +1,12 @@
 # Customizing a Model #
 
-[Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/master/examples/src/main/java/btrplace/examples/ModelCustomization.java)
+[Associated source code] (http://www.btrplace.org/apidocs/index.html?org/btrplace/examples/ModelCustomization.html)
 
 In this tutorial, we present how to customize a model using Model' Attributes a specific actions duration estimators. On the sample model associated to this tutorial, this customization allows BtrPlace to infer for the best possible relocation method for VMs.
 
 ## Element attributes ##
 
-[Attributes](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) allow to provide additional informations
+[Attributes](http://www.btrplace.org/apidocs/index.html?btrplace/model/Attributes.html) allow to provide additional informations
 about given elements in a model. The supported attributes are described [[here|Attributes]].
 
 As an example, it is possible to indicate a VM can be relocate using either live-migration or re-instantiation. This possibility is given to the reconfiguration algorithm using two VM attributes: `clone` to indicate the VM can be re-instantiated, and `template` to indicate the template to use to re-instantiate a new VM if needed.
@@ -27,7 +27,7 @@ for (VM vm : model.getMapping().getAllVMs()) {
 
 BtrPlace computes a schedule for the reconfiguration actions using, among other things, an estimated duration of the actions. By default, BtrPlace estimates an action takes 1 second to complete but this can be overriden using attributes (see [[Supported Attributes]]).
 
-In practice, each action duration is estimated using a dedicated [DurationEvaluator](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluator.html). These evaluators are accessible from the [DurationEvaluators](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to a `ChocoReconfigurationAlgorithm`. By default, a [DurationFromAttribute](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/DurationFromAttribute.html) is used but this can be changed to another  [pre-defined](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/durationEvaluator/package-summary.html) or a [[custom implementations|Custom Duration Evaluators]] of `DurationEvaluator`.
+In practice, each action duration is estimated using a dedicated [DurationEvaluator](http://www.btrplace.org/apidocs/index.html?org/btrplace/solver/choco/durationEvaluator/DurationEvaluator.html). These evaluators are accessible from the [DurationEvaluators](http://www.btrplace.org/apidocs/index.html?org/btrplace/solver/choco/durationEvaluator/DurationEvaluators.html) associated to a `ChocoReconfigurationAlgorithm`. By default, a [DurationFromAttribute](http://www.btrplace.org/apidocs/index.html?org/btrplace/solver/choco/durationEvaluator/DurationFromAttribute.html) is used but this can be changed to another  [pre-defined](http://www.btrplace.org/apidocs/index.html?org/btrplace/solver/choco/durationEvaluator/package-summary.html) or a [[custom implementations|Custom Duration Evaluators]] of `DurationEvaluator`.
 
 The following snippet associates a new evaluator for the MigrateVM action. This evaluator states the action duration equals two times the amount of memory allocated to the VMs plus 3 seconds:
 
@@ -69,4 +69,4 @@ With these estimations, BtrPlace inferred it is faster to relocate VM4 using a r
 In this tutorial, we saw how to customize a model using attributes and
 how to change the estimated actions duration.
 
-The [[next tutorial|Tuning the Reconfiguration Algorithm]] is about the tuning of a reconfiguration algorithm to control the solving duration and the quality of the computed plans.
+The [[next tutorial|Tuning the Reconfiguration Algorithm]] is about the tuning of a scheduler to control the solving duration and the quality of the computed plans.
