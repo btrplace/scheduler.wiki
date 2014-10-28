@@ -24,7 +24,7 @@ This kind of constraints will not be discussed in this tutorial.
 
 A [model](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Model.html) is composed of several elements:
 
-* The [mapping]http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Mapping.html) declares the current servers states and the current VMs states and placement.
+* The [mapping](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Mapping.html) declares the current servers states and the current VMs states and placement.
 
 * a collection of [views] (http://www.btrplace.org/apidocs/index.html?org/btrplace/model/view/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
 
