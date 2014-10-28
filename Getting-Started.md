@@ -1,6 +1,6 @@
 # Getting started #
 
-[Associated source code] (https://github.com/btrplace/scheduler/blob/master/examples/src/main/java/btrplace/examples/GettingStarted.java)
+[Associated source code] (https://github.com/btrplace/scheduler/blob/master/examples/src/main/java/org/btrplace/examples/GettingStarted.java)
 
 Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
 Basically, it manages VMs with respect to constraints that are stated by the users. As a user of the algorithm, you only have to declare the constraints you want to have satisfied. This tutorial presents the fundaments of BtrPlace.
@@ -26,9 +26,9 @@ A [model](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Model.ht
 
 * The [mapping]http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Mapping.html) declares the current servers states and the current VMs states and placement.
 
-* a collection of [views] (http://www.btrplace.org/apidocs/org/btrplace/model/view/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
+* a collection of [views] (http://www.btrplace.org/apidocs/index.html?org/btrplace/model/view/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
 
-* some [attributes] (http://www.btrplace.org/apidocs/org/btrplace/model/Attributes.html) that indicate options for certain elements.
+* some [attributes] (http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Attributes.html) that indicate options for certain elements.
 
 In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 5 VMs and a sixth ready for being running.
 
@@ -61,7 +61,7 @@ map.addRunningVM(vms.get(2), nodes.get(0));
 //set VM4 is ready to be running on a node.
 map.addReadyVM(vms.get(4));
 ```
-BtrPlace support more states for VMs and nodes. For additional informations, see [[VMs and nodes life cycle]].
+BtrPlace support more states for VMs and nodes. For additional information, see [[VMs and nodes life cycle]].
 
 ### Describing the current resource usage with Views##
 
