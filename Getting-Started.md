@@ -1,34 +1,34 @@
 # Getting started #
 
-[Associated source code] (https://github.com/fhermeni/btrplace-solver/blob/master/examples/src/main/java/btrplace/examples/GettingStarted.java)
+[Associated source code] (https://github.com/btrplace/schedulerr/blob/master/examples/src/main/java/btrplace/examples/GettingStarted.java)
 
 Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
 Basically, it manages VMs with respect to constraints that are stated by the users. As a user of the algorithm, you only have to declare the constraints you want to have satisfied. This tutorial presents the fundaments of BtrPlace.
 
 BtrPlace is articulated around 4 primitives:
 
-* The [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) depicts the current state of a virtualized hosting platform. It is usually generated from monitoring data
+* The [model](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Model.html) depicts the current state of a virtualized hosting platform. It is usually generated from monitoring data
 
-* A [reconfiguration plan](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/ReconfigurationPlan.html). A plan consists of a scheduled set of actions to execute. A plan allows to transfer from a source model to a destination model.
+* A [reconfiguration plan](http://www.btrplace.org/apidocs/index.html?org/btrplace/plan/ReconfigurationPlan.html). A plan consists of a scheduled set of actions to execute. A plan allows to transfer from a source model to a destination model.
 
-* A set of [Satisfaction Oriented Constraints (SatConstraints)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/package-summary.html). A SatConstraint imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. In practice, a constraint allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
+* A set of [Satisfaction Oriented Constraints (SatConstraints)](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/SatConstraint.html). A SatConstraint imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. In practice, a constraint allows to control the state of the elements (VMs, servers), the resource allocation, the VMs placement, ...
 
-* One [Optimization Constraint (OptConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/OptConstraint.html). An OptConstraint is a special constraint that indicates
+* One [Optimization Constraint (OptConstraint)](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/OptConstraint.html). An OptConstraint is a special constraint that indicates
 to minimize or maximize a value. As an example "reduce the MTTR", "use as few nodes as possible", ...
 This kind of constraints will not be discussed in this tutorial.
 
-* A [reconfiguration algorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/ReconfigurationAlgorithm.html) is an algorithm that takes a model, a set of SatConstraints, and an OptConstraint as parameters. It checks if the model is consistent with regards to the stated SatConstraints. If not, it computes a plan to reach a model that satisfies all these constraints simultaneously.
+* A [reconfiguration algorithm](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/Scheduler.html) is an algorithm that takes a model, a set of SatConstraints, and an OptConstraint as parameters. It checks if the model is consistent with regards to the stated SatConstraints. If not, it computes a plan to reach a model that satisfies all these constraints simultaneously.
 
 
 ## Defining a model ##
 
-A [model](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Model.html) is composed of several elements:
+A [model](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Model.html) is composed of several elements:
 
-* The [mapping](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Mapping.html) declares the current servers states and the current VMs states and placement.
+* The [mapping]http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Mapping.html) declares the current servers states and the current VMs states and placement.
 
-* a collection of [views] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
+* a collection of [views] (http://www.btrplace.org/apidocs/org/btrplace/model/view/ModelView.html) to declare domain-specific informations about the elements, such as their resources consumptions.
 
-* some [attributes] (http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/Attributes.html) that indicate options for certain elements.
+* some [attributes] (http://www.btrplace.org/apidocs/org/btrplace/model/Attributes.html) that indicate options for certain elements.
 
 In this tutorial, we will reproduce the model that is depicted by the following figure. It represents a model composed by 4 online servers hosting 5 VMs and a sixth ready for being running.
 
@@ -65,7 +65,7 @@ BtrPlace support more states for VMs and nodes. For additional informations, see
 
 ### Describing the current resource usage with Views##
 
-In Btrplace, a resource is defined using a special view called [ShareableResource](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
+In Btrplace, a resource is defined using a special view called [ShareableResource](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/view/ShareableResource.html). This allows to specify the *physical resource capacity* of the nodes and the *virtual resource usage* of the VMs.
 
 Below is the snippet to declare a resource called "cpu" and attach it to the model
 ```java
@@ -78,11 +78,11 @@ rcCPU.setConsumption(vms.get(2), 4);
 //the rcCPU view is attached to the model
 model.attach(rcCPU);
 ```
-By default, BtrPlace considers at most 1 unit of virtual resource can be mapped to 1 unit of physical resource. See the [Overbook](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/Overbook.html) constraint to change this behavior.
+By default, BtrPlace considers at most 1 unit of virtual resource can be mapped to 1 unit of physical resource. See the [Overbook](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/Overbook.html) constraint to change this behavior.
 
 ## Stating satisfaction-oriented constraints ##
 
-A [Satisfaction Oriented Constraint (SatConstraint)](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
+A [Satisfaction Oriented Constraint (SatConstraint)](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/SatConstraint.html) imposes a restriction on a model or a reconfiguration plan. On a model, it provides a _discrete_ restriction. On a plan, it imposes a _continuous_ restriction, _i.e_ a restriction over the time. The type of the restriction depends on the constraint semantics and a constraint may support the both type of restriction.
 
 These constraints control several aspects of the model (VM and nodes states, resource allocation, ...). By default, BtrPlace considers the state of a VM is not changed unless a constraint explicitely asks for a new state.
 
@@ -122,7 +122,7 @@ If we oppose the model `origin` to the stated constraints:
 Using Btrplace, it is possible to try to compute a new model that satisfies all the stated constraints. The following snippet instantiates a reconfiguration algorithm and solve the current problem:
 
 ```java
-ChocoReconfigurationAlgorithm ra = new DefaultChocoReconfigurationAlgorithm();
+Scheduler ra = new DefaultChocoScheduler();
 ReconfigurationPlan plan = ra.solve(origin, cstrs);
 ```
 `plan` contains a schedule of actions that will lead to a new model satisfying all the constraints in `cstrs`. A possible one is:
@@ -144,7 +144,7 @@ of the actions duration. By default, each action takes one second to complete. T
 
 The practical duration of an actions may exceed its estimated duration. It is then not safe
 to rely only on the time-based schedule to execute a reconfiguration plan on a real infrastructure.
-A solution is to extract the actions dependencies using a [DependencyBasedPlanApplier](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/plan/DependencyBasedPlanApplier.html). This produces an event-based reconfiguration plan where blocked actions are delayed until there dependencies have been met (i.e. until the unblocking actions are terminated). Here, the resulting event-based plan will be:
+A solution is to extract the actions dependencies using a [DependencyBasedPlanApplier](http://www.btrplace.org/apidocs/index.html?org/btrplace/plan/DependencyBasedPlanApplier.html). This produces an event-based reconfiguration plan where blocked actions are delayed until there dependencies have been met (i.e. until the unblocking actions are terminated). Here, the resulting event-based plan will be:
 
 
 |Dependency    |                    Action |
@@ -158,6 +158,6 @@ A solution is to extract the actions dependencies using a [DependencyBasedPlanAp
 ## Conclusion ##
 
 That's all for this tutorial. We have seen how to create a basic model, state some satisfaction-oriented constraints and compute a plan that fix a non-viable model. 
-Have a look to the [[VMs and nodes life cycle]] for a better understanding of the state management using BtrPlace or the [supported constraints](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/model/constraint/package-summary.html).
+Have a look to the [[VMs and nodes life cycle]] for a better understanding of the state management using BtrPlace or the [supported constraints](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/package-summary.html).
 
 [[Next tutorial|Customizing a model]] is about how to use attributes and change the estimated actions durations.
