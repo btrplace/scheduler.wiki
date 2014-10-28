@@ -2,7 +2,7 @@
 
 [Associated source code] (https://github.com/btrplace/scheduler/blob/master/examples/src/main/java/org/btrplace/examples/GettingStarted.java)
 
-Btrplace is a flexible algorithm to place Virtual Machines (VMs) on servers in a hosting platforms.
+Btrplace is a flexible scheduler to place Virtual Machines (VMs) on servers in a hosting platforms.
 Basically, it manages VMs with respect to constraints that are stated by the users. As a user of the algorithm, you only have to declare the constraints you want to have satisfied. This tutorial presents the fundaments of BtrPlace.
 
 BtrPlace is articulated around 4 primitives:
@@ -17,7 +17,7 @@ BtrPlace is articulated around 4 primitives:
 to minimize or maximize a value. As an example "reduce the MTTR", "use as few nodes as possible", ...
 This kind of constraints will not be discussed in this tutorial.
 
-* A [reconfiguration algorithm](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/Scheduler.html) is an algorithm that takes a model, a set of SatConstraints, and an OptConstraint as parameters. It checks if the model is consistent with regards to the stated SatConstraints. If not, it computes a plan to reach a model that satisfies all these constraints simultaneously.
+* A [scheduler](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/Scheduler.html) is an algorithm that takes a model, a set of SatConstraints, and an OptConstraint as parameters. It checks if the model is consistent with regards to the stated SatConstraints. If not, it computes a plan to reach a model that satisfies all these constraints simultaneously.
 
 
 ## Defining a model ##
@@ -119,7 +119,7 @@ If we oppose the model `origin` to the stated constraints:
 * `ready(VM3)` is not satisfied as `VM3` is running
 * `running(VM4)` is not satisfied as `VM4` is ready.
 
-Using Btrplace, it is possible to try to compute a new model that satisfies all the stated constraints. The following snippet instantiates a reconfiguration algorithm and solve the current problem:
+Using Btrplace, it is possible to try to compute a new model that satisfies all the stated constraints. The following snippet instantiates a scheduler and solve the current problem:
 
 ```java
 Scheduler ra = new DefaultChocoScheduler();
