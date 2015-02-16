@@ -404,6 +404,7 @@ Below are sample messages for each supported action and event. See their apidoc 
  "to":1, 
  "start":3,
  "end":5,
+ "bw": 1000,
  "hooks":{"pre":[...],"post":[...]}
 }
 ```
