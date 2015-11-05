@@ -34,31 +34,31 @@ We create 4 running VMs hosted 2 by 2 on both source nodes:
 
 ``` java
     // Create 4 VMs and host 2 VMs on each source node
-    VM vm1 = mo.newVM(), vm2 = mo.newVM(), vm3 = mo.newVM(), vm4 = mo.newVM();
+    VM vm0 = mo.newVM(), vm1 = mo.newVM(), vm2 = mo.newVM(), vm3 = mo.newVM();
+    ma.addRunningVM(vm0, srcNode1);
     ma.addRunningVM(vm1, srcNode1);
-    ma.addRunningVM(vm2, srcNode1);
+    ma.addRunningVM(vm2, srcNode2);
     ma.addRunningVM(vm3, srcNode2);
-    ma.addRunningVM(vm4, srcNode2);
 ```
 
 ## Set VMs' memory activity attributes
 
-The VMs `vm1` and `vm4` are idle VM (very low memory activity) but still consume some memory, the parameter 'memUsed' must be set and represents the real amount of memory used by a VM (in MiB):
+The VMs `vm0` and `vm3` are idle VM (very low memory activity) but still consume some memory, the parameter 'memUsed' must be set and represents the real amount of memory used by a VM (in MiB):
 
 ``` java
-    mo.getAttributes().put(vm1, "memUsed", 2000); // 2 GiB
-    mo.getAttributes().put(vm4, "memUsed", 2200); // 2.2 GiB
+    mo.getAttributes().put(vm0, "memUsed", 2000); // 2 GiB
+    mo.getAttributes().put(vm3, "memUsed", 2200); // 2.2 GiB
 ```
 
-The VMs `vm2` and `vm3` execute a workload, the parameters 'hotDirtySize', 'hotDirtyDuration', and 'coldDirtyRate' (that represent the memory activity of the VMs) must be set. The following values represent a workload equivalent to `stress --vm 1000 --bytes 50K` (a thousand of threads that continuously allocate and release 50KiB of memory each):
+The VMs `vm1` and `vm2` execute a workload, the parameters 'hotDirtySize', 'hotDirtyDuration', and 'coldDirtyRate' (that represent the memory activity of the VMs) must be set. The following values represent a workload equivalent to `stress --vm 1000 --bytes 50K` (a thousand of threads that continuously allocate and release 50KiB of memory each):
 
 ``` java
-    mo.getAttributes().put(vm2, "memUsed", 8000); // 8 GiB
-    mo.getAttributes().put(vm2, "hotDirtySize", 56); // 56 MiB
-    mo.getAttributes().put(vm2, "hotDirtyDuration", 2); // 2 sec.
-    mo.getAttributes().put(vm2, "coldDirtyRate", 22.6); // 22.6 MiB/sec.
+    mo.getAttributes().put(vm1, "memUsed", 8000); // 8 GiB
+    mo.getAttributes().put(vm1, "hotDirtySize", 56); // 56 MiB
+    mo.getAttributes().put(vm1, "hotDirtyDuration", 2); // 2 sec.
+    mo.getAttributes().put(vm1, "coldDirtyRate", 22.6); // 22.6 MiB/sec.
 
-    mo.getAttributes().put(vm3, "memUsed", 7500); // 7.5 GiB
+    mo.getAttributes().put(vm2, "memUsed", 7500); // 7.5 GiB
     mo.getAttributes().put(vm2, "hotDirtySize", 56); // 56 MiB
     mo.getAttributes().put(vm2, "hotDirtyDuration", 2); // 2 sec.
     mo.getAttributes().put(vm2, "coldDirtyRate", 22.6); // 22.6 MiB/sec.
