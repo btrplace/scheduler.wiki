@@ -111,7 +111,7 @@ Here we define a custom network with a 30 Gbit/sec. blocking central switch, the
     mo.attach(net);
 
     // Add a main blocking switch with a limited 30 Gbit/sec. capacity
-    Switch swMain = net.newSwitch();
+    Switch swMain = net.newSwitch(30000);
 
     // Source nodes have 10 Gbit/sec. links 
     net.connect(10000, swMain, srcNode1, srcNode2, srcNode3, srcNode4);
