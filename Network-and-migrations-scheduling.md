@@ -93,7 +93,6 @@ We add two `Offline` constraints, one for each source node, to force the VMs to 
         System.out.flush();
     } catch (SchedulerException e) {
         e.printStackTrace();
-        return false;
     }
 ```
 
