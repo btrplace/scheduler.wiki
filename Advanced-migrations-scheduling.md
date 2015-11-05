@@ -85,7 +85,7 @@ Then we define a different memory activity on each VM:
     // vm0 is an 'idle' VM (with no special memory activity) but still consumes 2 GiB of memory
     mo.getAttributes().put(vm0, "memUsed", 2000);
 
-    // vm1 is an 'idle' VM (with no special memory activity) but still consumes 4 GiB of memory
+    // vm1 is an 'idle' VM (with no special memory activity) but still consumes 3 GiB of memory
     mo.getAttributes().put(vm1, "memUsed", 3000);
 
     // vm2 consumes 4 GiB memory and has a memory intensive workload
@@ -94,7 +94,7 @@ Then we define a different memory activity on each VM:
     mo.getAttributes().put(vm2, "hotDirtyDuration", vm_hdd);
     mo.getAttributes().put(vm2, "coldDirtyRate", vm_cdr);
 
-    // vm3 consumes 6 GiB memory and has a memory intensive workload
+    // vm3 consumes 5 GiB memory and has a memory intensive workload
     mo.getAttributes().put(vm3, "memUsed", 5000);
     mo.getAttributes().put(vm3, "hotDirtySize", vm_hds);
     mo.getAttributes().put(vm3, "hotDirtyDuration", vm_hdd);
@@ -186,7 +186,7 @@ Now, we can play with the migrations scheduling oriented constraints.
 There is currently 4 scheduling constraints (Sync, Serialize, Precedence, and Deadline) available. In this example we create one constraint of each type to see why they are designed for and how to use them:
 
 ``` java
-    // We want vm1 and vm2 migrations to terminate at the same time
+    // We want vm0 and vm1 migrations to terminate at the same time
     cstrs.add(new Sync(vm0, vm1));
 
     // We want to serialize the migrations of vm1, vm2, and vm3
