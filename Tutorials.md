@@ -32,7 +32,7 @@ evaluators to estimate the duration of actions.
 
 ## [[Network and migrations scheduling]] ##
 
-This tutorial presents how to create basic and custom network views and how to define VMs memory usage parameters to let BtrPlace estimate precisely the migrations duration.
+This tutorial presents how to network views and define VMs memory usage parameters to let BtrPlace estimate precisely the migrations duration and take wise scheduling decisions.
 
 **Keywords:** Network view; Migrations duration.
 
