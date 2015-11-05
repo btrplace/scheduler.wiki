@@ -199,8 +199,6 @@ There is currently 4 scheduling constraints (Sync, Serialize, Precedence, and De
     cstrs.add(new Deadline(vm3, "+0:0:10"));
 ```
 
-**Note**: The `Sync` constraint is a bit restrictive, it forces its two involved migrations to have their destination node already defined/known. Typically, it consists to add a `Fence` constraint for each involved VM to the node we want to migrate it. Thereby, to overcome this, BtrPlace first computes a placement for all the VMs to migrate while ignoring scheduling constraints (1st pass). And then add the missing/forgotten `Fence` constraints automagically then compute the final reconfiguration plan with all constraints (2nd and last pass). That being said, we recommend to add Fence constraints manually for all VMs' destination node to avoid any random scheduling issues. 
-
 There is the list of scheduled actions:
 
 * 0:1 {action=boot(node=node#4)}
@@ -220,6 +218,8 @@ As we can see all the constraints are satisfied:
 2. `vm#1`, `vm#2`, and `vm#3` are migrated sequentially (`[1:6]; [6:9], [9:13]`).
 3. `vm#3` migration has been scheduled first, in prior to all other migrations to be able to complete before the 10 sec. deadline (`[1:6]`).
 
+**Note**: The `Sync` constraint is a bit restrictive, it forces its two involved migrations to have their destination node already defined/known. Typically, it consists to add a `Fence` constraint for each involved VM to the node we want to migrate it. Thereby, to overcome this, BtrPlace first computes a placement for all the VMs to migrate while ignoring scheduling constraints (1st pass). Then it adds the missing/forgotten `Fence` constraints automagically and compute the final reconfiguration plan with all constraints (2nd and last pass). That being said, we recommend to add Fence constraints manually for all VMs' destination node to avoid any random placement issues. 
+
 ## Decommissioning heuristic
 
 In case of large decommissioning scenarios involving hundreds of nodes and thousands VMs, the default MinMTTR objective can be inefficient and may take a while to find a solution and prove its optimality.
@@ -232,4 +232,4 @@ There is how to use it:
     ReconfigurationPlan p = new DefaultChocoScheduler().solve(mo, cstrs, new MinMTTRMig());
 ```
 
-**Note:** The environment described in this howto is not large enough to actually observe a difference between the default and the decommissioning heuristics whether in terms of actions schedule or computation time.
+**Note:** The environment described in this howto is not large enough to actually produce differences between the default and the decommissioning heuristics whether in terms of actions schedule or computation time.
