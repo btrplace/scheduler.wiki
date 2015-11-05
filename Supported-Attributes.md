@@ -16,6 +16,10 @@ This page declares the attributes that are currently supported by a [ChocoSchedu
 |resume             | Integer | Estimated duration of a [ResumeVM](http://www.btrplace.org/apidocs/index.html?org/btrplace/plan/event/ResumeVM.html) action (in seconds) with the default [DurationEvaluators](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/duration/DurationEvaluators.html)
 |kill             | Integer | Estimated duration of a [KillVM](http://www.btrplace.org/apidocs/index.html?org/btrplace/plan/event/KillVM.html) action (in seconds) with the default [DurationEvaluators](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/duration/DurationEvaluators.html)
 |allocate             | Integer | Estimated duration of a [Allocate](http://www.btrplace.org/apidocs/index.html?org/btrplace/plan/event/Allocate.html) action (in seconds) with the default [DurationEvaluators](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/duration/DurationEvaluators.html)
+|memUsed|Integer|The real memory used by the VM in MiB.
+|hotDirtySize|Integer|The total size in MiB of the VM's memory pages that are rewritten very quickly (hot pages).
+|hotDirtyDuration|Integer|The duration necessary to generate all the 'hot pages' represented by `hotDirtySize`
+|coldDirtyRate|Double|Represent the supposed linear progression of dirty memory pages after the generation of the hot pages, in MiB/sec.
 
 ## Node attributes ##
 
