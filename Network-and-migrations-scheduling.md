@@ -4,7 +4,7 @@
 
 In this tutorial, we present how to create basic and custom network views and how to define VMs memory usage parameters to let BtrPlace estimate precisely the migrations duration.
 
-On the sample associated to this tutorial, BtrPlace computes 3 times a reconfiguration plan based on the same 'decommissioning' scenario but with different networking configurations that lead to very different actions schedules.
+On the sample associated to this tutorial, BtrPlace computes 3 times a reconfiguration plan based on the same decommissioning scenario but with different networking configurations that lead to very different actions schedules.
 
 ## Create an environment (nodes + VMs)
 
@@ -18,7 +18,7 @@ On the sample associated to this tutorial, BtrPlace computes 3 times a reconfigu
 
 ### Create nodes and set them online
 
-For this example, we create 3 online nodes, 2 sources and 1 destination node:
+For this example, we create 3 online nodes: 2 source and 1 destination nodes:
 
 ``` java
     // Create and boot 2 source nodes and 1 destination node
@@ -70,9 +70,11 @@ These parameters correspond to:
 * `hotDirtyDuration`: The duration necessary to generate all the 'hot pages' represented by `hotDirtySize`.
 * `coldDirtyRate`: Represent the supposed linear progression of dirty memory pages after the generation of the hot pages, in MiB/sec.
 
+For a full understanding of these parameters, how they can be retrieved and how they are used to compute the migrations duration, please take a look at [this nice paper](https://vincent.kherbache.fr/files/kherbache_compas15-paper.pdf).
+
 ## Add placement constraints to trigger migrations 
 
-We add two `Offline` constraints, one for each source node, as we want to force the VMs to migrate on the destination node: 
+We add two `Offline` constraints, one for each source node, to force the VMs to migrate on the destination node: 
 
 ``` java
     List<SatConstraint> cstrs = new ArrayList<>();
@@ -111,7 +113,7 @@ Second, the network topology is not known letting BtrPlace schedule them all in 
 
 ## Set a default network view
 
-The Network class provides a static methods to create 'default' networks. It mainly consists to create a main non-blocking switch and to connect all the existing nodes to it.
+The Network class provides static methods to create 'default' network views. It basically consists to create a main non-blocking switch and to connect all the existing nodes to it.
 The following example connect the nodes using 1 Gbit/sec. links:
 
 ``` java
@@ -170,9 +172,9 @@ There is the computed plan:
 * 105:106 {action=shutdown(node=node#1)}
 * 109:110 {action=shutdown(node=node#0)}
 
-Now the VMs are migrated 2 by 2 to make a better use of the 10 Gbit/s destination link.
+Now the VMs are migrated 2 by 2 to make a better use of the 10 Gbit/sec. destination link.
 
-You should notice that concurrent migrations always come from different sources nodes.
-Indeed, VMs from a source node are migrated sequentially to keep a 1 Gbit/sec. bandwidth for each migration and avoid slowdown (intra-node scheduling (sequential) VS inter-node scheduling (parallel)).
+You should have noticed that concurrent migrations always come from different sources nodes.
+Indeed, VMs from a source node are migrated sequentially to keep a 1 Gbit/sec. bandwidth for each migration and avoid slowdown (sequential intra-node scheduling VS parallel inter-node scheduling).
 
 To go further with migrations scheduling, see the [advanced migration scheduling](http://www.btrplace.org/apidocs/index.html?org/btrplace/examples/AdvancedMigScheduling.html) howto.
