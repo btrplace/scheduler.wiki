@@ -70,7 +70,7 @@ These parameters correspond to:
 * `hotDirtyDuration`: The duration necessary to generate all the 'hot pages' represented by `hotDirtySize`.
 * `coldDirtyRate`: Represent the supposed linear progression of dirty memory pages after the generation of the hot pages, in MiB/sec.
 
-For a full understanding of these parameters, how they can be retrieved and how they are used to compute the migrations duration, please take a look at [this nice paper](https://vincent.kherbache.fr/files/kherbache_compas15-paper.pdf).
+For a full understanding of these parameters, basically how they can be retrieved and how they are used to compute the migrations duration, please have a look at [this nice paper](https://vincent.kherbache.fr/files/kherbache_compas15-paper.pdf).
 
 ## Add placement constraints to trigger migrations 
 
