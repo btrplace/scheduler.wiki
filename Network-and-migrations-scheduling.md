@@ -176,4 +176,4 @@ Now the VMs are migrated 2 by 2 to make a better use of the 10 Gbit/sec. destina
 You should have noticed that concurrent migrations always come from different sources nodes.
 Indeed, VMs from a source node are migrated sequentially to keep a 1 Gbit/sec. bandwidth for each migration and avoid slowdown (sequential intra-node scheduling VS parallel inter-node scheduling).
 
-To go further with migrations scheduling, see the [advanced migration scheduling](http://www.btrplace.org/apidocs/index.html?org/btrplace/examples/AdvancedMigScheduling.html) howto.
+To go further with migrations scheduling, see the [advanced migration scheduling](https://github.com/btrplace/scheduler/wiki/Advanced-migrations-scheduling) howto.
