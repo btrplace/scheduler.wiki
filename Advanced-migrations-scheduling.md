@@ -123,6 +123,7 @@ Here we define a custom network with a 30 Gbit/sec. blocking central switch, the
 ## Placement constraints
 
 A decommissioning scenario typically consists to:
+
 1. Boot the destination nodes
 2. Migrate the VMs from source to destination nodes
 3. Shutdown the source nodes when they VMs are migrated.
@@ -183,7 +184,7 @@ Indeed, the bottleneck comes from the 30 Gbit/sec. blocking switch that restrict
 
 Now, we can play with the migrations scheduling oriented constraints.
 
-There is currently 4 scheduling constraints (Sync, Serialize, Precedence, and Deadline) available. In this example we create one constraint of each type to see why they are designed for and how to use them:
+There is currently 4 scheduling constraints (`Sync`, `Serialize`, `Precedence`, and `Deadline`) available. In this example we create one constraint of each type to see why they are designed for and how to use them:
 
 ``` java
     // We want vm0 and vm1 migrations to terminate at the same time
@@ -213,10 +214,11 @@ There is the list of scheduled actions:
 * 13:14 {action=shutdown(node=node#2)}
 
 As we can see all the constraints are satisfied:
+
 1. `vm#0` and `vm#1` terminate to migrate at the same time `t=9`.
 2. `vm#1` terminates to migrate before `vm#2` (`[6:9] -> [9:13]`).
-2. `vm#1`, `vm#2`, and `vm#3` are migrated sequentially (`[1:6]; [6:9], [9:13]`).
-3. `vm#3` migration has been scheduled first, in prior to all other migrations to be able to complete before the 10 sec. deadline (`[1:6]`).
+3. `vm#1`, `vm#2`, and `vm#3` are migrated sequentially (`[1:6]; [6:9], [9:13]`).
+4. `vm#3` migration has been scheduled first, in prior to all other migrations to be able to complete before the 10 sec. deadline (`[1:6]`).
 
 **Note**: The `Sync` constraint is a bit restrictive, it forces its two involved migrations to have their destination node already defined/known. Typically, it consists to add a `Fence` constraint for each involved VM to the node we want to migrate it. Thereby, to overcome this, BtrPlace first computes a placement for all the VMs to migrate while ignoring scheduling constraints (1st pass). Then it adds the missing/forgotten `Fence` constraints automagically and compute the final reconfiguration plan with all constraints (2nd and last pass). That being said, we recommend to add Fence constraints manually for all VMs' destination node to avoid any random placement issues. 
 
