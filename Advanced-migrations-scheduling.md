@@ -126,7 +126,7 @@ A decommissioning scenario typically consists to:
 
 1. Boot the destination nodes
 2. Migrate the VMs from source to destination nodes
-3. Shutdown the source nodes when they VMs are migrated.
+3. Shutdown the source nodes when their VMs are migrated.
 
 So, we add `Online` constraints on destination nodes and `Offline` constraints on source nodes:
 
