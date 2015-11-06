@@ -107,7 +107,7 @@ There is list of actions scheduled:
 
 We can see that the migrations are scheduled in parallel during the first second [0:1] and then the sources nodes are shutdown simultaneously in the next second [1:2].
 
-This is explained by the lack of networking knowledge of BtrPlace. First, the migrations bandwidths are set to `Integer.MAX_VALUE` (`bw=2147483647`) resulting to very short (1 sec.) migrations duration.
+This is explained by the lack of networking knowledge of BtrPlace. First, the migrations bandwidths are set to `Integer.MAX_VALUE` (`bw=2147483647`) resulting to minimal migrations duration (1 sec.).
 Second, the network topology is not known letting BtrPlace schedule them all in parallel.
 
 ## Set a default network view
