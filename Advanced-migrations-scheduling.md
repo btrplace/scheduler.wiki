@@ -4,7 +4,7 @@
 
 In this tutorial, we present how to deal with advanced migrations scheduling scenarios including custom network view, nodes resources limitation, VMs memory activity, and scheduling constraints.
 
-On the sample associated to this tutorial, we use BtrPlace to compute the reconfiguration plan of a small-scale decommissioning scenario in a well known environment (including nodes resource capacity, VMs resources consumption, network bandwidth and topology). First, it computes the plan with placement constraints only and then with a set of migrations scheduling' oriented constraints.
+On the sample associated to this tutorial, we use BtrPlace to compute the reconfiguration plan of a small-scale decommissioning scenario in a well known environment (including nodes resources, VMs workloads, network bandwidth and topology). We first compute the plan with placement constraints only and then with a set of migrations scheduling constraints.
 
 ## Create the environment
 
