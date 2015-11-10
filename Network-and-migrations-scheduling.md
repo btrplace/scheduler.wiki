@@ -70,7 +70,9 @@ These parameters correspond to:
 * `hotDirtyDuration`: The duration necessary to generate all the 'hot pages' represented by `hotDirtySize`.
 * `coldDirtyRate`: Represent the supposed linear progression of dirty memory pages after the generation of the hot pages, in MiB/sec.
 
-For a full understanding of these parameters, basically how they can be retrieved and how they are used to compute the migrations duration, please have a look at [this nice paper](https://vincent.kherbache.fr/files/kherbache_compas15-paper.pdf).
+For a full understanding of these parameters, basically how they can be retrieved and how they are used to compute the migrations duration, please have a look at [this nice paper(https://vincent.kherbache.fr/files/kherbache_compas15-paper.pdf).
+
+In practice, these parameters can be induced from the dirty pages information that can be retrieved through `Libvirt` using [this Qemu patch](https://github.com/btrplace/qemu-patch). If you want to try it, please take a look at the dedicated [wiki page](https://github.com/btrplace/qemu-patch/wiki) to see how to make it work.
 
 ## Add placement constraints to trigger migrations 
 
