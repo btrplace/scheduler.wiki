@@ -1,6 +1,6 @@
 # Network and migrations scheduling
 
-[Associated source code](http://www.btrplace.org/apidocs/index.html?org/btrplace/examples/NetworkAndMigrations.html)
+[Associated source code](https://github.com/btrplace/scheduler/blob/master/examples/src/main/java/org/btrplace/examples/migration/NetworkAndMigrations.java)
 
 In this tutorial, we present how to create basic and custom network views and how to define VMs memory usage parameters to let BtrPlace estimate precisely the migrations duration.
 
