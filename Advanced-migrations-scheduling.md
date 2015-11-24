@@ -1,6 +1,6 @@
 # Advanced migrations scheduling
 
-[Associated source code] (http://www.btrplace.org/apidocs/index.html?org/btrplace/examples/AdvancedMigScheduling.html)
+[Associated source code] (https://github.com/btrplace/scheduler/blob/master/examples/src/main/java/org/btrplace/examples/migration/AdvancedMigScheduling.java)
 
 In this tutorial, we present how to deal with advanced migrations scheduling scenarios including custom network view, nodes resources limitation, VMs memory activity, and scheduling constraints.
 
