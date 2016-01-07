@@ -1,6 +1,6 @@
 # Tutorials #
 
-This page summarizes the tutorials related to the usage or the extension of BtrPlace. Each page provides a tutorial and the associated source code. The [examples module](https://github.com/btrplace/scheduler/tree/master/examples) aggregates all the tutorials. The module can be compiled as a distribution to compile and play the tutorials on your machine.
+This page summarizes the tutorials related to the usage or the extension of BtrPlace. Each page provides a tutorial and the associated source code. The [examples module](https://github.com/btrplace/scheduler/tree/master/examples) aggregates all the tutorials. Each example can be launched as a unit test from an IDE (see ExamplesIntegration in the `test` folder).
 
 ## [Install BtrPlace](https://github.com/btrplace/scheduler/blob/master/README.md) ##
 
