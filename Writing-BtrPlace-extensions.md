@@ -31,6 +31,15 @@ The mapping between a user-level view and the choco-level view is done using the
 
 ### Injection workflow
 
+The Choco CSP is generated incrementally from a core problem.
+1. A [ReconfigurationProblem](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/ReconfigurationProblem.html) is created. This problem models that the nodes are free to change their state using [NodeTransitions](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/transition/NodeTransition.html). The next state for every VM is however forced. By default, their state is unchanged but constraints can force the state-change. [VMTransitions](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/transition/VMTransition.html) implementations create the necessary variables to control the state transition. The basic model is in charge of accounting the number of VMs per node and scheduling the actions so that they succeed according to the element states.
+2. The [ChocoView](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/view/ChocoView.html) associated to the ModelView are instantiated.
+3. The CSP code for the ChocoView is created through their `inject()` method so they can create variables. The injection ordering satisfies the dependencies declared in `getDependencies()`
+4. The CSP code for the constraints is created through their `inject()` method. At this moment, it is then safe to access any `ChocoView` variable
+5. Every view are queried a second time using their `beforeSolve()` method. This enables to optimise some code. Again the possible dependencies between the views are considered.
+6. The specialised problem is solved by calling [ReconfigurationProblem.solve()](http://www.btrplace.org/apidocs/org/btrplace/scheduler/choco/DefaultReconfigurationProblem.html#solve-int-boolean-)
+
+
 Inside the view, the developer must implement at minima the `inject()` method
 
 TODO*** 
