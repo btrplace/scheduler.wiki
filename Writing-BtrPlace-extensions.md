@@ -55,7 +55,18 @@ The Choco version of a constraint implements [ChocoView](http://www.btrplace.org
 
 # Writing a Constraint
 
+An [instance](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/Instance.html) may be composed of any number of satisfaction-oriented constraints and one optimisation constraint.
+
 ## User-level API
+
+### Satisfaction-oriented constraints ###
+
+Each constraint derives from [SatConstraint](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/SatConstraint.html) but [SimpleConstaint](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/SimpleConstraint.html) can be used to reduce the code to write.
+
+* Implements `equals()` and `hashcode()` to provide comparison capabilities
+* Write a constraint that manipulates the minimum number of elements. For example, while it would make sense to have a [VM-host anti-affinity](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/Ban.html) that can take multiple VM into parameters, the underlying semantic is still per VM.
+* Make the constraint as stateless as possible (there is a known caveat with the continuous mode). Typically, it should not be possible to change the set of managed VMs or nodes.
+* Each constraint provides a [Checker](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/AllowAllConstraintChecker.html) that will be called to analyse a `Model` and state if the constraint is satisfied. If the constraint is discrete, it is enough to implement [`endsWith()`](http://www.btrplace.org/apidocs/org/btrplace/model/constraint/AllowAllConstraintChecker.html#endsWith-org.btrplace.model.Model-). If the constraint is continuous, it is also required to implement every method signalling the beginning or the end of an action that may alter the constraint satisfaction.
 
 ## Choco-level API
 
