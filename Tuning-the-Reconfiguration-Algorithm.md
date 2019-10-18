@@ -4,7 +4,7 @@
 
 The [ChocoReconfigurationAlgorithm](http://btrp.inria.fr/apidocs/releases/btrplace/solver/last/index.html?btrplace/solver/choco/ChocoReconfigurationAlgorithm.html) provides a couple of getters/setters allows to tune basic parameters. In this tutorial, we create a model involving 100 nodes and 600 VMs. VMs consume a different amount of memory and 1GB of network bandwidth. The stated constraints makes some of the VMs ask for a 4GB bandwidth. Btrplace must then compute a plan that relocate of them VMs to satisfy the constraints.  By tuning the reconfiguration algorithm, we can control the quality of the computed solutions and the solving duration.
 
-## Optimizing the computed solution##
+## Optimizing the computed solution ##
 
 By default, Btrplace stops once a solution has been found. However, it might be worthy to rely
 on the [OptConstraint](http://btrp.inria.fr/apidocs/snapshots/btrplace/solver/index.html?btrplace/model/constraint/OptConstraint.html) passed as a parameter to make it try to improve the solution if possible.
