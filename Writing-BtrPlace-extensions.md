@@ -25,8 +25,9 @@ The Choco CSP is generated incrementally from a core problem called the [Reconfi
 4. The CSP code for the constraints is injected through their `inject()` method. At this moment, it is then safe to access any `ChocoView` variable.
 5. The Choco views are queried a second time using their `beforeSolve()` method. This enables to some code optimisation. Again the dependencies between the views are considered.
 
-
 # Writing a View
+
+A view deserves the purpose of declaring a new dimension or concern for a cluster. For example, to state the resource usage for a specific component (Network, GPU, etc.) that are not present by default.
 
 ## User-level API ##
 Every view derives from [ModelView](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/view/ModelView.html).
@@ -47,3 +48,30 @@ The Choco version of a constraint implements [ChocoView](http://www.btrplace.org
 * If the view can perform some problem simplification in the [repair mode](https://github.com/btrplace/scheduler/wiki/Tuning-the-Reconfiguration-Algorithm#repair-mode), it must implements `getMisplaced()` to state the supposed mis-placed VMs. Be careful, if this method returns all the VMs in the problem, then the repair mode will be counter-effective as it will prevent any optimisation.
 * `insertAction()` may be implemented if, once a solution computed, this view may modify the reconfiguration plan with view specific events.
 
+## JSON Serialisation ##
+
+* Implement [ModelViewConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/view/ModelViewConverter.html). Use the [JSONs](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/JSONs.html) utility class to reduce the (de)serialisation code.
+* Map the Converter to the user-level view using the [ModelConverter](http://www.btrplace.org/apidocs/org/btrplace/json/model/ModelConverter.html#getViewsConverter--) that can be accessed from [InstanceConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/InstanceConverter.html)
+
+# Writing a Constraint
+
+## User-level API
+
+## Choco-level API
+
+## JSON Serialisation ##
+* Implement [ConstraintConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/constraint/ConstraintConverter.html). Use the [JSONs](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/JSONs.html) utility class to reduce the (de)serialisation code.
+* Map the Converter to the user-level view using the [ConstraintsConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/constraint/ConstraintsConverter.html) that can be accessed from [InstanceConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/InstanceConverter.html)
+
+# Modelling tips #
+
+## Generalities about Choco ##
+
+The choco library is well documented and provide a wide range of documentations, from tutorials for beginners to technical information for developers. 
+
+* Have a look to Choco [documentation](https://choco-solver.readthedocs.io/en/latest/?badge=latest) and [tutorials](https://choco-tuto.readthedocs.io/en/latest/) before starting the modelling process
+* Avoid creating variables when un-needed as they will consume memory
+
+## Lazy variable naming ##
+
+It is important to provide meaningful variable names to help understanding the model when debugging. However, with tens of thousands of variable, the variable labels will use a significant amount of memory. Use [ReconfigurationProblem#makeVarLabel()](http://www.btrplace.org/apidocs/org/btrplace/scheduler/choco/ReconfigurationProblem.html#makeVarLabel-java.lang.Object...-) to create them lazily, only when the scheduler verbosity is at least 1.
