@@ -68,6 +68,13 @@ Each constraint derives from [SatConstraint](http://www.btrplace.org/apidocs/ind
 * Make the constraint as stateless as possible (there is a known caveat with the continuous mode). Typically, it should not be possible to change the set of managed VMs or nodes.
 * Each constraint provides a [Checker](http://www.btrplace.org/apidocs/index.html?org/btrplace/model/constraint/AllowAllConstraintChecker.html) that will be called to analyse a `Model` and state if the constraint is satisfied. If the constraint is discrete, it is enough to implement [`endsWith()`](http://www.btrplace.org/apidocs/org/btrplace/model/constraint/AllowAllConstraintChecker.html#endsWith-org.btrplace.model.Model-). If the constraint is continuous, it is also required to implement every method signalling the beginning or the end of an action that may alter the constraint satisfaction.
 
+### Optimisation constraints ###
+
+* An optimisation constraint is not focusing any particular elements.
+* By design, there is no need to provide any viability checker
+* just implement at minimum `equals()` and `hashcode()` to ease comparison
+* The constraint should be stateless
+
 ## Choco-level API
 
 ## JSON Serialisation ##
