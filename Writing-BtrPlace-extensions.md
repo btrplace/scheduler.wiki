@@ -77,6 +77,18 @@ Each constraint derives from [SatConstraint](http://www.btrplace.org/apidocs/ind
 
 ## Choco-level API
 
+### Generalities ###
+
+* The constructor must take the user-level constraint as a unique parameter to be instantiable by the ChocoMapper
+* The `inject()` method will be called with the `ReconfigurationProblem` that can be customized
+* The `getMisplacedVMs()` should be implemented to reduce the problem size in the repair mode
+* Remember the restriction mode of the constraint. If it is continuous, it must be satisfied at any moment of time, including the initial state.
+
+### About the optimisation constraint ###
+
+* Along with the regular injection, it matters to declare the objective variable that will have to be maximised or minimised using the [ReconfigurationProblem#setObjective()](http://www.btrplace.org/apidocs/org/btrplace/scheduler/choco/ReconfigurationProblem.html#setObjective-boolean-org.chocosolver.solver.variables.IntVar-) method
+* It matters to provide a branching heuristic that will state all the decision variables. Choco considers that a problem is solved only if all the decision variables are instantiated. If some meaningful variables are not instantiated once a solution computed, the generation of the `ReconfigurationPlan` may fail
+
 ## JSON Serialisation ##
 * Implement [ConstraintConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/constraint/ConstraintConverter.html). Use the [JSONs](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/JSONs.html) utility class to reduce the (de)serialisation code.
 * Map the Converter to the user-level view using the [ConstraintsConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/constraint/ConstraintsConverter.html) that can be accessed from [InstanceConverter](http://www.btrplace.org/apidocs/index.html?org/btrplace/json/model/InstanceConverter.html)
@@ -89,7 +101,5 @@ The choco library is well documented and provide a wide range of documentations,
 
 * Have a look to Choco [documentation](https://choco-solver.readthedocs.io/en/latest/?badge=latest) and [tutorials](https://choco-tuto.readthedocs.io/en/latest/) before starting the modelling process
 * Avoid creating variables when un-needed as they will consume memory
-
-## Lazy variable naming ##
-
-It is important to provide meaningful variable names to help understanding the model when debugging. However, with tens of thousands of variable, the variable labels will use a significant amount of memory. Use [ReconfigurationProblem#makeVarLabel()](http://www.btrplace.org/apidocs/org/btrplace/scheduler/choco/ReconfigurationProblem.html#makeVarLabel-java.lang.Object...-) to create them lazily, only when the scheduler verbosity is at least 1.
+* [ReconfigurationProblem](http://www.btrplace.org/apidocs/index.html?org/btrplace/scheduler/choco/ReconfigurationProblem.html) contains a few helpers (`make*` methods) to create context-specific variables that will be properly initialised.
+* Provide meaningful variable names to help debugging. However, with tens of thousands of variable, the variable labels will use a significant amount of memory. Use [ReconfigurationProblem#makeVarLabel()](http://www.btrplace.org/apidocs/org/btrplace/scheduler/choco/ReconfigurationProblem.html#makeVarLabel-java.lang.Object...-) to create them lazily, only when the scheduler verbosity is at least 1.
